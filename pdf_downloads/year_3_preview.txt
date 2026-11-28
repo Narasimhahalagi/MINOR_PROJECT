@@ -1,0 +1,667 @@
+
+--- Page 1 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+College Vision and Mission 
+ 
+ 
+ 
+ 
+ 
+ 
+Academic Program: UG  
+Academic Year 2026-27 
+Syllabus 
+Stream: Computer Science and Engineering 
+Branch: Information Science and Engineering 
+V & VI Semester B.E 
+ 
+SHRI DHARMASTHALA MANJUNATHESHWARA COLLEGE OF 
+ENGINEERING & TECHNOLOGY,  
+DHARWAD – 580 002 
+ (An Autonomous Institution approved by AICTE & Affiliated to VTU, Belagavi) 
+ 
+ 
+Ph : 0836-2447465           Fax:0836-2464638            Web: www.sdmcet.ac.in  
+ 
+--- Page 2 ---
+SDMCET : Syllabus 
+ 
+  
+ 
+ 
+  
+ 
+ 
+2 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+                  SDM College of Engineering & Technology, Dharwad 
+ 
+ 
+It is certified that the scheme and syllabus for V & VI semester of UG program in 
+Information Science & Engineering is recommended by Board of Studies of 
+Information Science & Engineering Department and approved by the Academic 
+Council, SDM College of Engineering & Technology, Dharwad. This scheme and 
+syllabus will be in force from the academic year 2026-27 till further revision. 
+ 
+ 
+Principal Chairman BoS &HoD 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+  
+ 
+ 
+ 
+ 
+ 
+--- Page 3 ---
+SDMCET : Syllabus 
+ 
+  
+ 
+ 
+  
+ 
+ 
+3 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+College Vision and Mission 
+ 
+SDMCET- Vision 
+ 
+ 
+ 
+ 
+SDMCET- Mission 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SDMCET- Quality Policy 
+/xrhombus In its quest to be a role model institution, committed to meet or exceed the utmost 
+interest of all the stake holders. 
+ 
+SDMCET- Core Values 
+• Competency 
+• Commitment  
+• Equity 
+• Team work and  
+• Trust 
+To develop competent professionals with human values.  
+• To have contextually relevant Curricula. 
+• To promote effective Teaching Learning Practices supported by 
+Modern Educational Tools and Techniques. 
+• To enhance Research Culture. 
+• To involve Industrial Expertise for connecting classroom content 
+to real life situations. 
+• To inculcate Ethics and impart soft-skills leading to overall 
+Personality Development 
+--- Page 4 ---
+SDMCET : Syllabus 
+ 
+  
+ 
+ 
+  
+ 
+ 
+4 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+ 
+Department Vision and Mission 
+Vision: 
+ 
+• To develop competent Information Technology Engineers having complete 
+Knowledge and skills in contemporary Information Technology practices. 
+ 
+Mission: 
+ 
+• To develop contemporary curriculum in information technology delivered using 
+innovative teaching learning practices and ICT tools. 
+• To provide facilities for relevant research and expose students to the best industry 
+practices in Information Technology. 
+• To inculcate the best moral values and professional ethics in students. 
+ 
+Program Educational Objectives (PEOs): 
+• Develop into Information Technology Professionals with expertise in providing 
+solutions to Information Engineering problems 
+• Pursue higher studies with the sound knowledge of basic concepts and skills in 
+basic science, humanities and Information Technology disciplines  
+• Exhibit professionalism and team work by providing the environment for 
+exploring current technology trends through collaborative and complementary work 
+ethics 
+--- Page 5 ---
+SDMCET : Syllabus 
+ 
+  
+ 
+ 
+  
+ 
+ 
+5 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+PO’s and PSO’s 
+PO1 .Engineering Knowledge : Apply the knowledge of mathematics, science, 
+engineering fundamentals, and an engineering specialization to the solution of 
+complex engineering problems  
+PO2.Problem Analysis: Identify, formulate, review research literature, and analyze 
+complex engineering problems reaching substantiated conclusions using first 
+principles of mathematics, natural sciences, and engineering sciences. 
+PO3.Design/Development of solutions : Design solutions for complex engineering 
+problems and design system components or processes that meet the specified 
+needs with appropriate consideration for the public health and safety, and the 
+cultural, societal, and environmental considerations. 
+PO4 .Conduct investigations of complex problems : Use research-based knowledge 
+and research methods including design of experiments, analysis and interpretation of 
+data, and synthesis of the information to provide valid conclusions. 
+PO5. Modern Tool Usage:  Create, select, and apply appropriate techniques, resources, 
+and modern engineering and IT tools including prediction and modeling to complex 
+engineering activities with an understanding of the limitations. 
+PO6.The Engineer and Society : Apply reasoning informed by the contextual knowledge 
+to assess societal, health, safety, legal and cultural issues and the consequent 
+responsibilities legal and cultural issues and the consequent responsibilities relevant 
+to the professional engineering practice. 
+PO7 .Environment and Sustainability : Understand the impact of the professional 
+engineering solutions in societal and environmental contexts, and demonstrate the 
+knowledge of, and need for sustainable development.  
+PO8.Ethics:  Apply ethical principles and commit to professional ethics and responsibilities 
+and norms of the engineering practice.  
+PO9.Individual and Team work:  Function effectively as an individual and as a member or 
+leader in diverse teams and individual, and as a member or leader in diverse teams, 
+and in multidisciplinary settings 
+PO10 .Communication:  Communicate effectively on complex engineering activities with 
+the engineering community and with society at large, such as, being able to 
+comprehend and write effective reports and design documentation, and write 
+effective reports and design documentation, make effective presentations, and give 
+and receive clear instructions.  
+ 
+--- Page 6 ---
+SDMCET : Syllabus 
+ 
+  
+ 
+ 
+  
+ 
+ 
+6 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+PO11 .Project Management and Finance:  Demonstrate knowledge and understanding of 
+the engineering and knowledge and understanding of the engineering and 
+management principles and apply these to one’s own work, as a member and leader 
+in a team, to manage projects and in multidisciplinary environments. 
+PO12 .Life-long Learning:  long learning: Recognize the need for and have the Recognize 
+the need for, and have the preparation and ability to engage in independent and 
+lifelong learning in the broadest context of technological change.  
+PSO13. An ability to develop logical reasoning, coding skills, analysis and mathematical 
+modeling. 
+PSO14. An ability to modify, debug, test and adapt software modules for varied 
+applications.  
+--- Page 7 ---
+SDMCET : Syllabus 
+ 
+ 
+ 
+  
+ 
+ 
+7 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+SDM College of Engineering and Technology 
+Department of Information Science and Engineering 
+V Semester 
+Scheme of Teaching and Examination 2026-27  
+Sl. 
+No Course Course code Course Title 
+TD/PSB 
+Teaching Hours/Week  Examination   
+Lecture 
+Tutorial 
+Practical/ 
+Drawing 
+Duration in 
+hours 
+CIE Marks 
+SEE Marks 
+Total Marks 
+Credits 
+L T P 
+1 HSMS  22UISC500  Project Management and Economics  IS  3 0 0 03  50  100  100  3 
+2 PCC  22UISC501  Programming with Java  IS  4 0 0 03  50  100  100  4 
+3 PCC  22UISC502  Database Management System  IS  4 0 0 03  50  100  100  4 
+4 PEC  22UISE5XX  Program Elective Course -I IS  4 0 0 03  50  100  100  4 
+5 PCCL 22UISL503 Database Management System Laboratory IS  0 0 2 03 50 50 100 1 
+6 PCCL  22UISL504  Java Lab oratory  IS  0 0 2 03  50  50  100  1 
+7 PROJ  22UISL505  Minor Project -I IS  0 0 4 03  50  50  100  2 
+8 MC  22URMK506  Research Methodology  and  IPR  IS  2 0 0 02  50  50  100  2 
+9 MC 22UESK507 Environmental studies IS 1 0 0 01 50 50 100 1 
+10  HSMS  22U SSK508  Soft Skills -I C-III  0 0 2 - 50  - 50  Audit  
+11  MC  22U PYK509  Physical Education and Yoga  (PE & Y ) PE & Y  0 0 2 - 50  - 50  Audit  
+Total    1000  22  
+Program Elective Course –I 
+11  PEC -I 22UIS E521  Advanced Data Structure s IS  4 0 0 03  50  100  100  4 
+12  PEC -I 22UIS E522  Human Computer Interface  IS  4 0 0 03  50  100  100  4 
+HSMS: Humanity and management Science course, PCC: Professional Core Course, PCCL: Professional Core Course laboratory, AEC: Ability Enhancement course, 
+MC: Mandatory Course, L: Lecture, T: Tutorial, P: Practical, CIE: Continuous Internal Evaluation, SEE: Semester End Evaluation. K: This letter in the course code 
+indicates common to all the stream of engineering. PEC: Program elective course, PROJ: Project. TD: Teaching department, PSB: Paper setting Board. 
+--- Page 8 ---
+SDMCET : Syllabus 
+ 
+ 
+ 
+  
+ 
+ 
+8 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+Professional Elective Courses (PEC):  A professional elective (PEC) course is intended to enhance the depth and breadth of educational experience in the 
+Engineering and Technology curriculum. Multidisciplinary courses are added supplement the latest trend and advanced technology in the selected stream of 
+engineering. Each group will provide an option to select one course. 
+Minor -Project -I:  The students are expected to identify the state -of -the -art technology in his/her domain of interest by an e xtensive literature survey and select 
+a topic from an emerging area relevant to their branch/interdisciplinary and define the problem for the project work. The problem could be defined to develop 
+prototypes for industrial needs. A team consisting of not more than 2-4 students shall be guided by a faculty member. This project work is to supplement and 
+prepare the students to take up major project work at higher semesters. A committee constituted by HOD consisting of minimum 2 faculty members shall 
+evaluate for CIE with suitable rubrics. The weightage of marks shall be 50% for the committee and 50% for the guide. There is a SEE (viva voce) examination 
+which shall be examined by two internal examiners recommended by the HoD.  
+Soft Skills -I: Training on communica tion skills, proficiency in English language and aptitude ability is arranged involving external resource.  The external resource 
+person shall be engaged in imparting the related knowledge and shall have only CIE as the evaluation component. There shall be one test conducted at the end 
+for 50 marks. The arrangement for CIE evaluation is to be done by the department and maintain the relevant documents. 
+Physical Education and Yoga : All students have to register for the courses namely Physical Education and Yo ga with the concerned course coordinator during the 
+first week of respective semester. Activities shall be carried out during the semester. Successful completion of the registered course and requisite CIE score is 
+mandatory for the award of the degree. The events shall be appropriately scheduled by the colleges and the same shall be reflected in the calendar prepared for 
+the Physical Education and Yoga activities. This course shall not be considered for vertical progression as well as for the calculation of SGPA and CGPA, but 
+completion of the course is mandatory for the award of degree.  
+AICTE activity point: Every regular student, who is admitted to the 4 -year degree program, is required to earn 100 activity points in addition to the total credits 
+earned for the program. The activity points earned by the student shall be reflected on the students VIII semester grade card. The activities to earn the points 
+can be spread over the duration of the program. However, minimum prescribed duration should be fulfilled. Activity points (non-credit) have no effect on 
+SGPA/CGPA and shall not be considered for vertical progression. In case student fails to earn the prescribed activity points; VIII semester grade card shall be 
+issued only after earning the required activity Points. Students shall be eligible for the award of degree only after the release of the VIII semester grade card.  
+ 
+ 
+ 
+ 
+ 
+--- Page 9 ---
+SDMCET : Syllabus 
+ 
+ 
+ 
+  
+ 
+ 
+9 
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+SDM College of Engineering and Technology 
+Department of Information Science and Engineering 
+VI Semester 
+Scheme of Teaching and Examination 2026-27  
+Sl. 
+No Course Course code Course Title 
+TD/PSB 
+Teaching Hours/Week  Examination   
+Lecture 
+Tutorial 
+Practical/ 
+Drawing 
+Duration in 
+hours 
+CIE Marks 
+SEE Marks 
+Total Marks 
+Credits 
+L T P 
+1 PCC  22UIS C600  Machine Learning  IS  4 0 0 03  50  100  100  4 
+2 PCC  22UIS C601  Computer Networks  IS  4 0 0 03  50  100  100  4 
+3 PCC  22UIS C602  Big Data Analytics  IS  3 0 0 03  50  100  100  3 
+4 PEC  22UISE6XX  Program Elective Course -II  IS  3 0 0 03  50  100  100  3 
+5 PEC  22UISE6XX  Program Elective Course -III  IS  3 0 0 03  50  100  100  3 
+6 OEC  22UISO6XX  Open Elective Course -I IS  3 0 0 03  50  100  100  3 
+7 PCCL  22UISL603  Web Technology Laboratory  IS  0 0 2 03  50  50  100  1 
+8 PCCL  22UISL604  Computer Networks Laboratory  IS  0 0 2 03  50  50  100  1 
+9 PROJ  22UISL605  Minor Project -II  IS  0 0 4 03  50  50  100  2 
+10  HSMS  22USSK606  Soft Skills -II  C-III  0 0 2 - 50  - 50  Audit  
+11  MC  22U PYK607  Physical Education and Yoga (PE & Y)  PE & Y  0 0 2 - 50  - 50  Audit  
+Total    10 00  24  
+Program Elective Course -II  
+1 PEC-II 22UISE621 Object Oriented Mod eling & Design Patterns IS 3 0 0 03 50 100 100 3 
+2 PEC-II 22UISE622 Advanced Database Management System IS 3 0 0 03 50 100 100 3 
+Program Elective Course – III  
+1 PEC -III  22UISE6 31  Storage Management  IS  3 0 0 03  50  100  100  3 
+--- Page 10 ---
+SDMCET : Syllabus 
+ 
+ 
+ 
+  
+ 
+ 
+10  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+2 PEC -III  22UISE632  Dev Ops  IS 3 0 0 03  50  100  100  3 
+Open Elective Course -I 
+1 OEC -I 22UIS O641  Agile Methodologies  IS  3 0 0 03  50  100  100  3 
+2 OEC -I 22UIS O642  Fintech  IS  3 0 0 03  50  100  100  3 
+HSMS: Humanity and management Science course, PCC: Professional Core Course, PCCL: Profess ional Core Course laboratory, AEC: Ability Enhancement course, 
+MC: Mandatory Course, L: Lecture, T: Tutorial, P: Practical S= SDA: Skill Development Activity, CIE: Continuous Internal Evaluation, SEE: Semester End Evaluation. K: 
+This letter in the course code indicates common to all the stream of engineering. PEC: Program elective course, OEC: Open elective course, PROJ: Projects. TD: 
+Teaching department, PSB: Paper setting Board. 
+Professional Elective Courses (PEC):  A professional elective (PEC) course is  intended to enhance the depth and breadth of educational experience in the 
+Engineering and Technology curriculum. Multidisciplinary courses are added supplement the latest trend and advanced technology in the selected stream of 
+engineering. Each group will provide an option to select one course. The minimum numbers of students’ strength for offering Open Elective Course are as 
+prescribed by the DAP. 
+Open Elective Courses (OEC): Students belonging to a particular stream of Engineering and Technology are en titled to opt for the open electives offered by their 
+parent Department and other departments provided that they satisfy the prerequisite condition if any. Registration to open electives shall be documented under 
+the guidance of the Program Coordinator/ Advisor/Mentor. The minimum numbers of students’ strength for offering Open Elective Course are as prescribed by the 
+DAP. 
+Minor-project-II: It is either a continuation of Minor-Project-I or a new project. The students are expected to identify the state-of-the-art technology in his/her 
+domain of interest by an extensive literature survey and select a topic from an emerging area relevant to their branch/interdisciplinary and define the problem for 
+the project work. The problem could be defined to develop prototypes for industrial needs. A team consisting of not more than 2-4 students shall be guided by a 
+faculty member. This project work is to supplement and prepare the students to take up major project work at higher semesters. A committee constituted by HOD 
+consisting of minimum 2 faculty members shall evaluate for CIE with suitable rubrics. The weightage of marks shall be 50% for the committee and 50% for the 
+guide. There is a SEE (viva voce) examination which shall be examined by two internal examiners recommended by the HoD.  
+Soft Skills-II: Training on communication skills, proficiency in English language and aptitude ability is arranged involving external resource. The external resource 
+person shall be engaged in imparting the related knowledge and shall have only CIE as the evaluation component. There shall be one test conducted at the end for 
+50 marks. The arrangement for CIE evaluation is to be done by the department and maintain the relevant documents. 
+Physical Education and Yoga : All students have to register for the courses namely Physical Education and Yoga with the concerned course coordinator during the 
+first week of respective semester. Activities shall be carried out during the semester. Successful completion of the registered course and requisite CIE score is 
+mandatory for the award of the degree. The events shall be appropriately scheduled by the colleges and the same shall be reflected in the calendar prepared for 
+the Physical Education and Yoga activities. This course shall not be considered for vertical progression as well as for the calculation of SGPA and CGPA, but 
+completion of the course is mandatory for the award of degree.  
+--- Page 11 ---
+SDMCET : Syllabus 
+ 
+ 
+ 
+  
+ 
+ 
+11  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+AICTE activity point: Every regular student, who is admitted to the 4 -year degree program, is required to earn 100 activity points in addition to the total credits 
+earned for the program. The activity points earned by the student shall be reflected on the students VIII semester grade card. The activities to earn the points can 
+be spread over the duration of the program. However, minimum prescribed duration should be fulfilled. Activity points (non-credit) have no effect on SGPA/CGPA 
+and shall not be considered for vertical progression. In case student fails to earn the prescribed activity points; VIII semester grade card shall be issued only after 
+earning the required activity Points. Students shall be eligible for the award of degree only after the release of the VIII semester grade card.  
+--- Page 12 ---
+SDMCET : Syllabus 
+  
+ 
+ 
+  
+ 
+ 
+12  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+V Semester 
+ 
+22UISC500       Project Management  and Economics           (3 -0-0) 3  
+                                                                                            Contact Hours: 39 
+Course Learning Objectives (CLOs):  
+Students should be able to understand the basic principles and components of 
+project management, Appreciate the integrated approach to managing projects, 
+apply the appropriate project management tools and techniques, Prepare project 
+schedules with reports.  
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will 
+be able to:  
+Mapping to POs (1-12)/ PSOs (13-14)  
+Substantial  
+Level (3) 
+Moderate  
+Level (2) 
+Slight  
+Level (1) 
+CO-1 
+Evaluate  software project 
+feasibility, business cases, and 
+governance frameworks for 
+strategic decision-making. 
+1, 2 11 12 
+CO-2 
+Analyze  system requirements 
+to select and tailor software 
+process, Agile, and DevOps 
+models. 
+1 2 12 
+CO-3 
+Construct  CPM/PERT networks 
+to estimate effort, duration, and 
+critical paths. 
+10 11 12 
+CO-4 
+Evaluate  project risks, resource 
+allocation, and tracking metrics 
+to design control strategies. 
+11 - 12 
+CO-5 
+Apply  quality standards, contract 
+management, and team 
+leadership to execute project 
+closeout. 
+5,10 1 12 
+  
+POs/PSOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO11 PO 12 PSO 13 PSO 14 
+Mapping 
+Level 2.67 2.5 - - 3.0 - - - - 3.0 2.33 1.0 - - 
+--- Page 13 ---
+SDMCET : Syllabus 
+  
+ 
+ 
+  
+ 
+ 
+13  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+Pre-requisites:  
+  Knowledge of software Engineering 
+Contents: 
+ 
+Unit-I 
+Project Management Essentials:  Introduction, importance of 
+software project management, software projects vs. other project 
+types, activities covered, project manager responsibilities, project 
+charter, stakeholders, setting objectives. 
+Management & Life Cycle:  Core management functions, 
+management control, project life cycle, traditional vs. modern project 
+management practices. 
+Project Evaluation & Portfolio Management. 
+Tools: MS Excel (Financial modeling), Lucidchart, Miro. 
+ 
+ 
+ 
+ 
+ 
+ 
+08 Hrs. 
+Unit-II 
+Project Planning Framework:  Overview of software project planning, 
+basic planning techniques, Step-Wise planning methodology. 
+Process Model Selection:  Build vs. buy decisions, traditional 
+software process models, balancing process structure with delivery 
+speed. 
+Agile & Modern Approaches:  Agile principles, Extreme Programming 
+(XP), Scrum, Lean software development, full-stack development & 
+DevOps integration, and the application of AI tools in software 
+management. 
+Tools: Kanban, Sprint Boards, Jira, Trello, Azure DevOps, Linear. 
+ 
+08 Hrs. 
+ 
+Unit -III  
+Software Effort Estimation:  Estimation fundamentals, hazards of 
+over/under-estimation, estimation approaches. 
+Algorithmic Estimation Models:  Albrecht Function Point Analysis, 
+COSMIC Full Function Points, COCOMO II parametric model, cost 
+estimation, staffing patterns, schedule compression. 
+Activity Planning & Scheduling:  Sequencing activities, network 
+planning models, forward and backward pass calculations, Critical 
+Path Method (CPM), Gantt Chart. 
+Tools : USC COCOMO II Tool, Function Point Calculators, MS Project, 
+ProjectLibre, GanttProject. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+08 Hrs. 
+--- Page 14 ---
+SDMCET : Syllabus 
+  
+ 
+ 
+  
+ 
+ 
+14  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+Unit-IV 
+Risk Management Framework : Risk identification, assessment, and 
+planning framework; Boehm's Top 10 risks and countermeasures, 
+PERT analysis. 
+Resource Allocation:  Identifying resource requirements, resource 
+scheduling, critical path adjustment, cost schedules and publishing. 
+Monitoring & Control . 
+Tools: Git / GitHub,  08 Hrs. 
+Unit -V 
+Managing Contracts:  Types of contracts, contract placement stages, 
+typical contract terms, contract administration, and acceptance testing. 
+Managing People & Teams:  Organizational behavior, job selection, 
+motivation models, stress management, team dynamics, 
+virtual/dispersed teams, communication planning, and leadership. 
+Software Quality & Project Closeout. 
+Tools : GitHub Actions, SonarQube, Confluence, MS Teams. 07 Hrs. 
+Reference Books:  
+1) Bob Hughes, Mike Cotterell, and Rajib Mall, "Software Project 
+Management", 7th Edition, McGraw Hill Education, 2026  
+2) Prasanna Chandra, “Project Planning Analysis Selection 
+Financing Implementation & Review”, 10 th  Edition, Tata McGraw 
+Hill Publication, 2023. 
+3) Harold Kerzner, “Project Management A System approach to 
+Planning Scheduling & Controlling”, John Wiley & Sons Inc., 12 th  
+Edition, 2017. 
+4) Rory Burke, “Project Management – Planning and Controlling 
+Techniques”, John Wiley & Sons, 5th  Edition, 2013.  
+ 
+22UISC501  Programming with Java      (4 -0-0) 4  
+                                                                                       Contact Hours: 52 
+Course Learning Objectives (CLOs):  
+Students should be able to write object-oriented code for a given problem applying 
+the Java language features. 
+ 
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will 
+be able to:  
+Mapping to POs (1-12)/ PSOs (13-14)  
+Substantial  
+Level (3) 
+Moderate  
+Level (2) 
+Slight  
+Level (1) 
+--- Page 15 ---
+SDMCET : Syllabus 
+  
+ 
+ 
+  
+ 
+ 
+15  
+ 
+V & VI Sem. B. E. (ISE): 2026-27 
+CO-1 
+Implement  the concepts of 
+object-oriented programming 
+using Java language. 
+1, 13,14 2 3,12 
+CO-2 Illustrate  the concept of Interface and Packages. 13, 14 1,2,3 12 
+CO-3 
+Apply  multi-threaded 
+programming and exception 
+handling in Java programs. 
+1, 13,14 2 3,12 
+CO-4 
+Write  programs to solve a given 
+problem using Generics and 
+Collection Frameworks . 
+1,13,14 2 12 
+CO-5 
+Use  JDBC to write programs that 
+can interact with the database  
+and  Apply  the extended features 
+in coding. 
+1,5 2, 13,14 3,12 
+Pre-requisites:  
+1. Basic Programming Skill 
+2. Exposure to Object Oriented Programming Paradigm 
+ 
+Contents: 
+Unit-I 
+Introduction to Java :Salient features of Java, Object-Oriented 
+Programming Approach, Byte Code, JVM; Basic constructs of the 
+language, Typecasting; Arrays, String and StringBuffer. 
+Classes: Class Fundamentals, Declaring objects, Object Reference 
+Variables, constructors, this keyword, Garbage collection, finalize( ) 
+method. 10 Hrs. 
+Unit-II 
+Inheritance: Inheritance basics, super keyword, Multi-level hierarchy, 
+Method overriding, Dynamic Method Dispatch.   
+Packages and Interfaces : Packages, Access Protection, Importing 
+packages, Interfaces.  10 Hrs. 
+ 
+ 
+ 
+POs/PSOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO 11 PO 12 PSO 13 PSO 14 
+Mapping 
+Level 2.8 2.0 1.25 - 3.0 - - - - - - 1.0 2.8 2.8 

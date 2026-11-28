@@ -1,0 +1,35 @@
+# Dependencies & build outputs
+**/node_modules/
+**/dist/
+**/dist-ssr/
+server/target/
+server/data/
+server/uploads/
+
+# Expo & mobile native caches
+mobile-app/.expo/
+mobile-app/web-build/
+mobile-app/ios/
+mobile-app/android/
+mobile-app/.kotlin/
+
+# Environment & local secrets
+**/.env
+**/.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Python & OS / Editor temp files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+*.sw?
+~$*
+.idea/
+.vscode/*
+!.vscode/extensions.json

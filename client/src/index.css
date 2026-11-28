@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #D95D39;
+    --primary-dark: #C84B28;
+    --primary-light: #E06F4D;
+    --accent: #D95D39;
+    --accent-dark: #C84B28;
+    --bg-canvas: #F8F9FA;
+    --bg-card: #FFFFFF;
+    --bg-sand: #F4EFEA;
+    --text-dark: #111827;
+    --text-muted: #4B5563;
+    --border-subtle: #E5E7EB;
+  }
+
+  body {
+    background-color: #F8F9FA;
+    color: #111827;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Architectural Ambient Dot Grid - Warm Terracotta on Alabaster */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(217, 93, 57, 0.05) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #E5E7EB;
+}
+
+.glass-panel-terracotta {
+  background: rgba(244, 239, 234, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 93, 57, 0.2);
+}
+
+/* Subtle modern card shadow with soft ambient tone */
+.card-elevation {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+}
+
+.card-elevation-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-elevation-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(17, 24, 39, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D95D39;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C84B28;
+}
+
+/* Text highlight */
+::selection {
+  background: #FCECE8;
+  color: #C84B28;
+}
+
+/* Focus outline override (Terracotta) */
+:focus-visible {
+  outline: 2px solid #D95D39;
+  outline-offset: 2px;
+}

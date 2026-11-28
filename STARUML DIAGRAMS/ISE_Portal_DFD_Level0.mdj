@@ -1,0 +1,339 @@
+{
+  "_type": "Project",
+  "_id": "v11K9B8xEabV2isDDf304e",
+  "name": "ISE Department Web Portal",
+  "ownedElements": [
+    {
+      "_type": "DFDDataFlowModel",
+      "_id": "Q/oVctlpc6uRZ+txe8EjzA",
+      "_parent": {
+        "$ref": "v11K9B8xEabV2isDDf304e"
+      },
+      "name": "DFD Level 0 - ISE Portal",
+      "ownedElements": [
+        {
+          "_type": "DFDDiagram",
+          "_id": "jp8XzRs0LU5XO+XIdlu/a+",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Figure 5: Data Flow Diagram (DFD Level 0 - Context Diagram) of ISE Department Web Portal",
+          "defaultDiagram": true,
+          "ownedViews": [
+            {
+              "_type": "DFDProcessView",
+              "_id": "bS+WFFui409hKgHLe1FvYi",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "iCOoxvSQSNFnviw2VueE0u"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "containerChangeable": false,
+              "left": 440,
+              "top": 300,
+              "width": 320,
+              "height": 200,
+              "subViews": []
+            },
+            {
+              "_type": "DFDExternalEntityView",
+              "_id": "qdHPF1GZrrsmYmxd5sjpKq",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "Rst9gGr9dBUtV2+9NrJrbW"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "containerChangeable": false,
+              "left": 60,
+              "top": 80,
+              "width": 220,
+              "height": 120,
+              "subViews": []
+            },
+            {
+              "_type": "DFDExternalEntityView",
+              "_id": "FXtNL+mhPNLyiPzTiO1njj",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "MPY/CvxxWzfhbX7iYwDGOf"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "containerChangeable": false,
+              "left": 60,
+              "top": 340,
+              "width": 220,
+              "height": 120,
+              "subViews": []
+            },
+            {
+              "_type": "DFDExternalEntityView",
+              "_id": "Dke9w+VB5HF9/XNWauOzNY",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "5c48XZjCdg3fFJZ26EZXP+"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "containerChangeable": false,
+              "left": 60,
+              "top": 600,
+              "width": 220,
+              "height": 120,
+              "subViews": []
+            },
+            {
+              "_type": "DFDExternalEntityView",
+              "_id": "JWuY7Z36JwXImyBeSVcjfY",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "slwkMW7nv3AQVyHkdPGtzE"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "containerChangeable": false,
+              "left": 920,
+              "top": 340,
+              "width": 220,
+              "height": 120,
+              "subViews": []
+            },
+            {
+              "_type": "DFDDataFlowView",
+              "_id": "7cjk3yth/+8RtItTKMbjix",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "45EasmNy6VaVvr3gNy1ZFC"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "bS+WFFui409hKgHLe1FvYi"
+              },
+              "tail": {
+                "$ref": "qdHPF1GZrrsmYmxd5sjpKq"
+              },
+              "lineStyle": 1,
+              "points": "170:140;600:400",
+              "subViews": []
+            },
+            {
+              "_type": "DFDDataFlowView",
+              "_id": "PCBfTwcV/9u4cJhBoNXA7U",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "myUIThue/JZuenDTG0zy2k"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "bS+WFFui409hKgHLe1FvYi"
+              },
+              "tail": {
+                "$ref": "FXtNL+mhPNLyiPzTiO1njj"
+              },
+              "lineStyle": 1,
+              "points": "170:400;600:400",
+              "subViews": []
+            },
+            {
+              "_type": "DFDDataFlowView",
+              "_id": "2dAnBVLpuE27/yBGx3WC+9",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "bTwHdWux0ACK5UkEZwTUqd"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "bS+WFFui409hKgHLe1FvYi"
+              },
+              "tail": {
+                "$ref": "Dke9w+VB5HF9/XNWauOzNY"
+              },
+              "lineStyle": 1,
+              "points": "170:660;600:400",
+              "subViews": []
+            },
+            {
+              "_type": "DFDDataFlowView",
+              "_id": "hdVq/Q7TX5jGnVG6pzQjNF",
+              "_parent": {
+                "$ref": "jp8XzRs0LU5XO+XIdlu/a+"
+              },
+              "model": {
+                "$ref": "Hf6AeR4MrCuWsYeaL6z+D9"
+              },
+              "visible": true,
+              "enabled": true,
+              "selected": false,
+              "lineColor": "#000000",
+              "fontColor": "#000000",
+              "font": "Arial;13;0",
+              "head": {
+                "$ref": "JWuY7Z36JwXImyBeSVcjfY"
+              },
+              "tail": {
+                "$ref": "bS+WFFui409hKgHLe1FvYi"
+              },
+              "lineStyle": 1,
+              "points": "600:400;1030:400",
+              "subViews": []
+            }
+          ]
+        },
+        {
+          "_type": "DFDProcess",
+          "_id": "iCOoxvSQSNFnviw2VueE0u",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "P 0.0\nISE Department Web Portal"
+        },
+        {
+          "_type": "DFDExternalEntity",
+          "_id": "Rst9gGr9dBUtV2+9NrJrbW",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "External User / Visitor"
+        },
+        {
+          "_type": "DFDExternalEntity",
+          "_id": "MPY/CvxxWzfhbX7iYwDGOf",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Enrolled Student"
+        },
+        {
+          "_type": "DFDExternalEntity",
+          "_id": "5c48XZjCdg3fFJZ26EZXP+",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Faculty Instructor"
+        },
+        {
+          "_type": "DFDExternalEntity",
+          "_id": "slwkMW7nv3AQVyHkdPGtzE",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "HOD / Dept Admin"
+        },
+        {
+          "_type": "DFDDataFlow",
+          "_id": "45EasmNy6VaVvr3gNy1ZFC",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Public info requests",
+          "source": {
+            "$ref": "Rst9gGr9dBUtV2+9NrJrbW"
+          },
+          "target": {
+            "$ref": "iCOoxvSQSNFnviw2VueE0u"
+          }
+        },
+        {
+          "_type": "DFDDataFlow",
+          "_id": "myUIThue/JZuenDTG0zy2k",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Login, attendance & marks queries",
+          "source": {
+            "$ref": "MPY/CvxxWzfhbX7iYwDGOf"
+          },
+          "target": {
+            "$ref": "iCOoxvSQSNFnviw2VueE0u"
+          }
+        },
+        {
+          "_type": "DFDDataFlow",
+          "_id": "bTwHdWux0ACK5UkEZwTUqd",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Login, attendance & CIE marks entry",
+          "source": {
+            "$ref": "5c48XZjCdg3fFJZ26EZXP+"
+          },
+          "target": {
+            "$ref": "iCOoxvSQSNFnviw2VueE0u"
+          }
+        },
+        {
+          "_type": "DFDDataFlow",
+          "_id": "Hf6AeR4MrCuWsYeaL6z+D9",
+          "_parent": {
+            "$ref": "Q/oVctlpc6uRZ+txe8EjzA"
+          },
+          "name": "Feedback & academic analytics",
+          "source": {
+            "$ref": "iCOoxvSQSNFnviw2VueE0u"
+          },
+          "target": {
+            "$ref": "slwkMW7nv3AQVyHkdPGtzE"
+          }
+        }
+      ]
+    }
+  ]
+}

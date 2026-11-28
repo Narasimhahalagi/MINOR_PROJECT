@@ -1,0 +1,719 @@
+
+--- Page 1 ---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+College Vision and Mission 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Academic Program: UG 
+Academic Year 2026-27 
+Syllabus 
+Stream: Computer Science and Engineering 
+Branch: Information Science and Engineering 
+I & II Semester B.E 
+ 
+SHRI DHARMASTHALA MANJUNATHESHWARA COLLEGE OF 
+ENGINEERING & TECHNOLOGY,  
+DHARWAD – 580 002 
+ (An Autonomous Institution approved by AICTE & Affiliated to VTU, Belagavi) 
+ 
+ 
+Ph: 0836-2447465          Fax:0836-2464638            Web: www.sdmcet.ac.in 
+ 
+--- Page 2 ---
+SDMCET : SYLLABUS 
+  
+ 
+1 I & II Sem. B. E. (ISE): 2026-27 
+ 
+SDM College of Engineering & Technology, Dharwad 
+ 
+It is certified that the scheme and syllabus for I& II semester of UG program in 
+Information Science & Engineering is recommended by Board of Studies of 
+Information Science & Engineering and approved by the Academic Council, 
+SDM College of Engineering & Technology, Dharwad. This scheme and 
+syllabus will be in force from the academic year 2026-27 till further revision. 
+ 
+ 
+Principal       Chairman BoS & HoD 
+ 
+--- Page 3 ---
+SDMCET : SYLLABUS 
+  
+ 
+2 I & II Sem. B. E. (ISE): 2026-27 
+ 
+College Vision and Mission 
+ 
+SDMCET-Vision 
+ 
+ 
+ 
+ 
+Mission 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SDMCET- Quality Policy 
+ In its quest to be a role model institution, committed to meet or exceed 
+the utmost interest of all the stake holders. 
+ 
+SDMCET- Core Values 
+ Competency 
+ Commitment  
+ Equity 
+ Team work and  
+ Trust 
+To develop competent professionals with human values. 
+ To have contextually relevant Curricula. 
+ To promote effective Teaching Learning Practices supported 
+by Modern Educational Tools and Techniques. 
+ To enhance Research Culture. 
+ To involve Industrial Expertise for connecting classroom 
+content to real life situations. 
+ To inculcate Ethics and impart soft-skills leading to overall 
+Personality Development 
+--- Page 4 ---
+SDMCET : SYLLABUS 
+  
+ 
+3 I & II Sem. B. E. (ISE): 2026-27 
+ Department Vision and Mission 
+Vision: 
+ 
+ To develop competent Information Technology Engineers having 
+complete Knowledge and skills in contemporary Information Technology 
+practices. 
+ 
+Mission: 
+ 
+ To develop contemporary curriculum in information technology 
+delivered using innovative teaching learning practices and ICT tools. 
+ To provide facilities for relevant research and expose students to the 
+best industry practices in Information Technology. 
+ To inculcate the best moral values and professional ethics in students. 
+ 
+Program Educational Objectives (PEOs): 
+ 
+ Develop into Information Technology Professionals with expertise in 
+providing solutions to Information Engineering problems. 
+ Pursue higher studies with the sound knowledge of basic concepts and 
+skills in basic science, humanities and Information Technology 
+disciplines.  
+ Exhibit professionalism and team work by providing the environment for 
+exploring current technology trends through collaborative and 
+complementary work ethics. 
+--- Page 5 ---
+SDMCET : SYLLABUS 
+  
+ 
+4 I & II Sem. B. E. (ISE): 2026-27 
+Program Outcomes (POs):  
+PO1: Engineering Knowledge: Apply knowledge of mathematics, natural 
+science, computing, engineering fundamentals and an engineering 
+specialization as specified in WK1 to WK4 respectively to develop to the 
+solution of complex engineering problems. 
+PO2: Problem Analysis: Identify, formulate, review research literature and 
+analyze complex engineering problems reaching substantiated 
+conclusions with consideration for sustainable development. (WK1 to 
+WK4) 
+PO3: Design/Development of Solutions: Design creative solutions for 
+complex engineering problems and design/develop 
+systems/components/processes to meet identified needs with 
+consideration for the public health and safety, whole-life cost, net zero 
+carbon, culture, society and environment as required. (WK5) 
+PO4: Conduct Investigations of Complex Problems: Conduct 
+investigations of complex engineering problems using research-based 
+knowledge including design of experiments, modelling, analysis & 
+interpretation of data to provide valid conclusions. (WK8). 
+PO5: Engineering Tool Usage: Create, select and apply appropriate 
+techniques, resources and modern engineering & IT tools, including 
+prediction and modelling recognizing their limitations to solve complex 
+engineering problems. (WK2 and WK6) 
+PO6: The Engineer and The World: Analyze and evaluate societal and 
+environmental aspects while solving complex engineering problems for 
+its impact on sustainability with reference to economy, health, safety, 
+legal framework, culture and environment. (WK1, WK5, and WK7). 
+PO7: Ethics: Apply ethical principles and commit to professional ethics, 
+human values, diversity and inclusion; adhere to national & 
+international laws. (WK9) 
+PO8:  Individual and Collaborative Teamwork: Function effectively  as 
+an individual, and as a member or leader in diverse/multi-disciplinary 
+teams. 
+PO9: Communication: Communicate effectively and inclusively within the 
+engineering community and society at large, such as being able to 
+comprehend and write effective reports and design documentation, 
+--- Page 6 ---
+SDMCET : SYLLABUS 
+  
+ 
+5 I & II Sem. B. E. (ISE): 2026-27 
+make effective presentations considering cultural, language, and 
+learning differences 
+PO10: Project Management and Finance: Apply knowledge and 
+understanding of engineering management principles and economic 
+decision-making and apply these to one’s own work, as a member and 
+leader in a team, and to manage projects and in multidisciplinary 
+environments. 
+PO11: Life-Long Learning: Recognize the need for, and have the 
+preparation and ability for i) independent and life-long learning ii) 
+adaptability to new and emerging technologies and  iii) critical thinking 
+in the broadest context of technological change. 
+ 
+Knowledge and Attitude Profile (WK)  
+WK1: A systematic, theory-based understanding of the natural sciences 
+applicable to the discipline and awareness of relevant social sciences. 
+ 
+WK2: Conceptually-based mathematics, numerical analysis, data analysis, 
+statistics and formal aspects of computer and information science to 
+support detailed analysis and modelling applicable to the discipline.  
+ 
+WK3: A systematic, theory-based formulation of engineering fundamentals 
+required in the engineering discipline. 
+ 
+WK4: Engineering specialist knowledge that provides theoretical frameworks 
+and bodies of knowledge for the accepted practice areas in the 
+engineering discipline; much is at the forefront of the discipline. 
+ 
+WK5: Knowledge, including efficient resource use, environmental impacts, 
+whole-life cost, re-use of resources, net zero carbon, and similar 
+concepts, that supports engineering design and operations in a 
+practice area.  
+ 
+WK6: Knowledge of engineering practice (technology) in the practice areas in 
+the engineering discipline.  
+ 
+WK7: Knowledge of the role of engineering in society and identified issues in 
+engineering practice in the discipline, such as the professional 
+responsibility of an engineer to public safety and sustainable 
+development.  
+ 
+--- Page 7 ---
+SDMCET : SYLLABUS 
+  
+ 
+6 I & II Sem. B. E. (ISE): 2026-27 
+WK8: Engagement with selected knowledge in the current research literature 
+of the discipline, awareness of the power of critical thinking and 
+creative approaches to evaluate emerging issues.  
+ 
+WK9: Ethics, inclusive behaviour and conduct. Knowledge of professional 
+ethics, responsibilities, and norms of engineering practice. Awareness 
+of the need for diversity by reason of ethnicity, gender, age, physical 
+ability etc. with mutual understanding and respect, and of inclusive 
+attitudes. 
+ 
+Sustainable Development Goals 
+ 
+SDG1:No Poverty 
+SDG2:Zero Hunger 
+SDG3:Good Health and Well-being 
+SDG4:Quality Education 
+SDG5:Gender Equality 
+SDG6:Clean Water and Sanitation 
+SDG7:Affordable and Clean Energy 
+SDG8:Decent Work and Economic Growth 
+SDG9:Industry, Innovation, and Infrastructure 
+SDG10:Reduced Inequalities 
+SDG11:Sustainable Cities and Communities 
+SDG12:Responsible Consumption and Production 
+SDG13:Climate Action  
+SDG14:Life Below Water 
+SDG15:Life on Land 
+SDG16:Peace, Justice, and Strong Institutions 
+SDG17:Partnerships for the Goals 
+--- Page 8 ---
+SDMCET : SYLLABUS 
+  
+ 
+7 I & II Sem. B. E. (ISE): 2026-27 
+SDM College of Engineering and Technology, 
+Dharwad. 
+B.E. in Information Science and Engineering, 
+Scheme of Teaching and Examinations 2026-27 
+Outcome-Based Education (OBE) and Choice-Based Credit System(CBCS) (Effective from the academic year 2026-27) 
+I SEMESTER (Chemistry Cycle) 
+Sl. 
+No Course Course Code Course Title 
+Teaching 
+Department 
+(TD) and 
+Question Paper 
+Setting Board 
+(PSB) 
+Teaching & Learning Scheme Examination 
+Credits 
+CI LI 
+TW & SL 
+# TH/S 
+Duration in hours 
+CIE Marks 
+SEE Marks 
+Total Marks 
+L T P SL 
+1 ASC (IC) 
+ 
+26UMATCS11 Mathematics-I for CS Stream Maths 42 0 28 50 120 3 50 100 100 4 
+2 ASC (IC) 26UCHECS12 Chemistry for CS Stream Chemistry 42 0 28 50 120 3 50 100 100 4 
+3 ESC 26UPCP13 Principles of C Programming ISE 28 0 28 34 90 3 50 100 100 3 
+4 ESC-I 26UESC141 Introduction to Electrical Engineering  EEE 42 0 0 48 90 3 50 100 100 3 
+5 ETC 26UETC151 Introduction to AI and its application ISE 42 0 0 48 90 3 50 100 100 3 
+6 HSMC 26UPWS16 Professional Writing Skills in English Humanities 14 0 0 16 30 1 50 50 100 1 
+7 HSMC 26UICO17 Indian Constitution Humanities 14 0 0 16 30 1 50 50 100 1 
+8 AEC 26UBEC18 Biology for Engineers ISE 14 0 0 16 30 1 50 50 100 1 
+Total     600  400 400 800 20 
+9 AICTE Activity Points (Students have to earn 100 Activity points between 1-8 semester) Compulsory requirement for the award of the Degree 
+# TH/S- Total Hours per Semester, TW & SL- Term Work & Self Learning 
+ 
+--- Page 9 ---
+SDMCET : SYLLABUS 
+  
+ 
+8 I & II Sem. B. E. (ISE): 2026-27 
+SDM College of Engineering and Technology, 
+Dharwad. 
+B.E. in Information Science and Engineering, 
+Scheme of Teaching and Examinations 2026 
+Outcome-Based Education(OBE)and Choice-Based Credit System (CBCS) (Effective from the academic year 2026-27) 
+II SEMESTER (Chemistry Cycle) 
+Sl. 
+No Course Course Code Course Title 
+Teaching 
+Department 
+(TD) and 
+Question 
+Paper Setting 
+Board(PSB) 
+Teaching & Learning Scheme Examination 
+Credits 
+CI LI 
+TW & SL 
+# TH/S 
+Duration in 
+hours 
+CIE Marks 
+SEE Marks 
+Total Marks 
+L T P SL 
+1 ASC (IC) 26UMATCS21 Mathematics- II for CS Stream Maths 42 0 28 50 120 3 50 100 100 4 
+2 ASC (IC) 26UPHYCS22 Physics for CS Stream Physics 42 0 28 50 120 3 50 100 100 4 
+3 ESC 26UCED23 Computer-Aided Engineering Drawing Mechanical 28 0 28 34 90 3 50 100 100 3 
+4 ESC-II 26UESC243 Introduction to Electronics & Communication Engineering ECE 42 0 0 48 90 3 50 100 100 3 
+5 PLC(IC) 26UPLC254 Advanced C Programming ISE 28 0 28 34 90 3 50 100 100 3 
+6 HSMC 26UENG26 Communicative English Humanities 14 0 0 16 30 1 50 50 100 1 
+7 HSMC 26UKSK27/ 26UKBK27 Samskrutika Kannada/ Balake Kannada Humanities 14 0 0 16 30 1 50 50 100 1 
+8 AEC 26UIDT28 Innovation and Design Thinking ISE 14 0 0 16 30 1 50 50 100 1 
+Total     600  400 400 800 20 
+9 AICTE Activity Points (Students have to earn 100 Activity points between 1-8 semester) Compulsory requirement for the award of the Degree 
+ # TH/S- Total Hours per Semester, TW & SL- Term Work & Self Learning 
+ 
+--- Page 10 ---
+  SDMCET SYLLABUS 
+  
+ 
+9 I & II Sem. B. E. (ISE): 2026-27 
+26UMATCS11 Mathematics-I for CS stream             (42-0-28-50) 4    
+           Total Hours:120 
+Course Learning Objectives (CLOs): This course focuses on the following 
+learning perspectives: 
+ Familiarize the importance of vector calculus to compute derivatives, and learn 
+concepts of   multi-variable to apply to computer science and engineering. 
+ Develop the knowledge of Equation Linear Algebra to solve the system of 
+equations and to apply to computer science and engineering.  
+ Analyze the importance of differential equations to computer science and 
+engineering. 
+ 
+Course Outcomes (COs): 
+ 
+ 
+Pre-requisite: Knowledge of fundamentals of calculus, vectors, matrices. 
+ 
+Description of the Course Outcome: At 
+the end of the course the student will be 
+able to 
+ 
+Mapping to POs (1-11) 
+ 
+Substantial 
+Level  (1) 
+ 
+Moderate 
+Level  (2) 
+Slight 
+Level  (3) 
+ CO-1 Solve the partial differential equations 
+to compute rate of change of 
+multivariate functions. 
+- - 1,2,11  
+CO-2 
+ 
+Analyze vector fields for applications in 
+computer science engineering. - 1,2,11  - 
+CO-3 
+ 
+Analyze the solution of linear and non-
+linear ordinary differential equations. 
+Solve higher order differential 
+equations. 
+- 1,2,11 
+ 
+- 
+CO-4 
+ 
+Apply use of matrix theory for solving 
+for system of linear equations and 
+compute Eigen values and eigen 
+vectors. 
+- - 
+ 
+1,2,11  
+CO-5 
+ 
+Implement solutions for various 
+mathematical problems using Python. - 5 1,2,11 
+POs 1 2 3 4 5 6 7 8 9 10 11 
+Mapping Level 1.4 1.4 - - 2 - - - - - 1.4 
+--- Page 11 ---
+  SDMCET SYLLABUS 
+  
+ 
+10 I & II Sem. B. E. (ISE): 2026-27 
+Contents: 
+Unit-I 
+Calculus 
+Partial differentiation, total derivative, differentiation of composite functions. 
+Jacobian, Statements of Taylor’s and Maclaurin’s series expansion for two 
+variables-problems.Maxima and minima for a function of two variables. 
+Problems. 
+ 
+ 
+ 
+08 Hrs. 
+Unit-II 
+Vector Calculus 
+Scalar and Vector fields, Gradient, directional derivative, curl and 
+divergence- physical interpretation, solenoidal vector fields, irrotational 
+vector fields and scalar potential. Problems. Introduction to polar co-
+ordinates and polar curves. Curvilinear coordinates: Scale factors, base 
+vectors, Cylindrical polar coordinates, Spherical polar coordinates, 
+transformation between Cartesian and curvilinear systems, orthogonality. 
+Problems. 
+ 
+ 
+ 
+ 
+ 
+09 Hrs. 
+Unit-III 
+Differential Equations of First and Higher Order 
+Linear and Bernoulli’s differential equations. Exact and reducible to exact 
+differential equations with integrating factors. Homogeneous and non-
+homogeneous Differential equations of higher order with constant 
+coefficients. Inverse differential operators-eax, sin(ax+b),cos(ax+b) and xn 
+ 
+ 
+ 
+09 Hrs. 
+Unit-IV 
+Linear Algebra -1 
+Elementary row transformations of a matrix, Row reduced echelon form 
+and Rank of a matrix. Consistency and Solution of system of linear 
+equations - Gauss-Elimination method, Gauss-Jordon method and Gauss-
+Seidel method. Application to traffic flow 
+ 
+ 
+ 
+ 
+ 
+ 
+08 Hrs. 
+ 
+Unit-V 
+Linear Algebra -2 
+Eigen values and Eigenvectors, Rayleigh’s power method to find the 
+dominant Eigen value and Eigenvector. Modal matrix, Diagonalization of 
+the matrix. Inverse of a matrix by Cayley-Hamilton theorem. 
+ 
+ 
+ 
+08 Hrs. 
+ 
+ 
+ 
+--- Page 12 ---
+  SDMCET SYLLABUS 
+  
+ 
+11 I & II Sem. B. E. (ISE): 2026-27 
+ 
+List of Laboratory experiments (2 hours/week, 14 lab sessions) 
+1. Introduction, Basics of Python. 
+2. Programming Structure in Python. 
+3. D plots for Cartesian. 
+4. 2D plots for polar curves. 
+5. Finding partial derivatives and Jacobian.  
+6. Expansion of Taylor’s and Maclaurin’s series. 
+7. Finding maxima and minima of two variables. 
+8. Finding gradient, divergence and curl. 
+9. Solving differential equations of first order. 
+10. Solving differential equations of higher order. 
+11. Finding rank, reduced echelon form, solving system of linear equations  
+      using Gauss elimination method. 
+12. Solving system of linear equations using Gauss-Seidal method. 
+13. Determine Eigen values and Eigen vectors. 
+14. Find the dominant Eigen value and corresponding Eigen vector by  
+     Rayleigh's power method. 
+ 
+Suggested softwares: Mathematica/MATLAB/Python/Scilab 
+Software used: Python 
+ 
+Reference Books: 
+1) B. S. Grewal, Higher Engineering Mathematics, Hanna publishers,44th 
+Ed., 2021 
+2) E.Kreyszig, Advanced Engineering Mathematics, John Wiley & Sons, 
+10th Ed., 2018. 
+3) Gilbert Strang, Linear Algebra and its Applications, Dengage 
+Publications, 4th Ed., 2022. 
+ 
+26UCHECS12 Chemistry for CS Stream                 (42-0-28-50) 4    
+Total Hours:120 
+Course Learning Objectives (CLOs): This course focuses on the following learning 
+perspectives: 
+ To enable students to acquire knowledge on principles of chemistry for 
+engineering applications. 
+  To develop an intuitive understanding of chemistry by emphasizing the related 
+branches of engineering. 
+--- Page 13 ---
+  SDMCET SYLLABUS 
+  
+ 
+12 I & II Sem. B. E. (ISE): 2026-27 
+  To provide students with a solid foundation in analytical reasoning required to 
+solve societal problems. 
+ 
+Course Outcomes (COs): 
+ 
+ 
+Contents: 
+Unit-I 
+Memory Devices: Introduction, organic semiconductors: types of organic 
+semiconductors used in memory devices, p-type semiconductor-
+pentacene and n-type semiconductor- perfluoropentacene. Construction, 
+working and advantages of pentacene semiconductor chip. 
+Display Systems: Introduction, liquid crystals (LCs)-classification, 
+properties and its applications. Construction, working principle and 
+ 
+ 
+ 
+ 
+ 
+Description of the Course Outcome: At the 
+end of the course the student will be able to 
+ 
+Mapping to POs (1-11) 
+ 
+Substantial 
+Level  (1) 
+ 
+Moderate 
+Level  (2) 
+Slight 
+Level  (3)
+ CO-1 Explain the working and application of 
+organic memory devices and modern 
+display technologies. 
+1 - 2,3 
+CO-2 
+ 
+Elucidate quantum confinement 
+phenomena, size dependent physio-
+chemical properties, polymer molecular 
+weight distribution and synthesis. 
+1 2 3,4 
+CO-3 
+ 
+Apply and analyse electrochemical 
+principles with respect to advanced 1 2 11 
+CO-4 
+ 
+Apply the concept of electrochemistry 
+in chemical analysis using sensors, and 
+suitable corrosion protection 
+techniques.  
+1 2 3 
+CO-5 
+ 
+Analyse biomaterials and their 
+applications in sustainable technologies.  1,7 - 2,6,11 
+POs 
+ 
+1 2 3 4 5 6 7 8 9 10 11 
+Mapping 
+Level 3.0 1.6 1.0 1.0 - 1.0 3 - - - 1.0 
+--- Page 14 ---
+  SDMCET SYLLABUS 
+  
+ 
+13 I & II Sem. B. E. (ISE): 2026-27 
+applications of Light Emitting Diodes (LEDs), Organic Light Emitting 
+Diodes (OLEDs) and Quantum Light Emitting Diodes (QLEDs). 
+08 Hrs. 
+ 
+Unit-II 
+Quantum Dots: Introduction, size dependent properties: quantum 
+confinement effect, surface-to-volume ratio & electrical conductance. 
+Synthesis of SiO2 nanoparticle by solgel method. Construction, working 
+principles and applications of quantum dot sensitized solar cells 
+(QDSSCs). 
+Polymer: Introduction, number average and weight average molecular 
+weight of thepolymers and numerical problems. Synthesis and properties of 
+nylon- 6,6 and its advantages in 3D printing applications. Synthesis, 
+properties and applications of polyvinyl chloride and PMMA. 
+Conducting polymers- Introduction, synthesis of polyaniline, conduction 
+mechanism and its engineering applications. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+08 Hrs. 
+Unit-III 
+Energy Systems: Introduction, basic overview of Nerns’t equation. 
+Construction and working of concentration cell and numerical 
+problems. Batteries -component of batteries, classification of batteries. 
+Characteristic of batteries – Capacity, Electrical storage density, Energy 
+efficiency, cycle life and shelf life.  Construction, working and application of 
+Li-ion battery.  
+Next-Generation Energy Devices: Introduction, construction and working 
+of sodium ion battery for EV applications. Construction and working of 
+super capacitors and its applications. 
+Sustainable Energy Devices: Introduction, fuel cells, difference between 
+fuel cell andbattery. Construction, working principle, applications and 
+limitations of solid-oxide fuel cell (SOFCs) and solar photovoltaic cell (PV 
+cell). Production of green hydrogen by photocatalytic water splitting by 
+TiO2catalyst and its advantages. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+09 Hrs. 
+Unit-IV 
+Sensors: Introduction, terminologies-Transducer, Actuators and Sensors. 
+Conductometric sensor-principle, construction and its application in the 
+estimation of acid mixture. Colorimetric sensor-principle, instrumentation 
+and its application in the estimation of copper. Electrochemical sensors- 
+principle, construction and its application in the detection of DO and 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+--- Page 15 ---
+  SDMCET SYLLABUS 
+  
+ 
+14 I & II Sem. B. E. (ISE): 2026-27 
+pharmaceuticals (Diclofenac)in liquid sample. 
+Corrosion: Introduction, factors affecting rate of corrosion: Nature of 
+corrosive product, Anode and Cathode area, pH and conductivity of media. 
+Electrochemical theory of corrosion, types of corrosion-differential metal 
+and differential aeration corrosion:waterline and pitting corrosion, stress 
+corrosion. Corrosion control- galvanization and anodization. Vapour 
+corrosion inhibitors for protecting computer circuit boards, corrosion 
+penetration rate (CPR)-definition and numerical problems. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+08 Hrs. 
+Unit-V 
+Green Chemistry: Introduction, properties and applications of green 
+solvents for server heat management. Synthesis and properties of glycerol 
+trioleate ester and its uses in IT infrastructure applications. Green 
+synthesis of ZnO nano particles and its uses in magnetic Radio Frequency 
+Identification (RFID) and Internet of Nano Things (IONT) system 
+applications. 
+Biomaterials: Introduction, synthesis and properties of polylactic Acid 
+(PLA) and polyethylene glycol (PEG) and its uses in touch screen 
+applications. Synthesis and properties of Alginate Hydrogel and its uses in 
+Brain-Computer Interfaces (BCIs) applications. 
+E-waste: Introduction, sources, composition of e-waste, effects of e-waste 
+on environment and human health, Artificial intelligence in e-waste 
+management, extraction of gold from e- waste by bioleaching method, 
+Role of stake holders in e-waste management. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+09 Hrs. 
+ 
+PRACTICAL MODULE 
+ 
+1. Estimation of total hardness of given water sample by EDTA method. 
+2. Estimation of percentage of CaO in cement by complexometric method. 
+3. Determination of chemical oxygen demand (COD) of industrial effluents. 
+4. Determination copper in brass by Iodometric method. 
+5. Estimation of iron in Haematite ore solution by external indicator method. 
+6. Estimation of Chloride by Argentometric method.  
+7. Determination of alkalinity of water sample by HCl method. 
+8. Estimation of acid mixture using conductometric sensor.  
+9. Estimation of iron in rust sample using potentiometric sensor. 

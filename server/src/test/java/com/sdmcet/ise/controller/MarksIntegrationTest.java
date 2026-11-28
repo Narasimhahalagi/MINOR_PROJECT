@@ -1,0 +1,105 @@
+package com.sdmcet.ise.controller;
+
+import com.sdmcet.ise.model.User;
+import com.sdmcet.ise.repository.UserRepository;
+import com.sdmcet.ise.security.JwtTokenProvider;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.hamcrest.Matchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+public class MarksIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
+    private String facultyToken;
+    private String studentToken;
+
+    @BeforeEach
+    void setUp() {
+        User dixit = userRepository.findByUsernameIgnoreCase("ad").orElseThrow();
+        facultyToken = jwtTokenProvider.generateTokenForUser(dixit.getUsername(), dixit.getId(), dixit.getRole().name());
+
+        User student = userRepository.findByUsernameIgnoreCase("2SD24IS001").orElseThrow();
+        studentToken = jwtTokenProvider.generateTokenForUser(student.getUsername(), student.getId(), student.getRole().name());
+    }
+
+    @Test
+    void testSaveQuestionWiseMarksAndCtaAndFetchAsStudent() throws Exception {
+        // Faculty enters IA3 sub-questions: Q1 = 4+5 = 9, Q2 = 3+4 = 7, Q3 = 5+4 = 9 -> Max(9,7) + 9 = 18
+        String ia3Payload = """
+            {
+              "courseCode": "22uisc502",
+              "courseName": "Database Management System",
+              "semester": 5,
+              "assessmentType": "IA3",
+              "studentScores": [
+                {
+                  "usn": "2sd24is001",
+                  "score": 18,
+                  "q1a": 4, "q1b": 5,
+                  "q2a": 3, "q2b": 4,
+                  "q3a": 5, "q3b": 4
+                }
+              ]
+            }
+            """;
+
+        mockMvc.perform(post("/marks/entry")
+                        .header("Authorization", "Bearer " + facultyToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(ia3Payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message", containsString("CIE Marks saved successfully")))
+                .andExpect(jsonPath("$.count", is(1)));
+
+        // Faculty updates CTA = 10
+        String ctaPayload = """
+            {
+              "courseCode": "22UISC502",
+              "semester": 5,
+              "assessmentType": "CTA",
+              "studentScores": [
+                {
+                  "usn": "2SD24IS001",
+                  "score": 10
+                }
+              ]
+            }
+            """;
+
+        mockMvc.perform(post("/marks/entry")
+                        .header("Authorization", "Bearer " + facultyToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(ctaPayload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.count", is(1)));
+
+        // Student fetches updated marks and sees IA3 = 18, CTA = 10
+        mockMvc.perform(get("/marks/student/2sd24is001")
+                        .header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3", hasItem(18)))
+                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3Q1a", hasItem(4)))
+                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3Q3a", hasItem(5)))
+                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].cta", hasItem(10)));
+    }
+}

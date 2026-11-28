@@ -1,0 +1,3246 @@
+{
+  "_type": "Project",
+  "_id": "AAAAAAG8Jx3CjLNSNuy=",
+  "name": "ISE Department Portal - StarUML Design Models",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAGpNrQBn1jRgCB=",
+      "_parent": {
+        "$ref": "AAAAAAG8Jx3CjLNSNuy="
+      },
+      "name": "Design_Phase_UML_Models",
+      "ownedElements": [
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAAAGF1sXigkaQK6h=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Guest / Public User"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAAAGjCIMkMOfQoup=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Student User"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAAAGbHKuBStlSemy=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Faculty Member"
+        },
+        {
+          "_type": "UMLActor",
+          "_id": "AAAAAAGsJrQjLSFQGWB=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "HOD / Administrator"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGDrkxKL1FQdWC=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "View Department Overview & Accreditation"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAG9FT1ab5XQue9=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Browse Faculty Profiles & Research"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGoIgXZGkbQLSh=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Access Public Notices, Circulars & News"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGXWBi80XlQKug=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Submit Guest Contact & Admission Query"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGFcIAFVo9R2uE=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Authenticate via Role JWT Login"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGrg4Zwd67QO2s=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Inspect Real-time Attendance & Alerts"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGcpgPhkG6RXAK=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "View Continuous Internal Evaluation Marks"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGaOkfUOOASSmI=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Stream & Download Course Notes & Question Banks"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGjbmXttyES0uh=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Execute Period-wise Daily Attendance Entry"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGtuC7jVXfQq6g=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Record IA Tests & Assignment CIE Marks"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGRWBjqjCUTEGW=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Publish Course Notes, Lab Manuals & Circulars"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGP1JOFdYYTd2h=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Compute Subject Attendance Eligibility Analytics"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAG4CqLrOcsTHCx=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Manage Department User Credentials & Roles"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGqbXl9R6DTL63=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Generate NBA / NAAC Departmental Audit Reports"
+        },
+        {
+          "_type": "UMLUseCase",
+          "_id": "AAAAAAGJSpi4fRjRQm2=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Sanction Department Circular Broadcasts"
+        },
+        {
+          "_type": "UMLUseCaseDiagram",
+          "_id": "AAAAAAGsXY40zEdQSO7=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Fig_5.3.1_Use_Case_Model",
+          "ownedViews": [
+            {
+              "_type": "UMLActorView",
+              "_id": "AAAAAAGxbO04J1dQu6Q=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGF1sXigkaQK6h="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAG4V6Mf5rtQ0O1=",
+                  "_parent": {
+                    "$ref": "AAAAAAGxbO04J1dQu6Q="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGF1sXigkaQK6h="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGaC2AKW8PR16z=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGk5AmCD5STDSY=",
+                      "font": "Arial;12;1",
+                      "text": "Guest / Public User",
+                      "left": 35,
+                      "top": 305,
+                      "width": 110,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 35,
+                  "top": 305,
+                  "width": 110,
+                  "height": 20
+                }
+              ],
+              "font": "Arial;12;0",
+              "left": 60,
+              "top": 240,
+              "width": 55,
+              "height": 65
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "AAAAAAG8ZEnpDPOQ7Wh=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGjCIMkMOfQoup="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGZtnfPu2RRYK0=",
+                  "_parent": {
+                    "$ref": "AAAAAAG8ZEnpDPOQ7Wh="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGjCIMkMOfQoup="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGCCI0IwJwTqep=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGxN5vwFoES2K0=",
+                      "font": "Arial;12;1",
+                      "text": "Student User",
+                      "left": 35,
+                      "top": 545,
+                      "width": 110,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 35,
+                  "top": 545,
+                  "width": 110,
+                  "height": 20
+                }
+              ],
+              "font": "Arial;12;0",
+              "left": 60,
+              "top": 480,
+              "width": 55,
+              "height": 65
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "AAAAAAGyUHeE2IORZmU=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGbHKuBStlSemy="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGctBlFQkVSxG8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGyUHeE2IORZmU="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGbHKuBStlSemy="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGxIOPnxirS5qX=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGmj4f2shGQjya=",
+                      "font": "Arial;12;1",
+                      "text": "Faculty Member",
+                      "left": 855,
+                      "top": 305,
+                      "width": 110,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 855,
+                  "top": 305,
+                  "width": 110,
+                  "height": 20
+                }
+              ],
+              "font": "Arial;12;0",
+              "left": 880,
+              "top": 240,
+              "width": 55,
+              "height": 65
+            },
+            {
+              "_type": "UMLActorView",
+              "_id": "AAAAAAGbBMvQY4FQiml=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGsJrQjLSFQGWB="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGiKdEVM6DSNmg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGbBMvQY4FQiml="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGsJrQjLSFQGWB="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG7lrfweEXQ7mx=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGpFFApBUpShab=",
+                      "font": "Arial;12;1",
+                      "text": "HOD / Administrator",
+                      "left": 855,
+                      "top": 585,
+                      "width": 110,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 855,
+                  "top": 585,
+                  "width": 110,
+                  "height": 20
+                }
+              ],
+              "font": "Arial;12;0",
+              "left": 880,
+              "top": 520,
+              "width": 55,
+              "height": 65
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGb4hcLABDRWiP=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGDrkxKL1FQdWC="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGvAiBrYJtQtC1=",
+                  "_parent": {
+                    "$ref": "AAAAAAGb4hcLABDRWiP="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGDrkxKL1FQdWC="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGYEZWIzB3SBiX=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGZ2HZfoU0RIy1=",
+                      "font": "Arial;11;1",
+                      "text": "View Department Overview & Accreditation",
+                      "left": 268,
+                      "top": 112,
+                      "width": 224,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 110,
+                  "width": 230,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 100,
+              "width": 240,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGAL4X7iHvTPWu=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAG9FT1ab5XQue9="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGZgm9SJrDQjao=",
+                  "_parent": {
+                    "$ref": "AAAAAAGAL4X7iHvTPWu="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAG9FT1ab5XQue9="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGu2KB9ybmR02a=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGUKedLUM9QnAk=",
+                      "font": "Arial;11;1",
+                      "text": "Browse Faculty Profiles & Research",
+                      "left": 268,
+                      "top": 172,
+                      "width": 214,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 170,
+                  "width": 220,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 160,
+              "width": 230,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGXuEVVA71RAyH=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGoIgXZGkbQLSh="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGRY2wP99KSoKu=",
+                  "_parent": {
+                    "$ref": "AAAAAAGXuEVVA71RAyH="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGoIgXZGkbQLSh="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG4yUaDGrdT9ue=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG7C1sbANvSU2Q=",
+                      "font": "Arial;11;1",
+                      "text": "Access Public Notices, Circulars & News",
+                      "left": 268,
+                      "top": 232,
+                      "width": 224,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 230,
+                  "width": 230,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 220,
+              "width": 240,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGQBHqwMVdTBC6=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGXWBi80XlQKug="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGUfWMh2E7RPSb=",
+                  "_parent": {
+                    "$ref": "AAAAAAGQBHqwMVdTBC6="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGXWBi80XlQKug="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGsQDdgd2NScWK=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGph5k1CWrSEux=",
+                      "font": "Arial;11;1",
+                      "text": "Submit Guest Contact & Admission Query",
+                      "left": 268,
+                      "top": 292,
+                      "width": 224,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 290,
+                  "width": 230,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 280,
+              "width": 240,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGIMFMEBfjSoCL=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGFcIAFVo9R2uE="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGHkllBVcsRLAc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGIMFMEBfjSoCL="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGFcIAFVo9R2uE="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGAZvmdkNDSUGt=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG0UAqiAsvQVCI=",
+                      "font": "Arial;11;1",
+                      "text": "Authenticate via Role JWT Login",
+                      "left": 278,
+                      "top": 372,
+                      "width": 204,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 275,
+                  "top": 370,
+                  "width": 210,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 270,
+              "top": 360,
+              "width": 220,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGGpserwsGRoSo=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGrg4Zwd67QO2s="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGYfBmwkEiRASu=",
+                  "_parent": {
+                    "$ref": "AAAAAAGGpserwsGRoSo="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGrg4Zwd67QO2s="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGVcTGshj8TwuA=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGMrZyGWEUTiCV=",
+                      "font": "Arial;11;1",
+                      "text": "Inspect Real-time Attendance & Alerts",
+                      "left": 268,
+                      "top": 442,
+                      "width": 224,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 440,
+                  "width": 230,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 430,
+              "width": 240,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAG3AFa1lXsTEut=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGcpgPhkG6RXAK="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGH5xDVF8iTByC=",
+                  "_parent": {
+                    "$ref": "AAAAAAG3AFa1lXsTEut="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGcpgPhkG6RXAK="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG9Lvuj1vkTxas=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGVJAk83xwTZqw=",
+                      "font": "Arial;11;1",
+                      "text": "View Continuous Internal Evaluation Marks",
+                      "left": 268,
+                      "top": 512,
+                      "width": 229,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 265,
+                  "top": 510,
+                  "width": 235,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 260,
+              "top": 500,
+              "width": 245,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGCbKSqx5NQJ6r=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGaOkfUOOASSmI="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGm9FIFrXqR4Wl=",
+                  "_parent": {
+                    "$ref": "AAAAAAGCbKSqx5NQJ6r="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGaOkfUOOASSmI="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGYnT2vC1tTu6I=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG04d4BBoJQGmB=",
+                      "font": "Arial;11;1",
+                      "text": "Stream & Download Course Notes & Question Banks",
+                      "left": 263,
+                      "top": 582,
+                      "width": 239,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 260,
+                  "top": 580,
+                  "width": 245,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 255,
+              "top": 570,
+              "width": 255,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGjmTknTgaRiGV=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGjbmXttyES0uh="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAG3QBFBFDtT9S4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGjmTknTgaRiGV="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGjbmXttyES0uh="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGffQ3c26BQ2ay=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGAvxPgB2CTuuT=",
+                      "font": "Arial;11;1",
+                      "text": "Execute Period-wise Daily Attendance Entry",
+                      "left": 568,
+                      "top": 172,
+                      "width": 234,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 565,
+                  "top": 170,
+                  "width": 240,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 560,
+              "top": 160,
+              "width": 250,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAG6852r1haQEaJ=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGtuC7jVXfQq6g="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGxIG356oITOut=",
+                  "_parent": {
+                    "$ref": "AAAAAAG6852r1haQEaJ="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGtuC7jVXfQq6g="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGOacoDBbfQ42z=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGlKHC8HXtTzuw=",
+                      "font": "Arial;11;1",
+                      "text": "Record IA Tests & Assignment CIE Marks",
+                      "left": 568,
+                      "top": 242,
+                      "width": 229,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 565,
+                  "top": 240,
+                  "width": 235,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 560,
+              "top": 230,
+              "width": 245,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGMQQccdsjSdCc=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGRWBjqjCUTEGW="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGmhfUp4prTWmN=",
+                  "_parent": {
+                    "$ref": "AAAAAAGMQQccdsjSdCc="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGRWBjqjCUTEGW="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGqnRAq0GdSS24=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGUAkrbiZkRNi7=",
+                      "font": "Arial;11;1",
+                      "text": "Publish Course Notes, Lab Manuals & Circulars",
+                      "left": 563,
+                      "top": 312,
+                      "width": 239,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 560,
+                  "top": 310,
+                  "width": 245,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 555,
+              "top": 300,
+              "width": 255,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAG8EI26VwbQXqP=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGP1JOFdYYTd2h="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGYnYkgW0JQK2b=",
+                  "_parent": {
+                    "$ref": "AAAAAAG8EI26VwbQXqP="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGP1JOFdYYTd2h="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGRsuiGoQTQrih=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG6qvwBHK5T7q3=",
+                      "font": "Arial;11;1",
+                      "text": "Compute Subject Attendance Eligibility Analytics",
+                      "left": 563,
+                      "top": 382,
+                      "width": 239,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 560,
+                  "top": 380,
+                  "width": 245,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 555,
+              "top": 370,
+              "width": 255,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGA5BXbUgaRsmB=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAG4CqLrOcsTHCx="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAG62v85VHnSKys=",
+                  "_parent": {
+                    "$ref": "AAAAAAGA5BXbUgaRsmB="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAG4CqLrOcsTHCx="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGGaYQV5jfQt20=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGyC8uIDNBT2OQ=",
+                      "font": "Arial;11;1",
+                      "text": "Manage Department User Credentials & Roles",
+                      "left": 568,
+                      "top": 472,
+                      "width": 234,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 565,
+                  "top": 470,
+                  "width": 240,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 560,
+              "top": 460,
+              "width": 250,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAGbJXq7BeUQQaA=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGqbXl9R6DTL63="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGQi3qqZMZRYyP=",
+                  "_parent": {
+                    "$ref": "AAAAAAGbJXq7BeUQQaA="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGqbXl9R6DTL63="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG7UpEIPkqR56q=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGzzIZcTtdQ7Og=",
+                      "font": "Arial;11;1",
+                      "text": "Generate NBA / NAAC Departmental Audit Reports",
+                      "left": 563,
+                      "top": 542,
+                      "width": 239,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 560,
+                  "top": 540,
+                  "width": 245,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 555,
+              "top": 530,
+              "width": 255,
+              "height": 45
+            },
+            {
+              "_type": "UMLUseCaseView",
+              "_id": "AAAAAAG12UZxdb4RIO6=",
+              "_parent": {
+                "$ref": "AAAAAAGsXY40zEdQSO7="
+              },
+              "model": {
+                "$ref": "AAAAAAGJSpi4fRjRQm2="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGq32zDlRvTsAE=",
+                  "_parent": {
+                    "$ref": "AAAAAAG12UZxdb4RIO6="
+                  },
+                  "model": {
+                    "$ref": "AAAAAAGJSpi4fRjRQm2="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGQIPphGXzRN6N=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGB3ZWtDAYTI2q=",
+                      "font": "Arial;11;1",
+                      "text": "Sanction Department Circular Broadcasts",
+                      "left": 568,
+                      "top": 612,
+                      "width": 229,
+                      "height": 12
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 565,
+                  "top": 610,
+                  "width": 235,
+                  "height": 25
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 560,
+              "top": 600,
+              "width": 245,
+              "height": 45
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGsaDIeBWARziC=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Users",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG2a1ct5MHRJa0=",
+              "name": "+ user_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGVZIAASKhRl64=",
+              "name": "+ username",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGSYsApLgRQ4qj=",
+              "name": "+ password_hash",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGlsJUJgKCSkio=",
+              "name": "+ email",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGQmPCcmKEQ0CO=",
+              "name": "+ role",
+              "type": "RoleType"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG9bhyDcqHTAyA=",
+              "name": "+ is_active",
+              "type": "Boolean"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAG4s9n0opZREq8=",
+              "name": "+ authenticate(token)"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGH9ZZ2XbRQwe2=",
+              "name": "+ updateCredential()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGcGtkCEFURk2w=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Faculty",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGryKPkAVfTLu3=",
+              "name": "+ faculty_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGNTB4ZGMPRGCE=",
+              "name": "+ employee_code",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGVAdAQYpRT8Wx=",
+              "name": "+ full_name",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGbeRARdXWTv2A=",
+              "name": "+ designation",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGAImqhz5LQa2A=",
+              "name": "+ specialization",
+              "type": "String"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGXYd7m7QBS72n=",
+              "name": "+ logAttendance(session)"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGGnv2SxbESEWv=",
+              "name": "+ enterCIE(marks)"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGQGESXp1AROKf=",
+              "name": "+ uploadMaterial()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGj3X2LUL7TtuW=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Students",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGfLOKAZY6RYeT=",
+              "name": "+ student_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG62gLacDxTfKD=",
+              "name": "+ usn",
+              "type": "String [Unique]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGcu3qvWexTaeb=",
+              "name": "+ full_name",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGiAmbYlmhSjqO=",
+              "name": "+ semester",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG33RrzwZ1QEAq=",
+              "name": "+ section",
+              "type": "Char"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGBGX3kcqARPGE=",
+              "name": "+ batch_year",
+              "type": "String"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGO6bnOQETQ4A5=",
+              "name": "+ fetchAttendance()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGnPSxdP2BSg6c=",
+              "name": "+ fetchCIERecords()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGkBqnZ9pXSeKT=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Courses",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGVy8ZkBHiRkOS=",
+              "name": "+ course_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGJjCNmhgjQXiZ=",
+              "name": "+ course_code",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGcyYlARjYThuv=",
+              "name": "+ course_title",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGCJ0KnrB4RP6X=",
+              "name": "+ semester",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGUiN9DXiaS7CF=",
+              "name": "+ credit_units",
+              "type": "Integer"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGUZd3TBU2QDiK=",
+              "name": "+ getEnrolledStudents()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGvbHbGzDbTyGc=",
+              "name": "+ getFacultyAssigned()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGk2jL8dBkROyo=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Attendance_Logs",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGaJEuXIBzRw2j=",
+              "name": "+ attendance_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG8a13MQPHSVGZ=",
+              "name": "+ date_stamp",
+              "type": "Date"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG6CjDActkQ6Gj=",
+              "name": "+ hour_slot",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGUXwEla6RTMK0=",
+              "name": "+ status",
+              "type": "AttendanceStatus"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG8jNM4SSpTLmv=",
+              "name": "+ remarks",
+              "type": "String"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGjVguSmBtQnmi=",
+              "name": "+ verifyThreshold()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGWZqtrWUBTEyD=",
+              "name": "+ alertShortage()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGiuYmMJ4wS0AX=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "CIE_Marks",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG7z2U4YxCRh6f=",
+              "name": "+ cie_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG98ATTT5LRseT=",
+              "name": "+ ia1_score",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG38uuvCAgS6mi=",
+              "name": "+ ia2_score",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGBCAbOmFeTAmn=",
+              "name": "+ ia3_score",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGv5A7w2ZOT9m8=",
+              "name": "+ assignment_score",
+              "type": "Integer"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG0n05iLNMRres=",
+              "name": "+ total_cie",
+              "type": "Integer"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGYKhnGoeJT4GH=",
+              "name": "+ computeAggregate()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGg1M1F7P2TECV=",
+              "name": "+ lockForAudit()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGcif7QfWlREKm=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Course_Notes",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGyBxbmWUWT22b=",
+              "name": "+ note_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG94iRDC8MT3ml=",
+              "name": "+ resource_title",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGOl5R99N5RHy0=",
+              "name": "+ file_storage_path",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGhNlipEQgRvmI=",
+              "name": "+ upload_timestamp",
+              "type": "DateTime"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGznssi1CVRRyA=",
+              "name": "+ downloadPayload()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGaLFaKcNUTR6B=",
+              "name": "+ archiveResource()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "AAAAAAGyRM0D4ZYSViP=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Circulars_Announcements",
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGbA0Xt7trQF6Y=",
+              "name": "+ notice_id",
+              "type": "Long [PK]"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGmYAtohOZSA2q=",
+              "name": "+ title",
+              "type": "String"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAG9dC03kZrREuG=",
+              "name": "+ category",
+              "type": "NoticeCategory"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGdQSyjVP5RnKB=",
+              "name": "+ is_urgent",
+              "type": "Boolean"
+            },
+            {
+              "_type": "UMLAttribute",
+              "_id": "AAAAAAGSbyl0Z6MThuY=",
+              "name": "+ expiry_date",
+              "type": "Date"
+            }
+          ],
+          "operations": [
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGebNnNM8ZT4A0=",
+              "name": "+ broadcastNotice()"
+            },
+            {
+              "_type": "UMLOperation",
+              "_id": "AAAAAAGZkJREUCyTUaw=",
+              "name": "+ expireNotice()"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAAAG4usuuyKgRgWJ=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Fig_5.1_Class_Diagram",
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGdBdN4eebQEK9=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGsaDIeBWARziC="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGQmiXr5RvSqub=",
+                  "model": {
+                    "$ref": "AAAAAAGsaDIeBWARziC="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGa4YVvqm6RTSA=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGbnFaJgigSvmo=",
+                      "font": "Arial;12;1",
+                      "text": "Users",
+                      "left": 385,
+                      "top": 35,
+                      "width": 210,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 380,
+                  "top": 30,
+                  "width": 220,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGoNw1pqpoQRG3=",
+                  "model": {
+                    "$ref": "AAAAAAGsaDIeBWARziC="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 55,
+                  "width": 220,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGsbWTkdlCRtOP=",
+                  "model": {
+                    "$ref": "AAAAAAGsaDIeBWARziC="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 110,
+                  "width": 220,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 380,
+              "top": 30,
+              "width": 220,
+              "height": 150
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGIhjBNeYpRNaJ=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGcGtkCEFURk2w="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGs0N4tz8FRFa2=",
+                  "model": {
+                    "$ref": "AAAAAAGcGtkCEFURk2w="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGlZIiynrWSCAt=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGgVs0ONx6SFGu=",
+                      "font": "Arial;12;1",
+                      "text": "Faculty",
+                      "left": 85,
+                      "top": 245,
+                      "width": 230,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 80,
+                  "top": 240,
+                  "width": 240,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGa5g6zxzqQKWA=",
+                  "model": {
+                    "$ref": "AAAAAAGcGtkCEFURk2w="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 80,
+                  "top": 265,
+                  "width": 240,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGrPsOvQuTTwuc=",
+                  "model": {
+                    "$ref": "AAAAAAGcGtkCEFURk2w="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 80,
+                  "top": 320,
+                  "width": 240,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 80,
+              "top": 240,
+              "width": 240,
+              "height": 140
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGK9fBrBRASGqT=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGj3X2LUL7TtuW="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGNuZAsyK7T6OB=",
+                  "model": {
+                    "$ref": "AAAAAAGj3X2LUL7TtuW="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG9PisOqflRXmB=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGMd8OSKTHTAe0=",
+                      "font": "Arial;12;1",
+                      "text": "Students",
+                      "left": 685,
+                      "top": 245,
+                      "width": 220,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 680,
+                  "top": 240,
+                  "width": 230,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGeyxBuIAESmAX=",
+                  "model": {
+                    "$ref": "AAAAAAGj3X2LUL7TtuW="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 680,
+                  "top": 265,
+                  "width": 230,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGanpBa8ycRS6l=",
+                  "model": {
+                    "$ref": "AAAAAAGj3X2LUL7TtuW="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 680,
+                  "top": 320,
+                  "width": 230,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 680,
+              "top": 240,
+              "width": 230,
+              "height": 140
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGkgBmWERXTtiI=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGkBqnZ9pXSeKT="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGdqqzmr3ySWO9=",
+                  "model": {
+                    "$ref": "AAAAAAGkBqnZ9pXSeKT="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGeBQW1FNhRheA=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGdpqIAJOfRX6A=",
+                      "font": "Arial;12;1",
+                      "text": "Courses",
+                      "left": 385,
+                      "top": 325,
+                      "width": 210,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 380,
+                  "top": 320,
+                  "width": 220,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGDBzHFFl0Q4AC=",
+                  "model": {
+                    "$ref": "AAAAAAGkBqnZ9pXSeKT="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 345,
+                  "width": 220,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGd5Kp9H8OTbyT=",
+                  "model": {
+                    "$ref": "AAAAAAGkBqnZ9pXSeKT="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 400,
+                  "width": 220,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 380,
+              "top": 320,
+              "width": 220,
+              "height": 130
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGcwTB8Oa3RgeJ=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGk2jL8dBkROyo="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGSlEt4K0sQzav=",
+                  "model": {
+                    "$ref": "AAAAAAGk2jL8dBkROyo="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGBmYX2csETeyI=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGtMfG10fMRECr=",
+                      "font": "Arial;12;1",
+                      "text": "Attendance_Logs",
+                      "left": 85,
+                      "top": 525,
+                      "width": 220,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 80,
+                  "top": 520,
+                  "width": 230,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGTBGEcIIqRrOi=",
+                  "model": {
+                    "$ref": "AAAAAAGk2jL8dBkROyo="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 80,
+                  "top": 545,
+                  "width": 230,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGpLgSxaXeQtuY=",
+                  "model": {
+                    "$ref": "AAAAAAGk2jL8dBkROyo="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 80,
+                  "top": 600,
+                  "width": 230,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 80,
+              "top": 520,
+              "width": 230,
+              "height": 130
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGc8ni06TzQ2aT=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGiuYmMJ4wS0AX="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAGUtFsP0bBSHaH=",
+                  "model": {
+                    "$ref": "AAAAAAGiuYmMJ4wS0AX="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG82CDw4zGSbCn=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGtzAhiWg8SVGb=",
+                      "font": "Arial;12;1",
+                      "text": "CIE_Marks",
+                      "left": 385,
+                      "top": 525,
+                      "width": 210,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 380,
+                  "top": 520,
+                  "width": 220,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGfJloCWmASzOB=",
+                  "model": {
+                    "$ref": "AAAAAAGiuYmMJ4wS0AX="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 545,
+                  "width": 220,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGRB8ViYReRwWa=",
+                  "model": {
+                    "$ref": "AAAAAAGiuYmMJ4wS0AX="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 380,
+                  "top": 600,
+                  "width": 220,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 380,
+              "top": 520,
+              "width": 220,
+              "height": 130
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAGHmk61bEqQmy3=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGcif7QfWlREKm="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAG6kPfHJHEQumf=",
+                  "model": {
+                    "$ref": "AAAAAAGcif7QfWlREKm="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAG2kkpjB00QS2D=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGBFmqktjuSBGc=",
+                      "font": "Arial;12;1",
+                      "text": "Course_Notes",
+                      "left": 685,
+                      "top": 525,
+                      "width": 210,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 680,
+                  "top": 520,
+                  "width": 220,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGLAukBlBIRaiS=",
+                  "model": {
+                    "$ref": "AAAAAAGcif7QfWlREKm="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 680,
+                  "top": 545,
+                  "width": 220,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGASgtGlL7RJC4=",
+                  "model": {
+                    "$ref": "AAAAAAGcif7QfWlREKm="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 680,
+                  "top": 600,
+                  "width": 220,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 680,
+              "top": 520,
+              "width": 220,
+              "height": 120
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "AAAAAAG43JAgWmORpAg=",
+              "_parent": {
+                "$ref": "AAAAAAG4usuuyKgRgWJ="
+              },
+              "model": {
+                "$ref": "AAAAAAGyRM0D4ZYSViP="
+              },
+              "subViews": [
+                {
+                  "_type": "UMLNameCompartmentView",
+                  "_id": "AAAAAAG1Lv6UcB2TIy7=",
+                  "model": {
+                    "$ref": "AAAAAAGyRM0D4ZYSViP="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGHtd8p7SiQNyA=",
+                      "visible": false,
+                      "font": "Arial;13;0"
+                    },
+                    {
+                      "_type": "LabelView",
+                      "_id": "AAAAAAGpqWGlP9KT0mH=",
+                      "font": "Arial;12;1",
+                      "text": "Circulars_Announcements",
+                      "left": 965,
+                      "top": 525,
+                      "width": 230,
+                      "height": 13
+                    }
+                  ],
+                  "font": "Arial;12;0",
+                  "left": 960,
+                  "top": 520,
+                  "width": 240,
+                  "height": 25
+                },
+                {
+                  "_type": "UMLAttributeCompartmentView",
+                  "_id": "AAAAAAGB4NFLlraSr2N=",
+                  "model": {
+                    "$ref": "AAAAAAGyRM0D4ZYSViP="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 960,
+                  "top": 545,
+                  "width": 240,
+                  "height": 55
+                },
+                {
+                  "_type": "UMLOperationCompartmentView",
+                  "_id": "AAAAAAGWQEFwDnASg6t=",
+                  "model": {
+                    "$ref": "AAAAAAGyRM0D4ZYSViP="
+                  },
+                  "font": "Arial;11;0",
+                  "left": 960,
+                  "top": 600,
+                  "width": 240,
+                  "height": 40
+                }
+              ],
+              "font": "Arial;11;0",
+              "left": 960,
+              "top": 520,
+              "width": 240,
+              "height": 120
+            }
+          ]
+        },
+        {
+          "_type": "UMLCollaboration",
+          "_id": "AAAAAAGoJeuQJ0ORXqc=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Attendance_Sequence_Context",
+          "ownedElements": [
+            {
+              "_type": "UMLInteraction",
+              "_id": "AAAAAAG10m5ALqzTASf=",
+              "_parent": {
+                "$ref": "AAAAAAGoJeuQJ0ORXqc="
+              },
+              "name": "Daily_Attendance_Logging_Interaction",
+              "participants": [
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAG2sfigYAVQcSq=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "FacultyMember"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAGpcV10tsYTiCS=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "ReactFrontend"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAG57Lx3GcNRvuf=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "JWTAuthFilter"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAGVPMdlbAiSO6T=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "AttendanceController"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "AAAAAAGJA7AzdUrQim2=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "MySQLDatabase"
+                }
+              ],
+              "ownedElements": [
+                {
+                  "_type": "UMLSequenceDiagram",
+                  "_id": "AAAAAAGvdv3cWUuRLaU=",
+                  "_parent": {
+                    "$ref": "AAAAAAG10m5ALqzTASf="
+                  },
+                  "name": "Fig_5.3.2_Sequence_Attendance_Logging",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLLifelineView",
+                      "_id": "AAAAAAG8l1tCJ1DRE2g=",
+                      "_parent": {
+                        "$ref": "AAAAAAGvdv3cWUuRLaU="
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGJA7AzdUrQim2="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGpJ86ACndRsK1=",
+                          "model": {
+                            "$ref": "AAAAAAGJA7AzdUrQim2="
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGRRYuYMkmQUAI=",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGDzTgloSFSm6w=",
+                              "font": "Arial;12;1",
+                              "text": "FacultyMember"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 50,
+                      "top": 50,
+                      "width": 140,
+                      "height": 620
+                    },
+                    {
+                      "_type": "UMLLifelineView",
+                      "_id": "AAAAAAGqFodh7GvQhW7=",
+                      "_parent": {
+                        "$ref": "AAAAAAGvdv3cWUuRLaU="
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGJA7AzdUrQim2="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGeGl65pH6TDKI=",
+                          "model": {
+                            "$ref": "AAAAAAGJA7AzdUrQim2="
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG2YaYRqWrRBKy=",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGaEZET7ANQRSb=",
+                              "font": "Arial;12;1",
+                              "text": "ReactFrontend"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 220,
+                      "top": 50,
+                      "width": 140,
+                      "height": 620
+                    },
+                    {
+                      "_type": "UMLLifelineView",
+                      "_id": "AAAAAAGGpLWJKmBQKa4=",
+                      "_parent": {
+                        "$ref": "AAAAAAGvdv3cWUuRLaU="
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGJA7AzdUrQim2="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGJIbAqY9XTMmG=",
+                          "model": {
+                            "$ref": "AAAAAAGJA7AzdUrQim2="
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG7DwzNXjeQR6B=",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG3azBqchISzSo=",
+                              "font": "Arial;12;1",
+                              "text": "JWTAuthFilter"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 390,
+                      "top": 50,
+                      "width": 140,
+                      "height": 620
+                    },
+                    {
+                      "_type": "UMLLifelineView",
+                      "_id": "AAAAAAGPRASUyawSAy5=",
+                      "_parent": {
+                        "$ref": "AAAAAAGvdv3cWUuRLaU="
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGJA7AzdUrQim2="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGEkLpU5plTr2n=",
+                          "model": {
+                            "$ref": "AAAAAAGJA7AzdUrQim2="
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGdqcuSd2NS8W2=",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGPMxSkJ3YTIis=",
+                              "font": "Arial;12;1",
+                              "text": "AttendanceController"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 580,
+                      "top": 50,
+                      "width": 140,
+                      "height": 620
+                    },
+                    {
+                      "_type": "UMLLifelineView",
+                      "_id": "AAAAAAGWE7PuUvYRBO3=",
+                      "_parent": {
+                        "$ref": "AAAAAAGvdv3cWUuRLaU="
+                      },
+                      "model": {
+                        "$ref": "AAAAAAGJA7AzdUrQim2="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGXy7DJPyeSamM=",
+                          "model": {
+                            "$ref": "AAAAAAGJA7AzdUrQim2="
+                          },
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGX3Og9pTtSluB=",
+                              "visible": false,
+                              "font": "Arial;13;0"
+                            },
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGCYdSC8O1RS6O=",
+                              "font": "Arial;12;1",
+                              "text": "MySQLDatabase"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 790,
+                      "top": 50,
+                      "width": 140,
+                      "height": 620
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLActivity",
+          "_id": "AAAAAAG51ECaoxFQvG5=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Attendance_Shortage_Activity_Workflow",
+          "ownedElements": [
+            {
+              "_type": "UMLActivityDiagram",
+              "_id": "AAAAAAGG9ebSc1fSv6V=",
+              "_parent": {
+                "$ref": "AAAAAAG51ECaoxFQvG5="
+              },
+              "name": "Fig_6_Swimlane_Activity_Model",
+              "ownedViews": [
+                {
+                  "_type": "UMLControlNodeView",
+                  "_id": "AAAAAAGv9JOrQBURau5=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "font": "Arial;12;0",
+                  "left": 180,
+                  "top": 50,
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGtahy646HRMCf=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGn1puAT9iSien=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGiO2FXIPNRU2n=",
+                          "font": "Arial;11;1",
+                          "text": "Course Faculty selects Course, Date & Slot"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 90,
+                  "top": 110,
+                  "width": 210,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGBpzXiPfJTl67=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGdC0esoN4TZGT=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGnOKLOnN3Qzak=",
+                          "font": "Arial;11;1",
+                          "text": "Dispatch API Request for Student Roster"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 330,
+                  "top": 180,
+                  "width": 210,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGXrFwRR16QAaZ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGDEgNmXZzTS2b=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGjrJo78CVRAu4=",
+                          "font": "Arial;11;1",
+                          "text": "Query Enrolled Students from DB"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 580,
+                  "top": 250,
+                  "width": 200,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGwAFh0ealQZAO=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAG8pc5XHc3RCWn=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGDPXw8Z7RSpa8=",
+                          "font": "Arial;11;1",
+                          "text": "Return Enrolled Student Records"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 800,
+                  "top": 320,
+                  "width": 190,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGUNQW5sEhRcuC=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGh4FLuWGOQYi1=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGkZVXeTDBQsO7=",
+                          "font": "Arial;11;1",
+                          "text": "Faculty marks Absentees & submits"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 90,
+                  "top": 390,
+                  "width": 210,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGFk8LwZvRShGl=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGtMBFJS5lSmO1=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGZ3AFygllTDW0=",
+                          "font": "Arial;11;1",
+                          "text": "Validate JWT & Commit Attendance Rows"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 580,
+                  "top": 460,
+                  "width": 220,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGZrPGFOKpRDKS=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGBQACkcKhSAGl=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGAq0OavgHTHAK=",
+                          "font": "Arial;11;1",
+                          "text": "Check Attendance >= 75% Threshold?"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 590,
+                  "top": 530,
+                  "width": 200,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLActionView",
+                  "_id": "AAAAAAGFszuLNOJQG6g=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "subViews": [
+                    {
+                      "_type": "UMLNameCompartmentView",
+                      "_id": "AAAAAAGEQUc7mpkR4SO=",
+                      "subViews": [
+                        {
+                          "_type": "LabelView",
+                          "_id": "AAAAAAGFkC8II3xTXKd=",
+                          "font": "Arial;11;1",
+                          "text": "Trigger Shortage Alert Warning Banner"
+                        }
+                      ],
+                      "font": "Arial;11;0"
+                    }
+                  ],
+                  "font": "Arial;11;0",
+                  "left": 330,
+                  "top": 600,
+                  "width": 220,
+                  "height": 45
+                },
+                {
+                  "_type": "UMLControlNodeView",
+                  "_id": "AAAAAAG0ZWIQCISToKI=",
+                  "_parent": {
+                    "$ref": "AAAAAAGG9ebSc1fSv6V="
+                  },
+                  "font": "Arial;12;0",
+                  "left": 420,
+                  "top": 680,
+                  "width": 24,
+                  "height": 24
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLStateMachine",
+          "_id": "AAAAAAGQw0rTbWvTCit=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Auth_Session_State_Machine",
+          "regions": [
+            {
+              "_type": "UMLRegion",
+              "_id": "AAAAAAGEVcBPM8cTNCc=",
+              "_parent": {
+                "$ref": "AAAAAAGQw0rTbWvTCit="
+              },
+              "name": "Region",
+              "ownedElements": [
+                {
+                  "_type": "UMLStatechartDiagram",
+                  "_id": "AAAAAAGxUf8C6WBRWiE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGEVcBPM8cTNCc="
+                  },
+                  "name": "Fig_5.2.1_User_Auth_Session_State",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGk7RZLda3RVSM=",
+                      "_parent": {
+                        "$ref": "AAAAAAGxUf8C6WBRWiE="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGAigpU9HIQ9A6=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGn5V7R3RURVeT=",
+                              "font": "Arial;12;1",
+                              "text": "Logged_Out"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 60,
+                      "top": 100,
+                      "width": 150,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGIUVQ2IzRS4KI=",
+                      "_parent": {
+                        "$ref": "AAAAAAGxUf8C6WBRWiE="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGo1YL6VOLTvGT=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGuK3wQH6lTjqH=",
+                              "font": "Arial;12;1",
+                              "text": "Authenticating"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 240,
+                      "top": 100,
+                      "width": 150,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGGVdf9tOURAm8=",
+                      "_parent": {
+                        "$ref": "AAAAAAGxUf8C6WBRWiE="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGHFEQnYgzSV20=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGAv5okLESTSAf=",
+                              "font": "Arial;12;1",
+                              "text": "Authenticated_Active"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 440,
+                      "top": 100,
+                      "width": 150,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGQeoJyAlzSfC9=",
+                      "_parent": {
+                        "$ref": "AAAAAAGxUf8C6WBRWiE="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGXbxUgP0eTBmb=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGPE0SRr1sRUuA=",
+                              "font": "Arial;12;1",
+                              "text": "Session_Expired"
+                            }
+                          ],
+                          "font": "Arial;12;0"
+                        }
+                      ],
+                      "font": "Arial;12;0",
+                      "left": 660,
+                      "top": 100,
+                      "width": 150,
+                      "height": 55
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLStateMachine",
+          "_id": "AAAAAAG9VvfDr5HRS2t=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Attendance_Standing_State_Machine",
+          "regions": [
+            {
+              "_type": "UMLRegion",
+              "_id": "AAAAAAGYVXNQMjuSOW9=",
+              "_parent": {
+                "$ref": "AAAAAAG9VvfDr5HRS2t="
+              },
+              "name": "Region",
+              "ownedElements": [
+                {
+                  "_type": "UMLStatechartDiagram",
+                  "_id": "AAAAAAG4A8GlBIwTB2w=",
+                  "_parent": {
+                    "$ref": "AAAAAAGYVXNQMjuSOW9="
+                  },
+                  "name": "Fig_5.2.2_Attendance_Standing_State",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGfQ73PPalTFyH=",
+                      "_parent": {
+                        "$ref": "AAAAAAG4A8GlBIwTB2w="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGAbxvFrAUQpuh=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGRAE8oIIhQAix=",
+                              "font": "Arial;11;1",
+                              "text": "Enrolled_Active (100%)"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 50,
+                      "top": 100,
+                      "width": 180,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGkDTynILRRVaE=",
+                      "_parent": {
+                        "$ref": "AAAAAAG4A8GlBIwTB2w="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGdKsftz6zQduL=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGBt5xPqjkQlyY=",
+                              "font": "Arial;11;1",
+                              "text": "Good_Standing (>=85%)"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 250,
+                      "top": 100,
+                      "width": 180,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGKXytRuvARcy9=",
+                      "_parent": {
+                        "$ref": "AAAAAAG4A8GlBIwTB2w="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGdgCEBIbbTaaz=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG9AYP2Y3bQMqB=",
+                              "font": "Arial;11;1",
+                              "text": "Warning_Standing (75-84%)"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 470,
+                      "top": 100,
+                      "width": 180,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGPiiBys94Tp21=",
+                      "_parent": {
+                        "$ref": "AAAAAAG4A8GlBIwTB2w="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGw87uLGNxS6W3=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGdtBEW3JlS3AR=",
+                              "font": "Arial;11;1",
+                              "text": "Shortage_Alert_Detained (<75%)"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 700,
+                      "top": 100,
+                      "width": 180,
+                      "height": 55
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLStateMachine",
+          "_id": "AAAAAAG5yuCDpGBSSul=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "CIE_Marks_State_Machine",
+          "regions": [
+            {
+              "_type": "UMLRegion",
+              "_id": "AAAAAAGMjMSeqEMRlOS=",
+              "_parent": {
+                "$ref": "AAAAAAG5yuCDpGBSSul="
+              },
+              "name": "Region",
+              "ownedElements": [
+                {
+                  "_type": "UMLStatechartDiagram",
+                  "_id": "AAAAAAGTVZKSBa4TqCv=",
+                  "_parent": {
+                    "$ref": "AAAAAAGMjMSeqEMRlOS="
+                  },
+                  "name": "Fig_5.2.3_CIE_Marks_Lifecycle_State",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAG7gPww88rRVmP=",
+                      "_parent": {
+                        "$ref": "AAAAAAGTVZKSBa4TqCv="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAG64Gv8ZGkSvuZ=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGWs1nBciqSUqc=",
+                              "font": "Arial;11;1",
+                              "text": "Assessment_Created"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 50,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGvAAQEMcqRp2P=",
+                      "_parent": {
+                        "$ref": "AAAAAAGTVZKSBa4TqCv="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGzYgqxuE1Rey7=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGMrcqDhxMRo2v=",
+                              "font": "Arial;11;1",
+                              "text": "Marks_Draft_Entry"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 240,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAG4t6tNycFR9eK=",
+                      "_parent": {
+                        "$ref": "AAAAAAGTVZKSBa4TqCv="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGBJF5Uk1NTlAX=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGFZJpZnKgSq2c=",
+                              "font": "Arial;11;1",
+                              "text": "Validated_and_Saved"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 430,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGZCA1PHDVSBaQ=",
+                      "_parent": {
+                        "$ref": "AAAAAAGTVZKSBa4TqCv="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGLi3FH8SRQ42w=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGPaONR8kFTyeK=",
+                              "font": "Arial;11;1",
+                              "text": "Published_to_Student"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 630,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGUb9XMR94SI2v=",
+                      "_parent": {
+                        "$ref": "AAAAAAGTVZKSBa4TqCv="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGMXbzlJofRfWu=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGzkrA1uTmToiD=",
+                              "font": "Arial;11;1",
+                              "text": "NBA_Audit_Archived"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 840,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLStateMachine",
+          "_id": "AAAAAAGbSkpkbKmTEOI=",
+          "_parent": {
+            "$ref": "AAAAAAGpNrQBn1jRgCB="
+          },
+          "name": "Circular_Announcement_State_Machine",
+          "regions": [
+            {
+              "_type": "UMLRegion",
+              "_id": "AAAAAAGMfJQY7RQRmaa=",
+              "_parent": {
+                "$ref": "AAAAAAGbSkpkbKmTEOI="
+              },
+              "name": "Region",
+              "ownedElements": [
+                {
+                  "_type": "UMLStatechartDiagram",
+                  "_id": "AAAAAAG8r519r66TYCN=",
+                  "_parent": {
+                    "$ref": "AAAAAAGMfJQY7RQRmaa="
+                  },
+                  "name": "Fig_5.2.4_Circular_Announcement_State",
+                  "ownedViews": [
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGkRaKopmPQGqo=",
+                      "_parent": {
+                        "$ref": "AAAAAAG8r519r66TYCN="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGuSD3tS6ERkWG=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAG5GQXyQcbR0C7=",
+                              "font": "Arial;11;1",
+                              "text": "Notice_Drafted"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 60,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGouzAn6CnRfu2=",
+                      "_parent": {
+                        "$ref": "AAAAAAG8r519r66TYCN="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGMYc6V9HRRSiY=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGRaLaHgwrThaY=",
+                              "font": "Arial;11;1",
+                              "text": "Broadcast_Active"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 270,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGwHVUnIk4TfmW=",
+                      "_parent": {
+                        "$ref": "AAAAAAG8r519r66TYCN="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGANfBA4iPQtGI=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGHrOdoEQCS2Wu=",
+                              "font": "Arial;11;1",
+                              "text": "Urgent_Alert_Mode"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 480,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    },
+                    {
+                      "_type": "UMLStateView",
+                      "_id": "AAAAAAGiA2TpvrfR5aN=",
+                      "_parent": {
+                        "$ref": "AAAAAAG8r519r66TYCN="
+                      },
+                      "subViews": [
+                        {
+                          "_type": "UMLNameCompartmentView",
+                          "_id": "AAAAAAGIILX6XgtSQmA=",
+                          "subViews": [
+                            {
+                              "_type": "LabelView",
+                              "_id": "AAAAAAGEdVkdf89QACX=",
+                              "font": "Arial;11;1",
+                              "text": "Archived_Expired"
+                            }
+                          ],
+                          "font": "Arial;11;0"
+                        }
+                      ],
+                      "font": "Arial;11;0",
+                      "left": 700,
+                      "top": 100,
+                      "width": 160,
+                      "height": 55
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

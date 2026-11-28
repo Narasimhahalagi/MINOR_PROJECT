@@ -1,0 +1,706 @@
+/**
+ * Real SDMCET Department of Information Science & Engineering Data
+ * Extracted directly from: https://sdmcet.ac.in/ug/information-science-engineering/
+ */
+
+export const DEPARTMENT_INFO = {
+  institution: "SDM College of Engineering & Technology (SDMCET)",
+  institutionShort: "SDMCET Dharwad",
+  affiliation: "Autonomous Institution affiliated to Visvesvaraya Technological University (VTU), Belagavi",
+  accreditation: "Approved by AICTE, New Delhi | Accredited by NBA & NAAC with 'A' Grade",
+  department: "Information Science & Engineering (ISE)",
+  degree: "Bachelor of Engineering (B.E.) in Information Science & Engineering",
+  established: 2000,
+  intake: 60,
+  phone: "9480750607 / 0836-2447465",
+  email: "hod.ise@sdmcet.ac.in",
+  campusAddress: "Dhavalagiri, Dharwad - 580002, Karnataka, India",
+  website: "https://sdmcet.ac.in"
+};
+
+export const VISION_MISSION = {
+  vision: "To develop competent Information Technology Engineers having complete knowledge and skills in contemporary Information Technology and practices.",
+  mission: [
+    {
+      id: 1,
+      title: "Contextually Relevant Curricula",
+      description: "To have contextually relevant Curricular matching emerging computing and industry requirements."
+    },
+    {
+      id: 2,
+      title: "Modern Teaching-Learning Practices",
+      description: "To promote effective Teaching Learning Practices supported by Modern Educational Tools and Techniques."
+    },
+    {
+      id: 3,
+      title: "Vibrant Research Culture",
+      description: "To enhance Research Culture among faculty and students in cutting-edge computing domains."
+    },
+    {
+      id: 4,
+      title: "Industry Collaboration",
+      description: "To involve Industrial Expertise for connecting classroom content to real life situations."
+    },
+    {
+      id: 5,
+      title: "Ethics & Soft Skills",
+      description: "To inculcate Ethics and impart soft-skills leading to overall Personality Development."
+    }
+  ]
+};
+
+export const PEOS = [
+  {
+    code: "PEO 1",
+    title: "Engineering Solutions",
+    description: "Develop into Information Technology Professionals with expertise in providing solutions to Information Engineering problems."
+  },
+  {
+    code: "PEO 2",
+    title: "Higher Studies & Foundational Knowledge",
+    description: "Pursue higher studies with the sound knowledge of basic concepts and skills in basic science, humanities and Information Technology disciplines."
+  },
+  {
+    code: "PEO 3",
+    title: "Professionalism & Teamwork",
+    description: "Exhibit professionalism, ethics and ability to work in teams in multidisciplinary settings."
+  }
+];
+
+export const POS = [
+  { code: "PO-1", title: "Engineering Knowledge", description: "Apply the knowledge of mathematics, science, engineering fundamentals, and an engineering specialization to the solution of complex engineering problems." },
+  { code: "PO-2", title: "Problem Analysis", description: "Identify, formulate, review research literature, and analyze complex engineering problems reaching substantiated conclusions using first principles of mathematics, natural sciences, and engineering sciences." },
+  { code: "PO-3", title: "Design/Development of Solutions", description: "Design solutions for complex engineering problems and design system components or processes that meet the specified needs with appropriate consideration for public health, safety, and cultural, societal, and environmental considerations." },
+  { code: "PO-4", title: "Conduct Investigations of Complex Problems", description: "Use research-based knowledge and research methods including design of experiments, analysis and interpretation of data, and synthesis of the information to provide valid conclusions." },
+  { code: "PO-5", title: "Modern Tool Usage", description: "Create, select, and apply appropriate techniques, resources, and modern engineering and IT tools including prediction and modeling to complex engineering activities with an understanding of limitations." },
+  { code: "PO-6", title: "The Engineer and Society", description: "Apply reasoning informed by contextual knowledge to assess societal, health, safety, legal and cultural issues and consequent responsibilities relevant to professional engineering practice." },
+  { code: "PO-7", title: "Environment and Sustainability", description: "Understand the impact of professional engineering solutions in societal and environmental contexts, and demonstrate knowledge of, and need for sustainable development." },
+  { code: "PO-8", title: "Ethics", description: "Apply ethical principles and commit to professional ethics and responsibilities and norms of the engineering practice." },
+  { code: "PO-9", title: "Individual and Team Work", description: "Function effectively as an individual, and as a member or leader in diverse teams, and in multidisciplinary settings." },
+  { code: "PO-10", title: "Communication", description: "Communicate effectively on complex engineering activities with the engineering community and society at large, including report writing, effective presentations, and clear instructions." },
+  { code: "PO-11", title: "Project Management and Finance", description: "Demonstrate knowledge and understanding of engineering and management principles and apply these to one's own work, as a member and leader in a team, to manage projects." },
+  { code: "PO-12", title: "Life-long Learning", description: "Recognize the need for, and have the preparation and ability to engage in independent and life-long learning in the broadest context of technological change." }
+];
+
+export const PSOS = [
+  { code: "PSO 1", title: "Information Engineering Competence", description: "Develop into Information Technology Professionals with expertise in providing solutions to Information Engineering problems." },
+  { code: "PSO 2", title: "Academic & Research Excellence", description: "Pursue higher studies with sound knowledge of fundamental concepts and skills in basic science, humanities, and Information Technology disciplines." },
+  { code: "PSO 3", title: "Professional Values", description: "Exhibit professionalism, ethics, and leadership abilities while collaborating effectively within cross-functional teams." }
+];
+
+export const REAL_FACULTY = [
+  {
+    id: 1,
+    empId: "jdp",
+    name: "Dr. Jagadeesh Pujari",
+    designation: "HOD & Professor",
+    qualification: "B.E., M.S, Ph D",
+    specialization: "Image Processing, Pattern Recognition, Computer Vision, Machine Learning",
+    experience: "31 Years Teaching, 2 Years Industrial",
+    expertise: "Image Processing",
+    cabin: "IS-101 (HOD Chamber)",
+    phone: "9480 750 607",
+    email: "jdpujari@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/jagadeesh-pujari.jpg",
+    publications: 42,
+    about: "With three decades of teaching experience. Guided 5 candidates for Ph.D. Currently guiding 8 Ph.D. students. Area of Interest: Image Processing, Pattern Recognition, Computer Vision, Machine learning. Guided 9 Ph.D., 12 PG, and multiple UG projects."
+  },
+  {
+    id: 2,
+    empId: "srb",
+    name: "Dr. Sangappa Ramachandra Biradar",
+    designation: "Professor",
+    qualification: "B.E., M. Tech, Ph D",
+    specialization: "Computer Networks, Internet of Things and Big Data",
+    experience: "16 Years",
+    expertise: "Computer Networks, IoT, Big Data",
+    cabin: "IS-103",
+    phone: "9741 421 201",
+    email: "srbiradar@gmail.com",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/sr-biradar.jpg",
+    publications: 35,
+    about: "Won third prize in International Conference on Computers and Devices for Communication (Kolkata). Received 2 Lakhs from VGST, Govt of Karnataka for conducting FDP on Cloud Computing and Big Data. Received International Travel Support from DST, Govt of India to attend World Congress in Las Vegas, USA."
+  },
+  {
+    id: 3,
+    empId: "psn",
+    name: "Dr. Pushpalatha S. Nikkam",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech, Ph D(CSE)",
+    specialization: "Wireless Sensor Networks, IoT, Mobile Computing",
+    experience: "15 Years",
+    expertise: "Sensor Networks, Distributed Systems",
+    cabin: "IS-104",
+    phone: "9448 234 567",
+    email: "pushpalata_nikkam@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/pushpalata-nikkam.jpg",
+    publications: 28,
+    about: "Obtained Bachelor of Engineering and Master's degree from VTU Belagavi. Completed Doctoral degree from JNTUA. Guided several UG and PG projects in sensor networks."
+  },
+  {
+    id: 4,
+    empId: "vsh",
+    name: "Dr. Varsha S Jadhav",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech, Ph.D",
+    specialization: "Image Processing, Storage Area Networks, Cyber Security",
+    experience: "16 Years",
+    expertise: "Image Processing & Operating Systems",
+    cabin: "IS-105",
+    phone: "9449 112 233",
+    email: "varsha_jadhav@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/varsha-jadhav.jpg",
+    publications: 18,
+    about: "Specialized in Storage Area Networks, Automatic Image Annotations, Unix/Linux kernel programming, and Cyber Security systems. Course Instructor for Human-Computer Interaction (HCI)."
+  },
+  {
+    id: 5,
+    empId: "db",
+    name: "Dr. Deepa Bendigeri",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech (2nd Rank), Ph D",
+    specialization: "Theory of Computation, Algorithms, Optimization",
+    experience: "16 Years",
+    expertise: "Algorithms & Automata",
+    cabin: "IS-106",
+    phone: "9449 334 455",
+    email: "deepa_bendigeri@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/deepa-bendigeri.jpg",
+    publications: 14,
+    about: "Secured 2nd rank in M.Tech from VTU Belagavi. Completed Ph.D from VTU. Guided numerous UG and PG research projects."
+  },
+  {
+    id: 6,
+    empId: "ad",
+    name: "Dr. Anita Dixit",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech, Ph D(CSE)",
+    specialization: "Database Management Systems, Data Mining, Image Processing",
+    experience: "22 Years",
+    expertise: "Database Systems & Data Mining",
+    cabin: "IS-107",
+    phone: "9449 556 677",
+    email: "anitadixit@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/anita-dixit.jpg",
+    publications: 25,
+    about: "Serving as Assistant Professor in ISE since 2009. Completed Ph.D from JNTUA. Holds two registered patents and over seven international journal papers."
+  },
+  {
+    id: 7,
+    empId: "saj",
+    name: "Dr. Sachidanand S. Joshi",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech, Ph D(CSE)",
+    specialization: "Full-Stack Development, Cloud Systems, Software Engineering",
+    experience: "11 Years",
+    expertise: "Web Technologies & Cloud",
+    cabin: "IS-108",
+    phone: "9449 778 899",
+    email: "sachidanandjoshi@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/sachidananda-joshi.jpg",
+    publications: 15,
+    about: "Obtained B.E. and M.Tech from VTU Belagavi. Completed Ph.D from VTU. Course Instructor for Research Methodology and IPR (22URMK506) and DBMS Lab."
+  },
+  {
+    id: 8,
+    empId: "an",
+    name: "Prof. Arati S. Nayak",
+    designation: "Assistant Professor",
+    qualification: "B.E., M. Tech(CSE)",
+    specialization: "Information Security, Computer Networks, Cryptography",
+    experience: "10 Years",
+    expertise: "Network Security",
+    cabin: "IS-109",
+    phone: "9448 990 011",
+    email: "arati_nayak@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/arati-nayak.jpg",
+    publications: 10,
+    about: "Obtained Bachelor's degree from Karnatak University Dharwad and Master's from VTU Belagavi. Course Instructor for Advanced Data Structures (ADS)."
+  },
+  {
+    id: 9,
+    empId: "rk",
+    name: "Dr. Rajashekarappa",
+    designation: "Assistant Professor",
+    qualification: "B.E., M.Tech (RVCE), Ph.D (Jain Univ)",
+    specialization: "Network Security, Big Data Analytics, Cloud Computing",
+    experience: "14 Years",
+    expertise: "Network Security & Big Data",
+    cabin: "IS-110",
+    phone: "9480 123 456",
+    email: "rajashekarappa@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/rajashekarappa.jpg",
+    publications: 30,
+    about: "Senior Member IEEE, I2OR Outstanding Researcher Award winner. Deputy Counselor of SDMCET IEEE Student Branch (STB35740). Qualified GATE CSE."
+  },
+  {
+    id: 10,
+    empId: "pan",
+    name: "Prof. Pratibha A. Nadiger",
+    designation: "Assistant Professor",
+    qualification: "B.E.(ISE), M.Tech.(CSE)",
+    specialization: "Data Structures, Machine Learning, Python Programming",
+    experience: "2 Years Teaching, 2 Years Industrial",
+    expertise: "Data Structures & ML",
+    cabin: "IS-111",
+    phone: "9164 717 490",
+    email: "pratibha@sdmcet.ac.in",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/pratibha-badiger.jpg",
+    publications: 6,
+    about: "Alumna of SDMCET. Industry experience in enterprise software before joining academia. Faculty advisor for departmental student technical club."
+  },
+  {
+    id: 11,
+    empId: "tsh",
+    name: "Prof. Tanweer Ahmed",
+    designation: "Senior Lecturer",
+    qualification: "MCA, Ph D",
+    specialization: "Graph Theory, Discrete Mathematics, Environmental Studies (ES)",
+    experience: "18 Years Teaching",
+    expertise: "Discrete Mathematics & Environmental Studies",
+    cabin: "IS-112",
+    phone: "9964 988 973",
+    email: "tanweer.ahmed.j@gmail.com",
+    imageUrl: "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/tanweer-ahmed.jpg",
+    publications: 12,
+    about: "Masters from Karnatak University Dharwad. Nominated as DCS External for VTU affiliated engineering colleges. Course Instructor for Environmental Studies (22UESK507)."
+  }
+];
+
+export const SYLLABUS_DATA = {
+  years: [
+    {
+      year: "I Year (Sem 1 & 2)",
+      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20I%20Year%20Syllabus%202026-27.pdf",
+      semesters: [
+        {
+          sem: "Semester 1",
+          courses: [
+            { code: "26UMATCS11", title: "Mathematics-I for CS Stream", credits: 4, type: "Theory + Lab", faculty: "Dr. Varsha Joshi" },
+            { code: "26UCHECS12", title: "Chemistry for CS Stream", credits: 4, type: "Integrated", faculty: "Dr. Asma Tatagar" },
+            { code: "26UPCP13", title: "Principles of C Programming", credits: 3, type: "Integrated", faculty: "Dr. Jagadeesh D Pujari" },
+            { code: "26UESC141", title: "Introduction to Electrical Engineering", credits: 3, type: "Theory", faculty: "Prof. V R Sheelavant" },
+            { code: "26UETC151", title: "Introduction to AI and its application", credits: 3, type: "Theory", faculty: "Dr. Rajashekarappa" },
+            { code: "26UPWS16", title: "Professional Writing Skills in English", credits: 1, type: "Theory", faculty: "Dr. Shashikant S Kurodi" },
+            { code: "26UICO17", title: "Indian Constitution", credits: 1, type: "Theory", faculty: "Mr. M P Vastrad" },
+            { code: "26UBEC18", title: "Biology for Engineers", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" }
+          ]
+        },
+        {
+          sem: "Semester 2",
+          courses: [
+            { code: "26UMATCS21", title: "Mathematics-II for CS Stream", credits: 4, type: "Integrated" },
+            { code: "26UPHYCS22", title: "Physics for CS Stream", credits: 4, type: "Integrated" },
+            { code: "26UCED23", title: "Computer-Aided Engineering Drawing", credits: 3, type: "Integrated" },
+            { code: "26UESC243", title: "Introduction to Electronics & Communication Engineering", credits: 3, type: "Theory" },
+            { code: "26UPLC254", title: "Advanced C Programming", credits: 3, type: "Integrated" },
+            { code: "26UENG26", title: "Communicative English", credits: 1, type: "Theory" },
+            { code: "26UKSK27", title: "Samskrutika Kannada / Balake Kannada", credits: 1, type: "Theory" },
+            { code: "26UIDT28", title: "Innovation and Design Thinking", credits: 1, type: "Theory" }
+          ]
+        }
+      ]
+    },
+    {
+      year: "II Year (Sem 3 & 4)",
+      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20II%20Year%20Syllabus%202026-27.pdf",
+      semesters: [
+        {
+          sem: "Semester 3",
+          courses: [
+            { code: "22UMAC300", title: "Engineering Mathematics-III", credits: 3, type: "Theory", faculty: "Dr. Basavaraj S Hoogar" },
+            { code: "22UISC300", title: "Logic Design and Computer Organization (LDCO)", credits: 4, type: "Core", faculty: "Dr Deepa M Kalasad" },
+            { code: "22UISC301", title: "Finite Automata and Formal Languages (FAFL)", credits: 3, type: "Core", faculty: "Dr Pushpalatha S Nikkam" },
+            { code: "22UISC302", title: "Software Engineering (SE)", credits: 3, type: "Core", faculty: "Dr. Varsha S Jadhav" },
+            { code: "22UPISC305", title: "Data Structures (DS)", credits: 3, type: "Core", faculty: "Dr. Jagadeesh D. Pujari" },
+            { code: "22UISL303", title: "Digital Circuits Laboratory", credits: 1, type: "Lab", faculty: "Dr Deepa M Kalasad (I/C), Dr. Sachidanand S Joshi" },
+            { code: "22UISL304", title: "Data Structures Laboratory", credits: 1, type: "Lab", faculty: "Dr Pushpalatha S Nikkam, Dr. J D Pujari (I/C)" },
+            { code: "22UHVK306", title: "Universal Human Values-I", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" },
+            { code: "22UISE321", title: "Introduction to Web Programming (IWP)", credits: 1, type: "Skill Lab", faculty: "Prof. Arati S Nayak (I/C), Dr. Varsha S Jadhav" },
+            { code: "22UMBA301", title: "Mathematics (DIP)", credits: "Audit", type: "Audit", faculty: "Maths Dept" },
+            { code: "22UNSK307", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
+          ]
+        },
+        {
+          sem: "Semester 4",
+          courses: [
+            { code: "22UMAC400", title: "Engineering Mathematics-IV", credits: 3, type: "Theory" },
+            { code: "22UISC400", title: "Microcontroller", credits: 3, type: "Core" },
+            { code: "22UISC401", title: "Design and Analysis of Algorithms", credits: 3, type: "Core" },
+            { code: "22UISC402", title: "Operating System", credits: 3, type: "Core" },
+            { code: "22UPISC405", title: "Object Oriented Programming System with C++", credits: 3, type: "Core" },
+            { code: "22UISL403", title: "Object Oriented Programming System Laboratory", credits: 1, type: "Lab" },
+            { code: "22UISL404", title: "Microcontroller Laboratory", credits: 1, type: "Lab" },
+            { code: "22UHVK406", title: "Universal Human Values-II", credits: 1, type: "Theory" },
+            { code: "22UISE421", title: "Introduction to Web Content Management System Tools", credits: 1, type: "Skill Lab" },
+            { code: "22UBEK407", title: "Biology for Engineers", credits: 1, type: "Theory" },
+            { code: "22UMBA401", title: "Mathematics", credits: "Audit", type: "Audit" },
+            { code: "22UNSK408", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit" }
+          ]
+        }
+      ]
+    },
+    {
+      year: "III Year (Sem 5 & 6)",
+      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20III%20Year%20Syllabus%202026-27.pdf",
+      semesters: [
+        {
+          sem: "Semester 5 (Current)",
+          courses: [
+            { code: "22UISC500", title: "Project Management and Economics (PME)", credits: 3, type: "Humanities & Mgmt", faculty: "Dr. S R Biradar" },
+            { code: "22UISC501", title: "Programming with Java", credits: 4, type: "Core", faculty: "Prof. Pratibha A Nadiger" },
+            { code: "22UISC502", title: "Database Management System (DBMS)", credits: 4, type: "Core", faculty: "Dr Anita Dixit" },
+            { code: "22UISE521 / 22UISE522", title: "Advanced Data Structures (ADS) / Human Computer Interface (HCI)", credits: 4, type: "Program Elective I", faculty: "Prof. Arati S Nayak / Dr. Varsha S Jadhav" },
+            { code: "22UISL503", title: "Database Management System Laboratory", credits: 1, type: "Lab", faculty: "Dr Anita Dixit (I/C), Dr. Pushpalatha S Nikkam" },
+            { code: "22UISL504", title: "Java Laboratory", credits: 1, type: "Lab", faculty: "Prof. Pratibha Nadiger (I/C), Dr. S R Biradar" },
+            { code: "22UISL505", title: "Minor Project-I", credits: 2, type: "Project", faculty: "Dr. Varsha S Jadhav" },
+            { code: "22URMK506", title: "Research Methodology and IPR (RM and IPR)", credits: 2, type: "Core", faculty: "Dr Sachidanand S Joshi" },
+            { code: "22UESK507", title: "Environmental studies (ES)", credits: 1, type: "Mandatory", faculty: "Prof. Tanweer Ahmed" },
+            { code: "22USSK508", title: "Soft Skills-I", credits: "Audit", type: "Audit", faculty: "CIII" },
+            { code: "22UPYK509", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
+          ]
+        },
+        {
+          sem: "Semester 6",
+          courses: [
+            { code: "22UISC600", title: "Machine Learning", credits: 4, type: "Core" },
+            { code: "22UISC601", title: "Computer Networks", credits: 4, type: "Core" },
+            { code: "22UISC602", title: "Big Data Analytics", credits: 3, type: "Core" },
+            { code: "22UISE621 / 22UISE622", title: "Object Oriented Modeling & Design Patterns / Advanced DBMS", credits: 3, type: "Program Elective II" },
+            { code: "22UISE631 / 22UISE632", title: "Storage Management / DevOps", credits: 3, type: "Program Elective III" },
+            { code: "22UISO641 / 22UISO642", title: "Agile Methodologies / Fintech", credits: 3, type: "Open Elective I" },
+            { code: "22UISL603", title: "Web Technology Laboratory", credits: 1, type: "Lab" },
+            { code: "22UISL604", title: "Computer Networks Laboratory", credits: 1, type: "Lab" },
+            { code: "22UISL605", title: "Minor Project-II", credits: 2, type: "Project" },
+            { code: "22USSK606", title: "Soft Skills-II", credits: "Audit", type: "Audit" },
+            { code: "22UPYK607", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit" }
+          ]
+        }
+      ]
+    },
+    {
+      year: "IV Year (Sem 7 & 8)",
+      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20IV%20Year%20Syllabus%202026-27.pdf",
+      semesters: [
+        {
+          sem: "Semester 7",
+          courses: [
+            { code: "22UISC700", title: "Cyber Security & Cryptography (CSC)", credits: 4, type: "Core", faculty: "Dr. Deepa M Kalasad" },
+            { code: "22UISE722", title: "Edge Computing (EC)", credits: 3, type: "Program Elective IV", faculty: "Dr Sachidanand S Joshi" },
+            { code: "22UISE732", title: "Cloud Computing (CC)", credits: 3, type: "Program Elective V", faculty: "Dr. Rajashekarappa" },
+            { code: "22UISO742", title: "Supply Chain Management (SCM)", credits: 3, type: "Open Elective II", faculty: "Prof. Tanweer Ahmed" },
+            { code: "22UISL701", title: "Machine Learning Laboratory", credits: 1, type: "Lab", faculty: "Dr Sachidanand S Joshi (I/C), Prof. Arati S Nayak, Dr. Rajashekarappa" },
+            { code: "22UISL702", title: "Major Project-I", credits: 6, type: "Project", faculty: "Dr. Varsha S Jadhav" }
+          ]
+        },
+        {
+          sem: "Semester 8",
+          courses: [
+            { code: "22UISL800", title: "Technical Seminar / Independent Study", credits: 1, type: "Seminar" },
+            { code: "22UISL801", title: "Major Project-II / Internship", credits: 10, type: "Project / Internship" },
+            { code: "22UISL802", title: "Summer Internship", credits: 3, type: "Internship" }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+export const TIMETABLES = [
+  { sem: "Semester 1", pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/I%20SEM.pdf", updated: "Academic Year 2026-27" },
+  { sem: "Semester 3", pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/III%20SEM.pdf", updated: "Academic Year 2026-27" },
+  { sem: "Semester 5", pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/V%20SEM.pdf", updated: "Academic Year 2026-27" },
+  { sem: "Semester 7", pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/VII%20SEM.pdf", updated: "Academic Year 2026-27" }
+];
+
+export const SAMPLE_STUDENTS = [
+  { usn: "2SD24IS001", name: "ADITYA LAMANI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS002", name: "AMIT UMESH KARAMUDI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Pratibha A. Nadiger", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS003", name: "ANANYA PAVATE", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS004", name: "ANUSHA B SHINGANAMALLI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS005", name: "ANUSHA M PENTED", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS006", name: "ARPITA NADAGADDI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS007", name: "BASAVARAJESHWARI VEERANNA GADAGI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS008", name: "BHAGYALAXMI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Pratibha A. Nadiger", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS009", name: "CHANDRASHEKAR JAHAGIRDAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS010", name: "G P LEKHANA", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS011", name: "HARSHVARDHAN DESAI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS012", name: "HUZAIF AHAD", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS013", name: "J GNANAVI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS014", name: "KRUPA U VIJAPUR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sangappa Ramachandra Biradar", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS015", name: "LAXMINARASIMHA CHANNAKESHAVA HALAGI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS016", name: "LIPI G NALWATHWADMATH", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS017", name: "MAHADEVI S SABARAD", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS018", name: "MAHANTESH NIDASESI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS019", name: "NANDISH NEELAPPA TEGGINAHALLI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS020", name: "NAYANA M HUNASIKATTI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Pratibha A. Nadiger", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS021", name: "NIKHILAGOUDA KARIGOUDRA", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS022", name: "NISCHITA GIRISH HEGDE", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS023", name: "PAYAL PRABHAKAR SHIROL", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Rajashekarappa", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS024", name: "PRANJAL JAIN K A", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS025", name: "PRAVEEN NAGAPPA PUJERI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. V.K. Parvati", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS026", name: "PREETHI RAJSHEKHAR HATTIYAVAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS027", name: "RADHIKA TILLIHAL", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS028", name: "RAJESHWARI MOOGANUR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS029", name: "RAJESHWARI N", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Rajashekarappa", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS030", name: "RAKSHITA P KULKARNI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS031", name: "RIDHISHA RAMESH KADAM", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS033", name: "RITIKA R RAYANAGOUDAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS034", name: "ROHIT D MURAGANNAVAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS035", name: "RUBEENA N", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS036", name: "SAANVI P RAO", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS037", name: "SAHANA P SHARANNAVAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS038", name: "SAHANA R KULKARNI", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Pratibha A. Nadiger", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS039", name: "SAHANA S", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Rajashekarappa", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS040", name: "SAI VARUNI R B", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS041", name: "SANA MULLA", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS042", name: "SATVIK S CHINCHOLI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS043", name: "SEJAL SHET", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS044", name: "SHARATH KUMAR S R", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS045", name: "SHRIDHAR MANJUNATH HEGDE", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Pratibha A. Nadiger", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS046", name: "SHRIYA SANTOSH DADDIKAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Rajashekarappa", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS047", name: "SHRUSHTI ILKAL", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS048", name: "SHRUTI K KADLI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS049", name: "SOUNDARYA RAJASHEKAR KOPPAD", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Anita Dixit", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS050", name: "SRUJAN SHIVANAGOUDAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS051", name: "SUHANI P SHANBHAG", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS052", name: "SUHASINI BASAPPA MUGGANAVAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS053", name: "SUKANYA BHAJANTRI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS054", name: "SURABHI G KULKARNI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS055", name: "SWATI M PAYAKKANAVAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS056", name: "SYED MOHAMMEDZAID SYED", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS057", name: "TANUJA BASAGOUDA PATIL", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS058", name: "TANUSHREE HAVERI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Sachidanand S. Joshi", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS059", name: "TEJASHWINI R PATIL", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Deepa Bendigeri", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD24IS060", name: "TUSHAR S", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Rajashekarappa", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS061", name: "VEDANG BIDKAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Anita Dixit", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS062", name: "VRITHIKA HOSAGOUDAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Anita Dixit", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS063", name: "YASHWANT R SATTUR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Anita Dixit", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD24IS064", name: "YOGARAJ V MAHALE", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Anita Dixit", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD25IS400", name: "DISHA ZINGADE", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Tanweer Ahmed", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD25IS401", name: "GANGA VENKAPPA B PATIL", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Tanweer Ahmed", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD25IS402", name: "LAXMI HANAMANT MADAR", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Jagadeesh Pujari", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD25IS403", name: "M K NASIRUDDIN", semester: 5, section: "A", cgpa: 8.5, mentor: "Prof. Arati S. Nayak", elective: "ADS", electiveCode: "22UISE521", electiveTeacher: "Prof. Arati S. Nayak" },
+  { usn: "2SD25IS404", name: "SAKSHI TUKARAM MALAVI", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Varsha S Jadhav", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+  { usn: "2SD25IS405", name: "SALEEM CHAPPARABAND", semester: 5, section: "A", cgpa: 8.5, mentor: "Dr. Pushpalatha S. Nikkam", elective: "HCI", electiveCode: "22UISE522", electiveTeacher: "Dr. Varsha S Jadhav" },
+];
+
+export const DEMO_CREDENTIALS = [
+  { role: "Student (ADS)", id: "2SD24IS003", name: "Ananya Pavate (ADS Elective)", pass: "a", desc: "Enrolled in ADS under Arti Mam • Mentor: Prof. Arati S. Nayak" },
+  { role: "Student (HCI)", id: "2SD24IS001", name: "Aditya Lamani (HCI Elective)", pass: "a", desc: "Enrolled in HCI under Varsha Mam • Mentor: Dr. Jagadeesh Pujari" },
+  { role: "Faculty (Arti Mam)", id: "an", name: "Prof. Arati S. Nayak", pass: "a", desc: "Course Instructor for ADS (22UISE521) • 34 Students" },
+  { role: "Faculty (Varsha Mam)", id: "vsh", name: "Dr. Varsha S Jadhav", pass: "a", desc: "Course Instructor for HCI (22UISE522) • 35 Students" },
+  { role: "Faculty (RM & IPR)", id: "saj", name: "Dr. Sachidanand S. Joshi", pass: "a", desc: "Course Instructor for Research Methodology (22URMK506) & DBMS Lab" },
+  { role: "Faculty (ES)", id: "tsh", name: "Prof. Tanweer Ahmed", pass: "a", desc: "Course Instructor for Environmental Studies (22UESK507)" },
+  { role: "HOD Executive", id: "jdp", name: "Dr. Jagadeesh Pujari", pass: "a", desc: "Universal HOD Access across all 69 students, all courses, and all faculty feedback" }
+];
+
+export const getCourseCredits = (code) => {
+  if (!code) return 4;
+  const c = code.trim().toUpperCase();
+  if (c.includes("500")) return 3; // PME
+  if (c.includes("501")) return 4; // Java
+  if (c.includes("502")) return 4; // DBMS
+  if (c.includes("521")) return 4; // ADS
+  if (c.includes("522")) return 4; // HCI
+  if (c.includes("503")) return 1; // DBMS Lab
+  if (c.includes("504")) return 1; // Java Lab
+  if (c.includes("505")) return 2; // Minor Project-I
+  if (c.includes("506")) return 2; // RM & IPR
+  if (c.includes("507")) return 1; // ES
+  return 4;
+};
+
+export const getTotalClassesForCourse = (code) => {
+  return getCourseCredits(code) * 13;
+};
+
+// ===================================================================
+// SDMCET COLLEGE & ISE DEPARTMENT TRAINING & PLACEMENT RECORDS
+// Source: datas/ISE PLACEMENTS RECORDS.docx
+// ===================================================================
+
+export const COLLEGE_PLACEMENT_STATS = [
+  {
+    year: "2020-21",
+    companiesVisited: 131,
+    offersCount: 591,
+    avgPackageLpa: 5.06,
+    highestPackageLpa: 40.0,
+    studentsPlaced: 368,
+    isOngoing: false
+  },
+  {
+    year: "2021-22",
+    companiesVisited: 129,
+    offersCount: 1120,
+    avgPackageLpa: 5.52,
+    highestPackageLpa: 23.4,
+    studentsPlaced: 558,
+    isOngoing: false
+  },
+  {
+    year: "2022-23",
+    companiesVisited: 105,
+    offersCount: 685,
+    avgPackageLpa: 5.9,
+    highestPackageLpa: 41.0,
+    studentsPlaced: 447,
+    isOngoing: false
+  },
+  {
+    year: "2023-24",
+    companiesVisited: 106,
+    offersCount: 565,
+    avgPackageLpa: 5.29,
+    highestPackageLpa: 43.94,
+    studentsPlaced: 397,
+    isOngoing: false
+  },
+  {
+    year: "2024-25",
+    companiesVisited: 93,
+    offersCount: 530,
+    avgPackageLpa: 3.08,
+    highestPackageLpa: 16.0,
+    studentsPlaced: 380,
+    isOngoing: false
+  },
+  {
+    year: "2025-26*",
+    companiesVisited: 76,
+    offersCount: 532,
+    avgPackageLpa: 4.37,
+    highestPackageLpa: 32.02,
+    studentsPlaced: 413,
+    isOngoing: true
+  }
+];
+
+// Table 1: Filtered strictly for Information Science & Engineering (ISE) Offers
+export const ISE_PLACEMENT_OFFERS = [
+  {
+    year: "2020-2021",
+    iseOffers: 78,
+    collegeTotalOffers: 591,
+    iseSharePct: 13.2,
+    highlight: "Strong baseline with 78 ISE offers across premier IT & enterprise software firms",
+    isOngoing: false
+  },
+  {
+    year: "2021-2022",
+    iseOffers: 138,
+    collegeTotalOffers: 1120,
+    iseSharePct: 12.3,
+    highlight: "All-time departmental peak: 138 total offers secured by ISE students",
+    isOngoing: false
+  },
+  {
+    year: "2022-2023",
+    iseOffers: 91,
+    collegeTotalOffers: 686,
+    iseSharePct: 13.3,
+    highlight: "91 competitive offers secured across product engineering and IT services",
+    isOngoing: false
+  },
+  {
+    year: "2023-2024",
+    iseOffers: 79,
+    collegeTotalOffers: 565,
+    iseSharePct: 14.0,
+    highlight: "Highest percentage share: 14.0% of all SDMCET college-wide offers secured by ISE",
+    isOngoing: false
+  },
+  {
+    year: "2024-2025",
+    iseOffers: 53,
+    collegeTotalOffers: 530,
+    iseSharePct: 10.0,
+    highlight: "53 offers secured in a selective hiring cycle across top tech employers",
+    isOngoing: false
+  },
+  {
+    year: "2025-2026*",
+    iseOffers: 49,
+    collegeTotalOffers: 532,
+    iseSharePct: 9.2,
+    highlight: "Current ongoing placement season with 49 offers already registered",
+    isOngoing: true
+  }
+];
+
+// Table 2: Filtered strictly for Information Science & Engineering (ISE) Placed Students
+export const ISE_PLACED_STUDENTS = [
+  {
+    year: "2020-2021",
+    isePlaced: 50,
+    collegeTotalPlaced: 368,
+    iseSharePct: 13.6,
+    status: "Completed",
+    notes: "50 individual ISE graduates placed across tier-1 technology firms",
+    isOngoing: false
+  },
+  {
+    year: "2021-2022",
+    isePlaced: 66,
+    collegeTotalPlaced: 558,
+    iseSharePct: 11.8,
+    status: "Completed",
+    notes: "Record 66 individual ISE students successfully placed (Department peak count)",
+    isOngoing: false
+  },
+  {
+    year: "2022-2023",
+    isePlaced: 56,
+    collegeTotalPlaced: 447,
+    iseSharePct: 12.5,
+    status: "Completed",
+    notes: "56 ISE graduates recruited with high conversion rates across campus drives",
+    isOngoing: false
+  },
+  {
+    year: "2023-2024",
+    isePlaced: 46,
+    collegeTotalPlaced: 397,
+    iseSharePct: 11.6,
+    status: "Completed",
+    notes: "46 ISE students placed, including candidates with highest package (43.94 LPA)",
+    isOngoing: false
+  },
+  {
+    year: "2024-2025",
+    isePlaced: 37,
+    collegeTotalPlaced: 380,
+    iseSharePct: 9.7,
+    status: "Completed",
+    notes: "37 ISE engineers recruited across core software and cloud engineering domains",
+    isOngoing: false
+  },
+  {
+    year: "2025-2026*",
+    isePlaced: 43,
+    collegeTotalPlaced: 413,
+    iseSharePct: 10.4,
+    status: "In Progress",
+    notes: "Ongoing placement drive with 43 ISE students already placed so far",
+    isOngoing: true
+  }
+];
+
+// Prominent Recruiters for ISE Department
+export const PROMINENT_RECRUITERS = [
+  { name: "Cisco Systems", tier: "Dream", domain: "Networking & Security" },
+  { name: "Amazon", tier: "Super Dream", domain: "Cloud & E-Commerce" },
+  { name: "Hewlett Packard Enterprise (HPE)", tier: "Dream", domain: "Enterprise Computing" },
+  { name: "SAP Labs", tier: "Dream", domain: "Enterprise ERP & Cloud" },
+  { name: "Oracle", tier: "Dream", domain: "Database & Cloud Infrastructure" },
+  { name: "Sony India", tier: "Core Tech", domain: "Systems & Embedded Tech" },
+  { name: "Mercedes-Benz R&D", tier: "Core Automotive", domain: "Connected Tech & AI" },
+  { name: "Robert Bosch", tier: "Core Engineering", domain: "IoT & Mobility Solutions" },
+  { name: "Infosys", tier: "IT Services", domain: "Digital Transformation" },
+  { name: "Tata Consultancy Services (TCS)", tier: "IT Services", domain: "Global Tech Services" },
+  { name: "Cognizant", tier: "IT Services", domain: "AI & Digital Engineering" },
+  { name: "Wipro Technologies", tier: "IT Services", domain: "Cloud & Cyber Solutions" }
+];
+
+

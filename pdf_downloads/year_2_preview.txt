@@ -1,0 +1,795 @@
+
+--- Page 1 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+1 III & IV Sem. B. E. (ISE): 2026-27 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Academic Program: UG  
+Academic Year 2026-27 
+Syllabus  
+ 
+Information Science and Engineering  
+ 
+III & IV Semester B.E.  
+ 
+SHRI DHARMASTHALA MANJUNATHESHWARA COLLEGE OF 
+ENGINEERING & TECHNOLOGY,  
+DHARWAD – 580 002 
+ (An Autonomous Institution Approved by AICTE & Affiliated to VTU, Belagavi 
+Accredited by NBA under Tier-1(July 2023-June 2026)) 
+ 
+Ph : 0836-2447465Fax: 0836-2464638 Web: www.sdmcet.ac.in  
+ 
+--- Page 2 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+2 III & IV Sem. B. E. (ISE): 2026-27 
+ 
+SDM College of Engineering & Technology, Dharwad. 
+It is certified that the scheme and syllabus for III & IV semester B.E. in 
+Information Science and Engineering is recommended by the Board of 
+Studies of Information Science and Engineering Department and approved by 
+the Academic Council, SDM College of Engineering &Technology, Dharwad. 
+This scheme and syllabus will be in force from the academic year 2026-27till 
+further revision. 
+ 
+ 
+Chairman BoS & HoD        Principal               
+       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+--- Page 3 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+3 III & IV Sem. B. E. (ISE): 2026-27 
+College Vision and Mission 
+SDMCET-Vision 
+ 
+ 
+Mission 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SDMCET-Quality Policy: 
+/xrhombus In its quest to be a role model institution, committed to meet or exceed 
+the utmost interest of all the stake holders. 
+ 
+CORE VALUES: 
+• Competency 
+• Commitment 
+• Equity 
+• Team work and  
+• Trust 
+ 
+ 
+ 
+ 
+ 
+ 
+To develop competent professionals with human  
+• To have contextually relevant Curricula.  
+• To promote effective Teaching Learning Practices 
+supported by Modern Educational Tools and 
+Techniques.  
+• To enhance Research Culture  
+• To involve Industrial Expertise for connecting 
+classroom content to real life situations.  
+• To inculcate Ethics and impart soft-skill leading to 
+--- Page 4 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+4 III & IV Sem. B. E. (ISE): 2026-27 
+DEPARTMENT VISION AND MISSION 
+Vision: 
+To develop competent Information Technology Engineers having complete  
+knowledge and skills in contemporary Information Technology practices.  
+ 
+Mission:  
+• To develop contemporary curriculum in information technology 
+delivered  
+• To provide facilities for relevant research and expose students to the 
+best  
+• To inculcate the best moral values and professional ethics in students 
+ 
+ 
+Program Educational Objectives (PEOs): 
+• Develop into Information Technology Professionals with expertise in 
+providing solutions to Information Engineering problems 
+• Pursue higher studies with the sound knowledge of basic concepts and 
+skills in basic science, humanities and Information Technology 
+disciplines  
+• Exhibit professionalism and team work by providing the environment for  
+exploring current technology trends through collaborative and 
+complementary work ethics  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+--- Page 5 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+5 III & IV Sem. B. E. (ISE): 2026-27 
+ 
+PO’s and PSO’s. 
+PO1.Engineering Knowledge : Apply the knowledge of mathematics, 
+science, engineering fundamentals, and an engineering specialization to 
+the solution of complex engineering problems  
+PO2.Problem Analysis : Identify, formulate, review research literature, and 
+analyze complex engineering problems reaching substantiated 
+conclusions using first principles of mathematics, natural sciences, and 
+engineering sciences. 
+PO3.Design/Development of solutions : Design solutions for complex 
+engineering problems and design system components or processes that 
+meet the specified needs with appropriate consideration for the public 
+health and safety, and the cultural, societal, and environmental 
+considerations. 
+PO4.Conduct investigations of complex problems : Use research-based 
+knowledge and research methods including design of experiments, 
+analysis and interpretation of data, and synthesis of the information to 
+provide valid conclusions. 
+PO5.Modern Tool Usage:  Create, select, and apply appropriate techniques, 
+resources, and modern engineering and IT tools including prediction and 
+modeling to complex engineering activities with an understanding of the 
+limitations. 
+PO6.The Engineer and Society : Apply reasoning informed by the contextual 
+knowledge to assess societal, health, safety, legal and cultural issues 
+and the consequent responsibilities legal and cultural issues and the 
+consequent responsibilities relevant to the professional engineering 
+practice. 
+PO7.Environment and Sustainability : Understand the impact of the 
+professional engineering solutions in societal and environmental 
+contexts, and demonstrate the knowledge of, and need for sustainable 
+development.  
+PO8.Ethics:  Apply ethical principles and commit to professional ethics and 
+responsibilities and norms of the engineering practice.  
+PO9.Individual and Team work:  Function effectively as an individual and as 
+a member or leader in diverse teams and individual, and as a member or 
+leader in diverse teams, and in multidisciplinary settings. 
+--- Page 6 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+6 III & IV Sem. B. E. (ISE): 2026-27 
+PO10 .Communication:  Communicate effectively on complex engineering 
+activities with the engineering community and with society at large, 
+suchas, being able to comprehend and write effective reports and design 
+documentation, and write effective reports and design documentation, 
+make effective presentations, and give and receive clear instructions.  
+PO11 .Project Management and Finance:  Demonstrate knowledge and 
+understanding of the engineering and knowledge and understanding of 
+the engineering and management principles and apply these to one’s 
+own work, as a member and leader in a team, to manage projects and in 
+multidisciplinary environments. 
+PO12 . Life-long Learning:  long learning: Recognize the need for and have 
+the Recognize the need for, and have the preparation and ability to 
+engage in independent and lifelong learning in the broadest context of 
+technological change.  
+PSO13.An ability to develop logical reasoning, coding skills, analysis and 
+mathematical modeling. 
+PSO14.An ability to modify, debug, test and adapt software modules for varied 
+applications.  
+--- Page 7 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+7 III & IV Sem. B. E. (ISE): 2026-27 
+ 
+ 
+SDM College Of Engineering And Technology  
+Department of Information Science and Engineering 
+III Semester 
+Scheme of Teaching And Examination 2026-27 
+Sl. No Course Course code Course Title 
+TD/PSB 
+Teaching 
+Hours/Week Examination  
+Lecture 
+Tutorial 
+Practical
+/ 
+Drawing 
+Duration in 
+hours 
+CIE Marks 
+SEE Marks 
+Total 
+Marks 
+Credits L T P 
+1 ASC 22UMAC300 Engineering Mathematics-III MA 2 2 0 03 50 100 100 3 
+2 PCC 22UISC300 Logic Design and Computer Organization ISE 4 0 0 04 50 100 100 4 
+3 PCC 22UISC301 Finite Automata and Formal Languages ISE 3 0 0 03 50 100 100 3 
+4 PCC 22UISC302 Software Engineering ISE 3 0 0 03 50 100 100 3 
+5 PCCL 22UISL303 Digital Circuits Laboratory ISE 0 0 2 03 50 50 100 1 
+6 PCCL 22UISL304 Data Structures Laboratory ISE 0 0 2 03 50 50 100 1 
+7 PLC 22UPISC305 Data Structures ISE 3 0 0 03 50 100 100 3 
+8 UHV 22UHVK306 Universal Human Values-I ISE 1 0 0 01 50 50 100 1 
+9 SEC 22UISE321 Introduction to Web Programming ISE 0 0 2 03 50 50 100 1 
+10 ASC 22UMBA301 Mathematics MA 3 0 0  50  50 Audit 
+11  MC  22UNSK307  National Service Scheme(NSS)  NSS  0 0 2 - 50  - 50  Audit  
+Total    1000 20 
+ASC:  Applied science course, PCC:  Professional Core Course, PCCL:  Professional Core Course laboratory, ESC:  Engineering Science Course, ETC:  Emerging Technology 
+Course, PLC:  Programming Language Course, UHV:  Universal Human Value Course, AEC:  Ability Enhancement Course, SEC:  Skill Enhancement Course, MC:  Mandatory 
+Course, L: Lecture, T: Tutorial, P: Practical, CIE : Continuous Internal Evaluation, SEE : Semester End Evaluation. MC:  Mandatory Course. This letter in the course code indicates 
+common to all the stream of engineering. TD : Teaching department, PSB : Paper Setting Board. 
+National Service Scheme:  All students have to register for the course namely National Service Scheme (NSS) with the concerned course coordinator during the first week of 
+respective semester. Activities shall be carried out between III semester to the VI semester (for 4 semesters). Successful completion of the registered course and requisite CIE 
+score is mandatory for the award of the degree. The events shall be appropriately scheduled by the collegesand the same shall be reflected in the calendar prepared for the 
+NSSactivities. This course shall not be considered for vertical progression as well as for the calculation of SGPA and CGPA, but completion of the course is mandatory for the 
+award of degree. 
+AICTE activity point: Every regular student, who is admitted to the 4-year degree program, is required to earn 100 activity points in addition to the total credits earned for the 
+program. The activity points earned by the student shall be reflected on the students VIII semester grade card. The activities to earn the points can be spread over the duration of 
+the program. However, minimum prescribed duration should be fulfilled. Activity points (non-credit) have no effect on SGPA/CGPA and shall not be considered for vertical 
+progression. In case student fails to earn the prescribed activity points; VIII semester grade card shall be issued only after earning the required activity Points. Students shall be 
+eligible for the award of degree only after the release of the VIII semester grade card. 
+--- Page 8 ---
+SDMCET : SYLLABUS 
+ 
+  
+ 
+ 
+8 III & IV Sem. B. E. (ISE): 2026-27 
+ SDM College Of Engineering And Technology  
+Department of Information Science and Engineering 
+IV Semester 
+Scheme of Teaching And Examination 2026-27 
+Sl. 
+No Course Course code Course Title 
+TD/PSB 
+Teaching 
+Hours/Week  Examination  
+Lecture 
+Tutorial 
+Practical/ 
+Drawing 
+Duration in 
+hours 
+CIE Marks 
+SEE Marks 
+Total Marks 
+Credits 
+L T P 
+1 ASC 22UMAC400 Engineering Mathematics-IV MA 2 2 0 03 50 100 100 3 
+2 PCC 22UISC400 Microcontroller ISE 3 0 0 03 50 100 100 3 
+3 PCC 22UISC401 Design and Analysis of Algorithms ISE 3 0 0 03 50 100 100 3 
+4 PCC 22UISC402 Operating System ISE 3 0 0 03 50 100 100 3 
+5 PCCL 22UISL403 Object Oriented Programming System Laboratory ISE 0 0 2 03 50 50 100 1 
+6 PCCL 22UISL404 Microcontroller Laboratory ISE 0 0 2 03 50 50 100 1 
+7 PLC 22UPISC405 Object Oriented Programming System with C++  ISE 3 0 0 03 50 100 100 3 
+8 UHV 22UHVK406 Universal Human Values-II  ISE 1 0 0 01 50 50 100 1 
+9 SEC 22UISE421 Introduction to Web Content Management System Tools ISE 0 0 2 03 50 50 100 1 
+10 MC 22UBEK407 Biology for Engineers ISE 1 0 0 01 50 50 100 1 
+11 ASC 22UMBA401 Mathematics  MA 3 0 0 - 50 - 50 Audit 
+12 MC 22UNSK408 National Service Scheme(NSS) NSS 0 0 2 - 50 - 50 Audit 
+Total   1100 20 
+ASC:  Applied science course, PCC:  Professional Core Course, PCCL:  Professional Core Course laboratory, ESC:  Engineering Science Course, ETC:  Emerging Technology Course, 
+PLC:  Programming Language Course, UHV:  Universal Human Value Course, AEC:  Ability Enhancement Course, SEC:  Skill Enhancement Course, MC:  Mandatory Course, L: Lecture, 
+T: Tutorial, P: Practical, CIE : Continuous Internal Evaluation, SEE : Semester End Evaluation. MC:  Mandatory Course. This letter in the course code indicates common to all the stream 
+of engineering. TD : Teaching department, PSB : Paper Setting Board. 
+National Service Scheme:  All students have to register for the course namely National Service Scheme (NSS) with the concerned course coordinator during the first week of 
+respective semester. Activities shall be carried out between III semester to the VI semester (for 4 semesters). Successful completion of the registered course and requisite CIE score is 
+mandatory for the award of the degree. The events shall be appropriately scheduled by the colleges and the same shall be reflected in the calendar prepared for the NSS activities. 
+This course shall not be considered for vertical progression as well as for the calculation of SGPA and CGPA, but completion of the course is mandatory for the award of degree. 
+AICTE activity point: Every regular student, who is admitted to the 4-year degree program, is required to earn 100 activity points in addition to the total credits earned for the program. 
+The activity points earned by the student shall be reflected on the students VIII semester grade card. The activities to earn the points can be spread over the duration of the program. 
+However, minimum prescribed duration should be fulfilled. Activity points (non-credit) have no effect on SGPA/CGPA and shall not be considered for vertical progression. In case 
+student fails to earn the prescribed activity points; VIII semester grade card shall be issued only after earning the required activity Points. Students shall be eligible for the award of 
+degree only after the release of the VIII semester grade card. 
+--- Page 9 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+9 III & IV Sem. B. E. (ISE): 2026-27 
+III Semester 
+22UMAC300                 Engineering Mathematics-III                              (2-2-0) 3 
+Contact Hours: 39 
+Course Learning Objectives (CLOs):  
+To have an insight into Fourier series, Fourier transforms, Z-transforms.To solve 
+linear and Non-linear programming problems and use statistical tools to problems 
+arising in engineering applications using numerical methods. 
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will be 
+able to:  
+Mapping to POs(1-12) 
+Substantial  
+Level (3) 
+Moderate 
+Level (2) 
+Slight  
+Level 
+(1) 
+CO -1 Express periodic function as a Fourier 
+series and obtain the various 
+harmonics of the Fourier series 
+expansion for the given numerical 
+data. 
+- - 
+ 
+1,2 
+ 
+CO -2 Transform the given function using 
+Fourier transforms depending on the 
+nature of engineering applications. 
+Apply    Z-transform for series of 
+mathematical conversion to 
+mathematical framework used as 
+digital filter. Solve difference equations 
+using    Z-transform. 
+- 
+ 
+- 
+ 
+ 
+1,2 
+ 
+CO -3 Obtain series solution of ordinary 
+differential equations. 
+- - 1,2 
+CO -4 Make use of the correlation and 
+regression analysis to fit a suitable 
+mathematical model for the statistical 
+data. 
+ 
+- 
+ 
+1,2,12 
+ 
+- 
+CO -5 Formulate LPP and obtainoptimal 
+solutions using different tools.  
+- 1,2,12 - 
+ 
+ 
+Pre-requisites: Knowledge of fundamentals of calculus,Statistical averages 
+ 
+ 
+POs PO1  PO2  PO3  PO4  PO5  PO6  PO7  PO8  PO 9  PO10 PO11  PO12  
+Mapping Level 1.4 1.4 - - - - - - - - - 2 
+--- Page 10 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+10  III & IV Sem. B. E. (ISE): 2026-27 
+Contents: 
+Unit -I 
+ 
+Fourier Series:  Periodic functions, Dirichlet’s condition. Fourier series of 
+periodic functions of period 2π and arbitrary period. Half- range Fourier series. 
+Practical harmonic analysis, examples from engineering field.                   
+ 8 Hrs.  
+Unit -II  
+ 
+Fourier Transforms : Infinite Fourier transforms, Fourier sine and cosine 
+transforms. Inverse Fourier transforms.( Simple problems).    
+Transforms and Difference Equations :  Z-transform-   definition, Standard      
+Z-transforms, Damping and shifting rules, Initial value and Final value theorems 
+(without proof) problems. Inverse Z-transform. Simple problems. Difference 
+equations-basic definition. Application of Z-transform to solve Difference Z-
+equations.  9 Hrs. 
+Unit -III  
+ 
+Special functions: Series solution of Bessel’s differential equation leading to 
+Jn(x)- Bessel’s function of first kind, Recurrence relations, Generating function  
+of Bessel’s functions  ,orthogonality of Bessel’s function  8 Hrs. 
+ 
+Unit-IV 
+ 
+Curve Fitting:  Curve fitting by the method of least squares- fitting the curves of 
+the form = /g2183/g2206 + /g2184; /g2207 = /g2183/g2206/g2779 + /g2184/g2206 + /g2185; /g2207 = /g2183/g2206/g2184..                                                                   
+Statistical Methods: Correlation and regression -Karl Pearson’s coefficient of 
+correlation -problems. Regression analysis- lines of regression–problems.  7 Hrs.  
+ 
+Unit-V 
+ 
+Linear and Non-Linear programming: Introduction, Mathematical formulation 
+of a L.P.P, basic solution. Geometric (or graphical) method, Simplex method.  
+Non Linear Programming – Constrained external problems-Lagrange’s 
+multiplier method.  7 Hrs.  
+Reference Books:  
+1) B.S.Grewal,HigherEngineering Mathematics, Khanna Publishers, 
+44
+th
+Edition,2017. 
+2) E.Kreyszig: Advanced Engineering Mathematics, John Wiley &Sons, 
+10thEdition.(Reprint), 2016. 
+3) Srimanta Pal et al: Engineering Mathematics, Oxford University Press,     
+3rd  Edition, 2016. 
+4) Er.Prem Kumar Gupta, Dr.D.S.Hira, “Operation Research”, 
+S.Chand&CompanyPvt.Ltd. 7 th Edition, 2014. 
+ 
+--- Page 11 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+11  III & IV Sem. B. E. (ISE): 2026-27 
+                                                                                              
+22UISC300  Logic Design and Computer Organization  (4 -0-0) 4  
+                                                                                            Contact Hours: 52 
+Course Learning Objectives (CLOs):  
+This course will enable students to: Make use of simplifying techniques in the design 
+of combinational circuits, illustrate combinational and sequential digital circuits, 
+demonstrate the use of flip-flops and apply for registers, Design and test counters. 
+ 
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will 
+be able to:  
+Mapping to POs (1-12)/ PSOs (13-14) 
+Substantial  
+Level (3) 
+Moderate  
+Level (2) 
+Slight  
+Level (1) 
+CO-1 
+Illustrate  the basic elements of 
+logic circuits and choose 
+appropriate technique for solving 
+the problem and design various 
+combinational Circuits Analyze the 
+problem. 
+3 - 1,13 
+CO-2 Describe  different types of basic building for sequential circuits.  3 2 1 
+CO-3 
+Design  various sequential circuits 
+for a given problem, analyze and 
+compare different sequential 
+circuit. 
+- 1 13,14 
+CO-4 
+Explain  the function of computer 
+components, instruction types 
+andDescribe and design memory 
+units for given specifications and 
+analyze the design issues in terms 
+of speed, technology, cost, 
+performance and the performance 
+of cache memory. 
+- 2,3 13,14 
+CO-5 
+Describe  the operation of a 
+computer in terms of the fetch-
+decode-execute cycle, 
+architecture of large computer 
+systems and write Control 
+sequence for the given instruction.  
+- 1 - 
+Pre-requisites: 1. Fundamental arithmetic 
+2. Digital Electronic circuits 
+ 
+POs/PSOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 Po11 PO12 PSO13 PSO14 
+Mapping 
+Level 1.5 2.0 2.67 - - - - - - - - - 1.0 1.0 
+--- Page 12 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+12  III & IV Sem. B. E. (ISE): 2026-27 
+ 
+Contents: 
+Unit -I 
+ 
+Combinational Logic Circuits: Boolean laws and Theorems , Circuit 
+Designing Techniques: SOP, POS, Karnaugh Map, Simplification by 
+Quine-McClusky,Petrick ‟s method and table reduction and Variable 
+entered Karnaugh map. Combinational Building Block: half and full 
+adder, carry look ahead adder, Subtractor, Multiplexers, 
+Demultiplexers, Code Converter, Decoder, Encoders, Parity 
+Generators and Checkers, Magnitude Comparator. 10Hrs. 
+ 
+Unit-II 
+ 
+Sequential Building Blocks: Flip- Flops :Basic bi-stable element, 
+latches, RS Flip-Flops, Edge- triggered D FLIP-FLOPs, Edge-triggered 
+JK FLIP-FLOPs, JK Master- slave FLIP-FLOP, Characteristic equation, 
+Flip-flop conversion.            10 Hrs. 
+Unit -III  
+ 
+Registers:  Types of Registers, Serial In - Serial Out, Serial In - 
+Parallel out, Parallel In - Serial Out, Parallel In - Parallel Out, and 
+Universal Shift Register. Counters: Asynchronous Counters, 
+Synchronous Counters and Design of Counter. 
+ 
+ 
+ 
+10 Hrs. 
+ 
+Unit-IV 
+ 
+Introduction:  Definition of Computer Organization and Architecture, 
+Computer types, Functional units: Input unit, Memory unit, Arithmetic & 
+logic unit, Output unit, Control unit, Basic Operational Concepts, Bus 
+Structures, Performance: Processor clock, Basic Performance 
+equation, Pipelining. Memory System:  Concepts of Memory, RAM, 
+ROM, PROM, EPROM, EEPROM, Flash memory, Memory hierarchy, 
+Cache Memories: Mapping functions.       10Hrs. 
+ 
+Unit-V 
+ 
+Arithmetic: Arithmetic and Logic Unit, Multiplication of Positive 
+numbers, Signed-Operand Multiplication- Booth Algorithm, Fast 
+Multiplication- Bit-pair Recoding of Multipliers, Integer division, Floating 
+point operations. Basic Processing Unit: Some Fundamental 
+Concepts: Register Transfers, Performing an Arithmetic or Logic 
+operation, fetching a Word from Memory, Storing a Word in Memory; 
+Branch instruction: Multiple-Bus Organization. 12Hrs. 
+--- Page 13 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+13  III & IV Sem. B. E. (ISE): 2026-27 
+ 
+Reference Books: 
+1) Donald P Leach, Albert Paul Malvino&GoutamSaha,” Digital 
+Principles and Applications”, 8 th Edition, Tata McGraw Hill, 2015. 
+2) Morris Mano, “Digital Design”, 4 th Edition, Pearson Prentice Hall, 
+2008. 
+3) Charles H. Roth. “Fundamentals of Logic Design”, 5 th Edition, 
+Cengage Learning, 2004.  
+4) Carl Hamacher, ZvonkoVranesic, SafwatZaky, “Computer 
+Organization”, 5 th Edition, McGraw-Hill Higher Education, 2015. 
+ 
+  
+22UISC301  Finite Automata and Formal Languages  (3 -0-0) 3  
+Contact Hours: 39 
+Course Learning Objectives (CLOs):  
+This course focuses on Study abstract computing machines, Language 
+representation techniques, regular expressions, grammar constructions and 
+associated theories and tools to realize formal languages, employ different types of 
+automata machines to solve problems in computing. 
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will be 
+able to:  
+Mapping to POs(1-12)/ PSOs (13-14) 
+Substantial  
+Level (3) 
+Moderate  
+Level (2) 
+Slight  
+Level (1) 
+CO -1 Construct  a finite automaton for a 
+given pattern and explain  its 
+working principles. 
+- 1,2,3,13 - 
+CO -2 Explain regular expressions for 
+given patterns, different 
+techniques, principles used and 
+language properties. Verify  the 
+properties of given languages. 
+- 1,2,3,13,14 2,4 
+CO -3 Design  grammar for a given 
+language specification and explain  
+the design principles. 
+- 1,2,3,13 - 
+CO -4 Write lexical analyzer and parser 
+for the simple programming 
+construct using standard compiler 
+writing tools. 
+- 1,2,3,5 - 
+CO -5 Design  and verify Pushdown 
+Automata and, Turing Machine for 
+a given language specification. 
+Explain its underlying working 
+- 1,2,3,14 - 
+--- Page 14 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+14  III & IV Sem. B. E. (ISE): 2026-27 
+principles. 
+ 
+POs/PSOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO 11 PO 12 PSO13 PSO14 
+Mapping 
+Level 2.0 2.0 2.0 1.0 2.0 - - - - - - - 2.0 2.0 
+ 
+Pre-requisites:  
+1.Discrete mathematical structures that include set theory,  
+elements of mathematical reasoning, functions and relations. 
+2. Any high-level programming language (commonly C). 
+3. Knowledge of data structures and algorithms is an advantage. 
+ 
+Contents: 
+ 
+Unit-I 
+ 
+Introduction to Finite Automata:  Structural Representation. The 
+central concepts of Automata theory – Alphabet, Strings & Languages. 
+Finite Automata: Introduction, Deterministic Finite Automata (DFA), 
+Non-Deterministic Finite Automata (NFA), Equivalence of NFA and 
+DFA, Applications of Finite automata, FA with Epsilon (€) transitions. 8 Hrs. 
+ 
+Unit-II 
+ 
+Regular Expressions and languages:  Regular Expressions, Finite 
+Automata and Regular Expressions, Applications of Regular 
+Expressions. Properties of Regular Languages (RL): Proving 
+Languages not to be Regular. Closure properties of Regular 
+Languages, Equivalence and Minimization of Automata.   8 Hrs. 
+ 
+Unit-III 
+ 
+Context-Free Grammars (CFG) and Languages (CFL):  Context- 
+Free Grammars, Parse Trees, Applications of Context-Free 
+Grammars, Ambiguity in Grammars and Languages.Properties of 
+Context Free Languages: Normal forms for Context Free Grammar, 
+Closure properties of Context Free languages. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+8 Hrs.  
+ 
+Unit-IV 
+ 
+System Applications & Tools-Lex and Yacc:  The Simplest Lex 
+Program, Recognizing Words with Lex, Grammars, Running Lex and 
+Yacc, Lex vs. Hand Written Lexers Using Lex: Regular Expressions, A 
+Word count program, parsing a Command Line , A C Source Code 
+Analyzer Using Yacc: Grammars, A Yacc Parser, the Lexer, Arithmetic 
+Expressions and Ambiguity Parser: The Role of the Parser. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+8 Hrs.  
+--- Page 15 ---
+  
+  
+SDMCET : SYLLABUS 
+ 
+  
+  
+15  III & IV Sem. B. E. (ISE): 2026-27 
+ 
+Unit-V 
+ 
+Push Down Automata (PDA):  Definition of Pushdown Automata, The 
+languages of a PDA, Equivalence of PDA's and CFG'S, Introduction 
+to Turing Machines (TM): Problems that computer cannot solve, 
+Turing Machine, Programming Techniques for Turing Machine, 
+Extensions to Basic Turing Machine. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+7 Hrs.  
+ 
+Reference Books: 
+1) John E Hopcroft, Rajeev Motwani, Jeffery D Ullman, “Introduction 
+to Automata Theory, Languages, and Computation”, 3 rd Edition, 
+Pearson Education, 2013. 
+2) John C Martin, “Introduction to Languages and The Theory of 
+Computation” 3rd Edition, Tata McGraw Hill, 2013. 
+3) Peter Linz, “An Introduction to Formal Languages and 
+Automata”,3rd Edition, Narosa Publishers, 1998. 
+4) John Levine, Doug Brown, Tony Mason, “lex&yacc”, 2nd Edition, 
+O’Reilly  Media, 1992. 
+ 
+  
+22UISC302  Software Engineering      (3 -0-0) 3  
+Contact Hours: 39 
+Course Learning Objectives (CLOs):  
+Student should understand the need for a process of software development 
+complexity of system development, types of systems and quality requirements, 
+analysis of any problem domain and formulation of requirements and assessment of 
+quality, contemporary modeling, designing, development and validation techniques, 
+fundamental aspects of software testing techniques. 
+ 
+Course Outcomes (COs): 
+Description of the Course Outcome:  
+At the end of the course the student will 
+be able to:  
+Mapping to POs(1-12)/PSOs(13-14)  
+Substantial  
+Level (3) 
+Moderate  
+Level (2) 
+Slight  
+Level (1) 
+CO -1 Illustrate the need for Software 
+Engineering and software process.  1 - 12 
+CO -2 Analyze the system to be 
+automated for identifying the 
+software requirements. 
+- 2 - 
+CO -3 Design High-level and Low-level 
+design of an application from the 
+identified software requirements. 
+10 3 - 
+CO -4 Apply the methods of test - 4,14 - 
