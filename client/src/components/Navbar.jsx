@@ -7,7 +7,6 @@ import {
   BookOpen, 
   Users, 
   Target, 
-  Layers,
   Award,
   LayoutDashboard,
   Briefcase
@@ -23,7 +22,6 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onOpenLog
     { id: 'peos-pos', label: 'PEOs & POs', icon: Award },
     { id: 'faculty', label: 'Faculty Directory', icon: Users },
     { id: 'syllabus', label: 'Syllabus & Timetable', icon: BookOpen },
-    { id: 'facilities', label: 'Laboratories & Labs', icon: Layers },
     { id: 'placements', label: 'Placements', icon: Briefcase }
   ];
 

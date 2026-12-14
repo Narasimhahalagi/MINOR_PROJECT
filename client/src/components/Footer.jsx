@@ -65,7 +65,6 @@ export default function Footer({ onSelectTab }) {
                 { id: 'peos-pos', label: 'PEOs, POs & PSOs' },
                 { id: 'faculty', label: 'Faculty Directory' },
                 { id: 'syllabus', label: 'Syllabus & Timetable' },
-                { id: 'facilities', label: 'Computing Labs & Infrastructure' },
                 { id: 'placements', label: 'Placements & Statistics' }
               ].map((nav) => (
                 <li key={nav.id}>

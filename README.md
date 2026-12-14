@@ -192,7 +192,6 @@ mvn spring-boot:run
 - [x] **PEOs, POs & PSOs** — 3 PEOs, 12 POs, 3 PSOs in interactive accordions
 - [x] **Faculty Directory** — 11 real SDMCET ISE faculty with photos, search, bio modal
 - [x] **Syllabus & Timetable** — I-IV year sections, PDF download links
-- [x] **Facilities & Labs** — Department infrastructure details
 
 ### Authentication
 - [x] **Unified Login Portal** — USN or Staff ID, JWT-based

@@ -6,7 +6,6 @@ import {
   Target, 
   Users, 
   BookOpen, 
-  Layers, 
   Download, 
   Phone, 
   Mail, 
@@ -26,7 +25,6 @@ import {
   Handshake,
   HeartHandshake,
   MapPin,
-  MonitorCheck,
   TrendingUp,
   BarChart3
 } from 'lucide-react';
@@ -258,7 +256,7 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <motion.div 
                 whileHover={{ y: -3 }}
                 className="bg-white p-5 rounded-2xl border border-stone-200 card-elevation card-elevation-hover flex flex-col justify-between"
@@ -275,25 +273,6 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
                 <div className="pt-3 border-t border-stone-100 text-[11px] font-semibold text-[#111827] flex items-center justify-between">
                   <span>Tier-1 Status</span>
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#D95D39]" />
-                </div>
-              </motion.div>
-
-              <motion.div 
-                whileHover={{ y: -3 }}
-                className="bg-white p-5 rounded-2xl border border-stone-200 card-elevation card-elevation-hover flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#F4EFEA] border border-stone-200 flex items-center justify-center text-[#111827]">
-                    <Cpu className="w-5 h-5 text-[#D95D39]" />
-                  </div>
-                  <h3 className="font-bold text-sm text-[#111827]">Advanced Computing Labs</h3>
-                  <p className="text-xs text-[#4B5563] leading-relaxed">
-                    GPU nodes for Deep Learning, Cisco Network Simulators, IoT hardware benches, and high-performance Unix clusters.
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-stone-100 text-[11px] font-semibold text-[#111827] flex items-center justify-between">
-                  <span>4 Specialized Labs</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#4B5563]" />
                 </div>
               </motion.div>
 
@@ -435,7 +414,7 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
                 Welcome to Information Science & Engineering
               </h2>
               <blockquote className="text-xs sm:text-sm text-[#4B5563] leading-relaxed italic border-l-2 border-[#D95D39]/40 pl-3 md:pl-4 my-2 text-left">
-                "Our department provides state-of-the-art computer laboratories, highly dedicated faculty, and an outcome-based autonomous curriculum designed to bridge the gap between classroom theory and industry innovations. We nurture holistic personality development through hackathons, technical clubs, and real-world research."
+                "Our department provides highly dedicated faculty, strong academic mentoring, and an outcome-based autonomous curriculum designed to bridge the gap between classroom theory and industry innovations. We nurture holistic personality development through hackathons, technical clubs, and real-world research."
               </blockquote>
               <div className="pt-2">
                 <div className="font-bold text-sm text-[#111827]">Dr. Jagadeesh Pujari</div>
@@ -1019,94 +998,7 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
       )}
 
       {/* ============================================================ */}
-      {/* 6. FACILITIES & LABORATORIES SECTION */}
-      {/* ============================================================ */}
-      {activeTab === 'facilities' && (
-        <motion.div 
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="space-y-8"
-        >
-          <div className="border-b border-stone-200 pb-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">Computing Laboratories & Infrastructure</h2>
-            <p className="text-xs sm:text-sm text-[#4B5563] mt-1">High-performance computing clusters, network simulation testbeds, and cloud workstations</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.div 
-              whileHover={{ y: -3 }}
-              className="bg-white rounded-2xl p-6 border border-stone-200 card-elevation card-elevation-hover space-y-3"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#F4EFEA] border border-stone-200 flex items-center justify-center text-[#D95D39]">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-[#111827]">Computer Networks & IoT Lab</h3>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
-                Equipped with 35 Intel Core i7 workstations, Cisco routers, programmable switches, NS-3 network simulators, and Raspberry Pi 4 / Arduino IoT sensor testbeds for hands-on network protocol design.
-              </p>
-              <div className="pt-2 border-t border-stone-100 text-[11px] text-[#111827] font-semibold flex items-center justify-between">
-                <span>Faculty Incharge: Dr. Pushpalatha S. Nikkam</span>
-                <MonitorCheck className="w-4 h-4 text-[#D95D39]" />
-              </div>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -3 }}
-              className="bg-white rounded-2xl p-6 border border-stone-200 card-elevation card-elevation-hover space-y-3"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#F4EFEA] border border-stone-200 flex items-center justify-center text-[#D95D39]">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-[#111827]">Advanced Computing & AI Lab</h3>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
-                Dedicated GPU-enabled computing nodes running Ubuntu Linux, PyTorch, TensorFlow, OpenCV, and CUDA for research in computer vision, deep learning, and image processing.
-              </p>
-              <div className="pt-2 border-t border-stone-100 text-[11px] text-[#111827] font-semibold flex items-center justify-between">
-                <span>Faculty Incharge: Dr. Jagadeesh Pujari</span>
-                <MonitorCheck className="w-4 h-4 text-[#D95D39]" />
-              </div>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -3 }}
-              className="bg-white rounded-2xl p-6 border border-stone-200 card-elevation card-elevation-hover space-y-3"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#F4EFEA] border border-stone-200 flex items-center justify-center text-[#D95D39]">
-                <BookOpen className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-[#111827]">Database & Web Engineering Lab</h3>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
-                Configured with MySQL 8 Enterprise, PostgreSQL, Docker, Node.js, and Spring Boot toolchains for full-stack engineering and relational database design.
-              </p>
-              <div className="pt-2 border-t border-stone-100 text-[11px] text-[#111827] font-semibold flex items-center justify-between">
-                <span>Faculty Incharge: Dr. Anita Dixit / Dr. Sachidanand S. Joshi</span>
-                <MonitorCheck className="w-4 h-4 text-[#D95D39]" />
-              </div>
-            </motion.div>
-
-            <motion.div 
-              whileHover={{ y: -3 }}
-              className="bg-white rounded-2xl p-6 border border-stone-200 card-elevation card-elevation-hover space-y-3"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#F4EFEA] border border-stone-200 flex items-center justify-center text-[#D95D39]">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-base text-[#111827]">Project & Research Innovation Center</h3>
-              <p className="text-xs text-[#4B5563] leading-relaxed">
-                A collaborative innovation workspace dedicated to final-year capstone projects, startup prototypes, and departmental hackathons like 'Pratibha'.
-              </p>
-              <div className="pt-2 border-t border-stone-100 text-[11px] text-[#111827] font-semibold flex items-center justify-between">
-                <span>Faculty Incharge: Dr. Sangappa Ramachandra Biradar</span>
-                <Sparkles className="w-4 h-4 text-[#D95D39]" />
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-      )}
-
-      {/* ============================================================ */}
-      {/* 7. PLACEMENTS & CAREER RECORDS SECTION */}
+      {/* 6. PLACEMENTS & CAREER RECORDS SECTION */}
       {/* ============================================================ */}
       {activeTab === 'placements' && (() => {
         const matchesYearFilter = (itemYear) => {
