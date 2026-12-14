@@ -779,10 +779,12 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
                 >
                   <div className="bg-[#111827] p-6 text-white relative flex items-center space-x-4">
                     <button
+                      type="button"
                       onClick={() => setSelectedFaculty(null)}
-                      className="absolute top-4 right-4 text-stone-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+                      aria-label="Close"
+                      className="absolute top-4 right-4 z-20 cursor-pointer text-stone-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
                     >
-                      <X className="w-5 h-5" />
+                      <X className="w-5 h-5 pointer-events-none" />
                     </button>
                     <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border-2 border-stone-600 bg-[#F8F9FA]">
                       <img 

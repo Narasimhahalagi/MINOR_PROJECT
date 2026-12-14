@@ -17,6 +17,15 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (!loading) {
       setSlowWakeup(false);
       return;
@@ -73,17 +82,16 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
               {/* Subtle Warm Terracotta Radial Glow */}
               <div className="absolute top-0 right-0 w-44 h-44 bg-[#D95D39]/15 rounded-full blur-2xl pointer-events-none" />
 
-              <motion.button
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
+              <button
+                type="button"
                 onClick={onClose}
-                className="absolute top-5 right-5 text-stone-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition-colors"
+                className="absolute top-4 right-4 z-20 cursor-pointer text-stone-300 hover:text-white p-2 rounded-xl hover:bg-white/10 active:scale-95 transition-all"
                 aria-label="Close"
               >
-                <X className="w-5 h-5" />
-              </motion.button>
+                <X className="w-5 h-5 pointer-events-none" />
+              </button>
 
-              <div className="relative z-10 flex items-center space-x-3.5 mb-2">
+              <div className="relative z-10 flex items-center space-x-3.5 mb-2 pr-12">
                 <div className="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#D95D39] shadow-inner">
                   <GraduationCap className="w-6 h-6 text-[#D95D39]" />
                 </div>
