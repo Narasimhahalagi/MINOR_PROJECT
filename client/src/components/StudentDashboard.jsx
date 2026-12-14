@@ -410,7 +410,7 @@ export default function StudentDashboard({ currentUser }) {
                     </div>
                     <div className="col-span-1">
                       <span className="font-mono font-bold text-[#111827] block">{ia1}</span>
-                      {m.ia1Q1a != null && (
+                      {getCourseCredits(m.courseCode) !== 1 && m.ia1Q1a != null && (
                         <span className="text-[9px] text-stone-400 font-mono block" title={`Q1: ${m.ia1Q1a}+${m.ia1Q1b} | Q2: ${m.ia1Q2a}+${m.ia1Q2b} | Q3: ${m.ia1Q3a}+${m.ia1Q3b}`}>
                           {m.ia1Q1a}+{m.ia1Q1b} / {m.ia1Q2a}+{m.ia1Q2b}
                         </span>
@@ -418,7 +418,7 @@ export default function StudentDashboard({ currentUser }) {
                     </div>
                     <div className="col-span-1">
                       <span className="font-mono font-bold text-[#111827] block">{ia2}</span>
-                      {m.ia2Q1a != null && (
+                      {getCourseCredits(m.courseCode) !== 1 && m.ia2Q1a != null && (
                         <span className="text-[9px] text-stone-400 font-mono block" title={`Q1: ${m.ia2Q1a}+${m.ia2Q1b} | Q2: ${m.ia2Q2a}+${m.ia2Q2b} | Q3: ${m.ia2Q3a}+${m.ia2Q3b}`}>
                           {m.ia2Q1a}+{m.ia2Q1b} / {m.ia2Q2a}+{m.ia2Q2b}
                         </span>

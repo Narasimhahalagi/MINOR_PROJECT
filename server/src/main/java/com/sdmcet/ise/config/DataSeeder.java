@@ -55,6 +55,7 @@ public class DataSeeder implements CommandLineRunner {
         } else {
             log.info("Credit-based attendance and distinct CIE marks verified ({} attendance, {} marks). Preserving dynamic faculty edits.",
                     attendanceRecordRepository.count(), cieMarkRepository.count());
+            clearSubQuestionsForOneCreditCourses();
         }
 
         log.info("SDMCET ISE Department database initialization check complete.");
@@ -510,6 +511,7 @@ public class DataSeeder implements CommandLineRunner {
                 int ia2Total = Math.max(ia2_1a + ia2_1b, ia2_2a + ia2_2b) + (ia2_3a + ia2_3b);
                 int best2 = ia1Total + ia2Total;
                 int totalCie = best2 + cta;
+                boolean isDirectOneCredit = com.sdmcet.ise.service.AttendanceService.getCourseCredits(courseCode) == 1;
 
                 marksList.add(CieMark.builder()
                         .courseCode(courseCode)
@@ -517,13 +519,13 @@ public class DataSeeder implements CommandLineRunner {
                         .studentUsn(usn)
                         .semester(5)
                         .ia1(ia1Total)
-                        .ia1Q1a(q1a).ia1Q1b(q1b)
-                        .ia1Q2a(q2a).ia1Q2b(q2b)
-                        .ia1Q3a(q3a).ia1Q3b(q3b)
+                        .ia1Q1a(isDirectOneCredit ? null : q1a).ia1Q1b(isDirectOneCredit ? null : q1b)
+                        .ia1Q2a(isDirectOneCredit ? null : q2a).ia1Q2b(isDirectOneCredit ? null : q2b)
+                        .ia1Q3a(isDirectOneCredit ? null : q3a).ia1Q3b(isDirectOneCredit ? null : q3b)
                         .ia2(ia2Total)
-                        .ia2Q1a(ia2_1a).ia2Q1b(ia2_1b)
-                        .ia2Q2a(ia2_2a).ia2Q2b(ia2_2b)
-                        .ia2Q3a(ia2_3a).ia2Q3b(ia2_3b)
+                        .ia2Q1a(isDirectOneCredit ? null : ia2_1a).ia2Q1b(isDirectOneCredit ? null : ia2_1b)
+                        .ia2Q2a(isDirectOneCredit ? null : ia2_2a).ia2Q2b(isDirectOneCredit ? null : ia2_2b)
+                        .ia2Q3a(isDirectOneCredit ? null : ia2_3a).ia2Q3b(isDirectOneCredit ? null : ia2_3b)
                         .ia3(null)
                         .bestOfTwoIa(best2)
                         .cta(cta)
@@ -534,5 +536,32 @@ public class DataSeeder implements CommandLineRunner {
 
         cieMarkRepository.saveAll(marksList);
         log.info("Seeded {} distinct Question-Wise CIE Marks records for SDMCET students.", marksList.size());
+    }
+
+    private void clearSubQuestionsForOneCreditCourses() {
+        List<CieMark> toUpdate = new ArrayList<>();
+        for (CieMark m : cieMarkRepository.findAll()) {
+            if (com.sdmcet.ise.service.AttendanceService.getCourseCredits(m.getCourseCode()) == 1) {
+                boolean hasAnySub = m.getIa1Q1a() != null || m.getIa1Q1b() != null ||
+                        m.getIa1Q2a() != null || m.getIa1Q2b() != null ||
+                        m.getIa1Q3a() != null || m.getIa1Q3b() != null ||
+                        m.getIa2Q1a() != null || m.getIa2Q1b() != null ||
+                        m.getIa2Q2a() != null || m.getIa2Q2b() != null ||
+                        m.getIa2Q3a() != null || m.getIa2Q3b() != null ||
+                        m.getIa3Q1a() != null || m.getIa3Q1b() != null ||
+                        m.getIa3Q2a() != null || m.getIa3Q2b() != null ||
+                        m.getIa3Q3a() != null || m.getIa3Q3b() != null;
+                if (hasAnySub) {
+                    m.setIa1Q1a(null); m.setIa1Q1b(null); m.setIa1Q2a(null); m.setIa1Q2b(null); m.setIa1Q3a(null); m.setIa1Q3b(null);
+                    m.setIa2Q1a(null); m.setIa2Q1b(null); m.setIa2Q2a(null); m.setIa2Q2b(null); m.setIa2Q3a(null); m.setIa2Q3b(null);
+                    m.setIa3Q1a(null); m.setIa3Q1b(null); m.setIa3Q2a(null); m.setIa3Q2b(null); m.setIa3Q3a(null); m.setIa3Q3b(null);
+                    toUpdate.add(m);
+                }
+            }
+        }
+        if (!toUpdate.isEmpty()) {
+            cieMarkRepository.saveAll(toUpdate);
+            log.info("Cleared Q1a..Q3b sub-question split on {} existing 1-credit CIE mark record(s).", toUpdate.size());
+        }
     }
 }

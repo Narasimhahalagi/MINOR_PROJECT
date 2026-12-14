@@ -505,6 +505,7 @@ export const api = {
         const ia2Total = Math.max(ia2_1a + ia2_1b, ia2_2a + ia2_2b) + (ia2_3a + ia2_3b);
         const best2 = ia1Total + ia2Total;
         const totalCie = best2 + cta;
+        const isOneCreditDirect = getCourseCredits(c.code) === 1;
 
         return {
           courseCode: c.code,
@@ -512,9 +513,13 @@ export const api = {
           studentUsn: cleanUsn,
           semester: 5,
           ia1: ia1Total,
-          ia1Q1a: q1a, ia1Q1b: q1b, ia1Q2a: q2a, ia1Q2b: q2b, ia1Q3a: q3a, ia1Q3b: q3b,
+          ia1Q1a: isOneCreditDirect ? null : q1a, ia1Q1b: isOneCreditDirect ? null : q1b,
+          ia1Q2a: isOneCreditDirect ? null : q2a, ia1Q2b: isOneCreditDirect ? null : q2b,
+          ia1Q3a: isOneCreditDirect ? null : q3a, ia1Q3b: isOneCreditDirect ? null : q3b,
           ia2: ia2Total,
-          ia2Q1a: ia2_1a, ia2Q1b: ia2_1b, ia2Q2a: ia2_2a, ia2Q2b: ia2_2b, ia2Q3a: ia2_3a, ia2Q3b: ia2_3b,
+          ia2Q1a: isOneCreditDirect ? null : ia2_1a, ia2Q1b: isOneCreditDirect ? null : ia2_1b,
+          ia2Q2a: isOneCreditDirect ? null : ia2_2a, ia2Q2b: isOneCreditDirect ? null : ia2_2b,
+          ia2Q3a: isOneCreditDirect ? null : ia2_3a, ia2Q3b: isOneCreditDirect ? null : ia2_3b,
           ia3: null,
           bestOfTwoIa: best2,
           cta,

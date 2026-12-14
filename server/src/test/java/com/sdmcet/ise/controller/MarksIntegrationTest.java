@@ -112,4 +112,40 @@ public class MarksIntegrationTest {
                         .content(ctaPayload))
                 .andExpect(status().isForbidden());
     }
+
+    @Test
+    void testOneCreditCoursesSaveDirectScoreOutOf20WithoutSubQuestionSplit() throws Exception {
+        User tanweer = userRepository.findByUsernameIgnoreCase("tanweer").orElseThrow();
+        String tanweerToken = jwtTokenProvider.generateTokenForUser(tanweer.getUsername(), tanweer.getId(), tanweer.getRole().name());
+
+        String esDirectIa1Payload = """
+            {
+              "courseCode": "22UESK507",
+              "courseName": "Environmental Studies",
+              "semester": 5,
+              "assessmentType": "IA1",
+              "studentScores": [
+                {
+                  "usn": "2SD24IS001",
+                  "score": 19,
+                  "q1a": 2, "q1b": 2
+                }
+              ]
+            }
+            """;
+
+        mockMvc.perform(post("/marks/entry")
+                        .header("Authorization", "Bearer " + tanweerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(esDirectIa1Payload))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.count", is(1)));
+
+        mockMvc.perform(get("/marks/student/2SD24IS001")
+                        .header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.courseCode=='22UESK507')].ia1", hasItem(19)))
+                .andExpect(jsonPath("$[?(@.courseCode=='22UESK507')].ia1Q1a", hasItem(nullValue())))
+                .andExpect(jsonPath("$[?(@.courseCode=='22UESK507')].ia1Q2a", hasItem(nullValue())));
+    }
 }

@@ -144,8 +144,9 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
   const [overviewThreshold, setOverviewThreshold] = useState(75);
   const [loadingOverview, setLoadingOverview] = useState(false);
 
-  // 2. Marks Entry State (Question-Wise: Q1 Choice, Q2 Choice, Q3 Compulsory out of 20)
+  // 2. Marks Entry State (Question-Wise for 2-4 credit theory; Direct /20 for 1-credit ES & Labs)
   const [marksCourse, setMarksCourse] = useState(defaultCourse);
+  const isOneCreditMarksCourse = getCourseCredits(marksCourse) === 1;
   const [assessmentType, setAssessmentType] = useState('IA1'); // IA1, IA2, IA3, CTA
   const [marksStudents, setMarksStudents] = useState([]);
   const [marksState, setMarksState] = useState({});
@@ -418,6 +419,18 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           const u = (st.usn || '').trim().toUpperCase();
           const ctaScore = Math.min(10, Math.max(0, Math.round(Number(ctaMarksState[u] ?? 0))));
           return { usn: u, score: ctaScore };
+        });
+      } else if (isOneCreditMarksCourse) {
+        targetCohort.forEach(st => {
+          const u = (st.usn || '').trim().toUpperCase();
+          const directScore = Math.min(20, Math.max(0, Math.round(Number(marksState[u] ?? 0))));
+
+          if (dirtyMarksUsns.has(u) || existingForType.has(u) || directScore > 0) {
+            studentScores.push({
+              usn: u,
+              score: directScore
+            });
+          }
         });
       } else {
         targetCohort.forEach(st => {
@@ -1208,7 +1221,11 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
               <div>
                 <h3 className="text-base font-bold text-[#111827] tracking-tight">Continuous Internal Evaluation (CIE) Marks Entry</h3>
                 <p className="text-xs text-[#4B5563] mt-0.5">
-                  Question-wise evaluation pattern: <strong>Q1 Choice (1a+1b)</strong> or <strong>Q2 Choice (2a+2b)</strong> + <strong>Q3 Compulsory (3a+3b)</strong> = <strong>Max 20 Marks</strong>
+                  {isOneCreditMarksCourse ? (
+                    <>1-Credit Course / Lab pattern: <strong>20 direct questions / direct IA score (out of 20)</strong> — no Q1a/Q1b sub-question split.</>
+                  ) : (
+                    <>Question-wise evaluation pattern: <strong>Q1 Choice (1a+1b)</strong> or <strong>Q2 Choice (2a+2b)</strong> + <strong>Q3 Compulsory (3a+3b)</strong> = <strong>Max 20 Marks</strong></>
+                  )}
                 </p>
               </div>
               <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#F4EFEA] text-[#111827] border border-stone-200 self-start sm:self-auto">
@@ -1220,26 +1237,49 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
             <div className="mt-4 p-4 rounded-2xl bg-[#F8F9FA] border border-stone-200 text-xs space-y-2">
               <div className="flex items-center space-x-2 font-bold text-[#111827]">
                 <Sparkles className="w-4 h-4 text-[#D95D39]" />
-                <span>SDMCET College Question Paper Evaluation Formula (Max 20 Marks)</span>
+                <span>
+                  {isOneCreditMarksCourse
+                    ? '1-Credit Course (ES / Lab) Direct Evaluation Formula (Max 20 Marks per IA)'
+                    : 'SDMCET College Question Paper Evaluation Formula (Max 20 Marks)'}
+                </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-[11px] text-[#4B5563]">
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="font-bold text-[#111827] block mb-0.5">1. Choice Questions (Max 10)</span>
-                  Q1: 1a (5) + 1b (5) = Q1 Total<br />
-                  Q2: 2a (5) + 2b (5) = Q2 Total<br />
-                  <strong>Best Choice = Math.max(Q1, Q2)</strong>
+              {isOneCreditMarksCourse ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-[11px] text-[#4B5563]">
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">1. Direct 20-Mark IA (Max 20)</span>
+                    20 total questions / direct assessment.<br />
+                    Enter single integer score out of <strong>20</strong> (no Q1a/Q1b split).
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">2. CTA Component (Max 10)</span>
+                    Lab records / assignments / quizzes.<br />
+                    Evaluated separately out of <strong>10 Marks</strong>.
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">3. Final CIE Calculation (Max 50)</span>
+                    Best 2 of 3 IAs (40) + CTA (10) = <strong>50 Marks Total</strong>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="font-bold text-[#111827] block mb-0.5">2. Compulsory Question (Max 10)</span>
-                  Q3: 3a (5) + 3b (5) = Q3 Total<br />
-                  Mandatory module question for all students.
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-[11px] text-[#4B5563]">
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">1. Choice Questions (Max 10)</span>
+                    Q1: 1a (5) + 1b (5) = Q1 Total<br />
+                    Q2: 2a (5) + 2b (5) = Q2 Total<br />
+                    <strong>Best Choice = Math.max(Q1, Q2)</strong>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">2. Compulsory Question (Max 10)</span>
+                    Q3: 3a (5) + 3b (5) = Q3 Total<br />
+                    Mandatory module question for all students.
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-white border border-stone-200">
+                    <span className="font-bold text-[#111827] block mb-0.5">3. Final CIE Calculation (Max 50)</span>
+                    IA Total = Best Choice + Q3 = <strong>20 Marks</strong><br />
+                    Best 2 of 3 IAs (40) + CTA (10) = <strong>50 Marks Total</strong>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span className="font-bold text-[#111827] block mb-0.5">3. Final CIE Calculation (Max 50)</span>
-                  IA Total = Best Choice + Q3 = <strong>20 Marks</strong><br />
-                  Best 2 of 3 IAs (40) + CTA (10) = <strong>50 Marks Total</strong>
-                </div>
-              </div>
+              )}
             </div>
           </div>
 
@@ -1265,16 +1305,57 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                   onChange={(e) => setAssessmentType(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
                 >
-                  <option value="IA1">Internal Assessment 1 (IA-1, Question-Wise, Max: 20)</option>
-                  <option value="IA2">Internal Assessment 2 (IA-2, Question-Wise, Max: 20)</option>
-                  <option value="IA3">Internal Assessment 3 (IA-3, Question-Wise, Max: 20)</option>
+                  <option value="IA1">Internal Assessment 1 (IA-1, {isOneCreditMarksCourse ? 'Direct 20 Marks' : 'Question-Wise'}, Max: 20)</option>
+                  <option value="IA2">Internal Assessment 2 (IA-2, {isOneCreditMarksCourse ? 'Direct 20 Marks' : 'Question-Wise'}, Max: 20)</option>
+                  <option value="IA3">Internal Assessment 3 (IA-3, {isOneCreditMarksCourse ? 'Direct 20 Marks' : 'Question-Wise'}, Max: 20)</option>
                   <option value="CTA">Course Total Assessment (CTA, Max: 10 Marks)</option>
                 </select>
               </div>
             </div>
 
-            {/* QUESTION-WISE MARKS ENTRY TABLE (IA1, IA2, IA3) */}
-            {assessmentType !== 'CTA' ? (
+            {/* MARKS ENTRY TABLE: DIRECT /20 FOR 1-CREDIT COURSES vs QUESTION-WISE FOR 2-4 CREDIT COURSES */}
+            {assessmentType !== 'CTA' && isOneCreditMarksCourse ? (
+              <div className="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-100 max-h-[550px] overflow-y-auto shadow-2xs">
+                <div className="bg-[#F8F9FA] px-5 py-3 text-xs font-bold text-[#4B5563] grid grid-cols-12 sticky top-0 z-10 shadow-2xs items-center">
+                  <span className="col-span-1">#</span>
+                  <span className="col-span-3">USN</span>
+                  <span className="col-span-5">Student Name</span>
+                  <span className="col-span-3 text-right">{assessmentType} Score (Max: 20 Marks)</span>
+                </div>
+
+                {(marksStudents.length > 0 ? marksStudents : students).map((st, idx) => {
+                  const u = (st.usn || '').trim().toUpperCase();
+                  const val = marksState[u] ?? 0;
+                  return (
+                    <div key={st.usn} className="px-5 py-3 text-xs grid grid-cols-12 items-center hover:bg-[#F8F9FA] transition-colors">
+                      <span className="col-span-1 text-stone-400 font-mono">{idx + 1}</span>
+                      <span className="col-span-3 font-mono font-bold text-[#111827]">{st.usn}</span>
+                      <span className="col-span-5 font-semibold text-[#111827]">{st.fullName || st.name}</span>
+                      <div className="col-span-3 flex justify-end items-center space-x-2">
+                        <input
+                          type="number"
+                          step="1"
+                          min="0"
+                          max="20"
+                          value={val}
+                          onChange={(e) => {
+                            const num = Math.min(20, Math.max(0, Math.round(Number(e.target.value) || 0)));
+                            setDirtyMarksUsns(prev => {
+                              const next = new Set(prev);
+                              next.add(u);
+                              return next;
+                            });
+                            setMarksState(prev => ({ ...prev, [u]: num }));
+                          }}
+                          className="w-20 px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-right font-mono font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white"
+                        />
+                        <span className="text-xs font-bold text-stone-400">/ 20</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : assessmentType !== 'CTA' ? (
               <div className="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-100 max-h-[550px] overflow-y-auto shadow-2xs">
                 <div className="bg-[#F8F9FA] px-4 py-3 text-xs font-bold text-[#4B5563] grid grid-cols-12 sticky top-0 z-10 shadow-2xs text-center items-center">
                   <span className="col-span-1 text-left">#</span>

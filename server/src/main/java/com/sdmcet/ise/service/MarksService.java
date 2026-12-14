@@ -70,15 +70,17 @@ public class MarksService {
 
                 String type = request.getAssessmentType() != null ? request.getAssessmentType().toUpperCase() : "IA1";
                 boolean isCtaType = type.contains("CTA") || type.contains("ASSIGNMENT") || type.contains("LAB") || type.contains("QUIZ");
+                boolean isDirectIaCourse = AttendanceService.getCourseCredits(cleanCourseCode) == 1;
 
                 if (isCtaType) {
                     // Always use explicit score for CTA (never override with dummy IA sub-questions)
                     int ctaScore = item.getScore() != null ? (int) Math.round(item.getScore()) : 0;
                     cieMark.setCta(Math.min(10, Math.max(0, ctaScore)));
                 } else {
-                    boolean hasSubQuestions = item.getQ1a() != null || item.getQ1b() != null ||
+                    boolean hasSubQuestions = !isDirectIaCourse && (
+                                              item.getQ1a() != null || item.getQ1b() != null ||
                                               item.getQ2a() != null || item.getQ2b() != null ||
-                                              item.getQ3a() != null || item.getQ3b() != null;
+                                              item.getQ3a() != null || item.getQ3b() != null);
 
                     int s1a = clamp(item.getQ1a(), 0, 5);
                     int s1b = clamp(item.getQ1b(), 0, 5);
@@ -87,12 +89,16 @@ public class MarksService {
                     int s3a = clamp(item.getQ3a(), 0, 5);
                     int s3b = clamp(item.getQ3b(), 0, 5);
 
-                    // Auto calculation: Best of Q1 & Q2 (Choice, max 10) + Q3 (Compulsory, max 10) = max 20
+                    // Auto calculation: Best of Q1 & Q2 (Choice, max 10) + Q3 (Compulsory, max 10) = max 20; 1-credit courses use direct /20 score
                     int calculatedIaTotal = Math.max(s1a + s1b, s2a + s2b) + (s3a + s3b);
                     int intScore = hasSubQuestions ? calculatedIaTotal : (item.getScore() != null ? (int) Math.round(item.getScore()) : 0);
 
                     if (type.contains("IA1") || type.equals("1")) {
-                        if (hasSubQuestions) {
+                        if (isDirectIaCourse) {
+                            cieMark.setIa1Q1a(null); cieMark.setIa1Q1b(null);
+                            cieMark.setIa1Q2a(null); cieMark.setIa1Q2b(null);
+                            cieMark.setIa1Q3a(null); cieMark.setIa1Q3b(null);
+                        } else if (hasSubQuestions) {
                             cieMark.setIa1Q1a(s1a);
                             cieMark.setIa1Q1b(s1b);
                             cieMark.setIa1Q2a(s2a);
@@ -102,7 +108,11 @@ public class MarksService {
                         }
                         cieMark.setIa1(Math.min(20, Math.max(0, intScore)));
                     } else if (type.contains("IA2") || type.equals("2")) {
-                        if (hasSubQuestions) {
+                        if (isDirectIaCourse) {
+                            cieMark.setIa2Q1a(null); cieMark.setIa2Q1b(null);
+                            cieMark.setIa2Q2a(null); cieMark.setIa2Q2b(null);
+                            cieMark.setIa2Q3a(null); cieMark.setIa2Q3b(null);
+                        } else if (hasSubQuestions) {
                             cieMark.setIa2Q1a(s1a);
                             cieMark.setIa2Q1b(s1b);
                             cieMark.setIa2Q2a(s2a);
@@ -112,7 +122,11 @@ public class MarksService {
                         }
                         cieMark.setIa2(Math.min(20, Math.max(0, intScore)));
                     } else if (type.contains("IA3") || type.equals("3")) {
-                        if (hasSubQuestions) {
+                        if (isDirectIaCourse) {
+                            cieMark.setIa3Q1a(null); cieMark.setIa3Q1b(null);
+                            cieMark.setIa3Q2a(null); cieMark.setIa3Q2b(null);
+                            cieMark.setIa3Q3a(null); cieMark.setIa3Q3b(null);
+                        } else if (hasSubQuestions) {
                             cieMark.setIa3Q1a(s1a);
                             cieMark.setIa3Q1b(s1b);
                             cieMark.setIa3Q2a(s2a);
