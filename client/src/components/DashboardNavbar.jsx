@@ -79,24 +79,26 @@ export default function DashboardNavbar({ currentUser, onLogout, onViewPublic })
         {/* Right Side Actions: Return to Public Site & Sign Out */}
         <div className="flex items-center space-x-2.5 self-end md:self-center">
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            type="button"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
             onClick={onViewPublic}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#111827] bg-white hover:bg-stone-50 border border-stone-200 shadow-2xs transition-all flex items-center space-x-1.5"
+            className="cursor-pointer px-4 py-2 rounded-xl text-sm font-semibold text-[#111827] bg-white hover:bg-[#F4EFEA] border border-stone-200 hover:border-[#EADBCE] shadow-2xs transition-all flex items-center space-x-1.5"
             title="Browse public website pages"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#4B5563]" />
+            <ExternalLink className="w-4 h-4 text-[#4B5563]" />
             <span>Public Portal</span>
           </motion.button>
 
           <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            type="button"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
             onClick={onLogout}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#C84B28] bg-[#F4EFEA] hover:bg-[#EADBCE] border border-[#EADBCE] shadow-2xs transition-all flex items-center space-x-1.5"
+            className="cursor-pointer px-4 py-2 rounded-xl text-sm font-semibold text-[#C84B28] bg-[#F4EFEA] hover:bg-[#EADBCE] border border-[#EADBCE] shadow-2xs transition-all flex items-center space-x-1.5"
             title="Sign out of your session"
           >
-            <LogOut className="w-3.5 h-3.5 text-[#C84B28]" />
+            <LogOut className="w-4 h-4 text-[#C84B28]" />
             <span>Sign Out</span>
           </motion.button>
         </div>

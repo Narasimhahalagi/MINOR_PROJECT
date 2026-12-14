@@ -33,7 +33,19 @@ export default function App() {
     return () => window.removeEventListener('sdmcet-auth-expired', handleAuthExpired);
   }, []);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  };
+
+  const handleTabChange = (nextTab) => {
+    scrollToTop();
+    setActiveTab(nextTab);
+  };
+
   useEffect(() => {
+    scrollToTop();
     if (activeTab === 'overview') {
       loadAnnouncements();
     }
@@ -73,7 +85,7 @@ export default function App() {
         <DashboardNavbar
           currentUser={currentUser}
           onLogout={handleLogout}
-          onViewPublic={() => setActiveTab('overview')}
+          onViewPublic={() => handleTabChange('overview')}
         />
       ) : (
         <>
@@ -87,17 +99,17 @@ export default function App() {
                 </span>
               </div>
               <button
-                onClick={() => setActiveTab('dashboard')}
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white text-[11px] font-semibold px-3 py-1 rounded-lg transition-colors flex items-center space-x-1.5"
+                onClick={() => handleTabChange('dashboard')}
+                className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-3 py-1 rounded-lg transition-colors flex items-center space-x-1.5"
               >
-                <ArrowLeft className="w-3 h-3" />
+                <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to My Dashboard</span>
               </button>
             </div>
           )}
           <Navbar
             activeTab={activeTab}
-            setActiveTab={setActiveTab}
+            setActiveTab={handleTabChange}
             currentUser={currentUser}
             onOpenLogin={() => setIsLoginOpen(true)}
             onLogout={handleLogout}
@@ -107,7 +119,7 @@ export default function App() {
 
       {/* Main Content Viewport with Animated Transitions */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" onExitComplete={scrollToTop}>
           {activeTab === 'dashboard' ? (
             currentUser ? (
               <motion.div
@@ -155,11 +167,11 @@ export default function App() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.22 }}
             >
               <PublicShowcase
                 activeTab={activeTab}
-                setActiveTab={setActiveTab}
+                setActiveTab={handleTabChange}
                 onOpenLogin={() => setIsLoginOpen(true)}
                 announcements={announcements}
               />
@@ -174,7 +186,7 @@ export default function App() {
           <p>© {new Date().getFullYear()} Department of Information Science & Engineering, SDMCET Dharwad. Autonomous Academic Console.</p>
         </footer>
       ) : (
-        <Footer onSelectTab={(tab) => setActiveTab(tab)} />
+        <Footer onSelectTab={(tab) => handleTabChange(tab)} />
       )}
 
       {/* Unified Login Modal */}
