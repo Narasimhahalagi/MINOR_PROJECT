@@ -2,25 +2,35 @@ package com.sdmcet.ise.service;
 
 import com.sdmcet.ise.dto.CieMarkEntryRequest;
 import com.sdmcet.ise.model.CieMark;
+import com.sdmcet.ise.model.StudentProfile;
 import com.sdmcet.ise.model.User;
 import com.sdmcet.ise.repository.CieMarkRepository;
+import com.sdmcet.ise.repository.StudentProfileRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class MarksService {
 
     private final CieMarkRepository cieMarkRepository;
+    private final StudentProfileRepository studentProfileRepository;
+    private final AttendanceService attendanceService;
 
     @Transactional
     public List<CieMark> saveOrUpdateMarks(CieMarkEntryRequest request, User user) {
-        List<CieMark> updatedMarks = new ArrayList<>();
         String cleanCourseCode = request.getCourseCode() != null ? request.getCourseCode().trim().toUpperCase() : "";
+        if (!attendanceService.isFacultyAuthorizedForCourse(user, cleanCourseCode)) {
+            throw new AccessDeniedException("Regular Faculty can ONLY enter or update CIE marks for their assigned subject(s). HOD has universal access.");
+        }
+
+        List<CieMark> updatedMarks = new ArrayList<>();
         String resolvedName = (request.getCourseName() != null && !request.getCourseName().isBlank())
                 ? request.getCourseName().trim()
                 : AttendanceService.resolveCourseName(cleanCourseCode);
@@ -31,6 +41,20 @@ public class MarksService {
                     continue;
                 }
                 String usn = item.getUsn().trim().toUpperCase();
+
+                // Enforce elective enrollment for ADS/HCI
+                if (cleanCourseCode.contains("22UISE521") || cleanCourseCode.contains("ADS")) {
+                    Optional<StudentProfile> sp = studentProfileRepository.findByUsn(usn);
+                    if (sp.isPresent() && !"ADS".equalsIgnoreCase(sp.get().getElectiveCourse())) {
+                        continue;
+                    }
+                } else if (cleanCourseCode.contains("22UISE522") || cleanCourseCode.contains("HCI")) {
+                    Optional<StudentProfile> sp = studentProfileRepository.findByUsn(usn);
+                    if (sp.isPresent() && !"HCI".equalsIgnoreCase(sp.get().getElectiveCourse())) {
+                        continue;
+                    }
+                }
+
                 CieMark cieMark = cieMarkRepository
                         .findByCourseCodeIgnoreCaseAndStudentUsnIgnoreCase(cleanCourseCode, usn)
                         .orElse(CieMark.builder()
@@ -45,55 +69,59 @@ public class MarksService {
                 }
 
                 String type = request.getAssessmentType() != null ? request.getAssessmentType().toUpperCase() : "IA1";
+                boolean isCtaType = type.contains("CTA") || type.contains("ASSIGNMENT") || type.contains("LAB") || type.contains("QUIZ");
 
-                boolean hasSubQuestions = item.getQ1a() != null || item.getQ1b() != null ||
-                                          item.getQ2a() != null || item.getQ2b() != null ||
-                                          item.getQ3a() != null || item.getQ3b() != null;
+                if (isCtaType) {
+                    // Always use explicit score for CTA (never override with dummy IA sub-questions)
+                    int ctaScore = item.getScore() != null ? (int) Math.round(item.getScore()) : 0;
+                    cieMark.setCta(Math.min(10, Math.max(0, ctaScore)));
+                } else {
+                    boolean hasSubQuestions = item.getQ1a() != null || item.getQ1b() != null ||
+                                              item.getQ2a() != null || item.getQ2b() != null ||
+                                              item.getQ3a() != null || item.getQ3b() != null;
 
-                int s1a = clamp(item.getQ1a(), 0, 5);
-                int s1b = clamp(item.getQ1b(), 0, 5);
-                int s2a = clamp(item.getQ2a(), 0, 5);
-                int s2b = clamp(item.getQ2b(), 0, 5);
-                int s3a = clamp(item.getQ3a(), 0, 5);
-                int s3b = clamp(item.getQ3b(), 0, 5);
+                    int s1a = clamp(item.getQ1a(), 0, 5);
+                    int s1b = clamp(item.getQ1b(), 0, 5);
+                    int s2a = clamp(item.getQ2a(), 0, 5);
+                    int s2b = clamp(item.getQ2b(), 0, 5);
+                    int s3a = clamp(item.getQ3a(), 0, 5);
+                    int s3b = clamp(item.getQ3b(), 0, 5);
 
-                // Auto calculation: Best of Q1 & Q2 (Choice, max 10) + Q3 (Compulsory, max 10) = max 20
-                int calculatedIaTotal = Math.max(s1a + s1b, s2a + s2b) + (s3a + s3b);
-                int intScore = hasSubQuestions ? calculatedIaTotal : (item.getScore() != null ? (int) Math.round(item.getScore()) : 0);
+                    // Auto calculation: Best of Q1 & Q2 (Choice, max 10) + Q3 (Compulsory, max 10) = max 20
+                    int calculatedIaTotal = Math.max(s1a + s1b, s2a + s2b) + (s3a + s3b);
+                    int intScore = hasSubQuestions ? calculatedIaTotal : (item.getScore() != null ? (int) Math.round(item.getScore()) : 0);
 
-                if (type.contains("IA1") || type.equals("1")) {
-                    if (hasSubQuestions) {
-                        cieMark.setIa1Q1a(s1a);
-                        cieMark.setIa1Q1b(s1b);
-                        cieMark.setIa1Q2a(s2a);
-                        cieMark.setIa1Q2b(s2b);
-                        cieMark.setIa1Q3a(s3a);
-                        cieMark.setIa1Q3b(s3b);
+                    if (type.contains("IA1") || type.equals("1")) {
+                        if (hasSubQuestions) {
+                            cieMark.setIa1Q1a(s1a);
+                            cieMark.setIa1Q1b(s1b);
+                            cieMark.setIa1Q2a(s2a);
+                            cieMark.setIa1Q2b(s2b);
+                            cieMark.setIa1Q3a(s3a);
+                            cieMark.setIa1Q3b(s3b);
+                        }
+                        cieMark.setIa1(Math.min(20, Math.max(0, intScore)));
+                    } else if (type.contains("IA2") || type.equals("2")) {
+                        if (hasSubQuestions) {
+                            cieMark.setIa2Q1a(s1a);
+                            cieMark.setIa2Q1b(s1b);
+                            cieMark.setIa2Q2a(s2a);
+                            cieMark.setIa2Q2b(s2b);
+                            cieMark.setIa2Q3a(s3a);
+                            cieMark.setIa2Q3b(s3b);
+                        }
+                        cieMark.setIa2(Math.min(20, Math.max(0, intScore)));
+                    } else if (type.contains("IA3") || type.equals("3")) {
+                        if (hasSubQuestions) {
+                            cieMark.setIa3Q1a(s1a);
+                            cieMark.setIa3Q1b(s1b);
+                            cieMark.setIa3Q2a(s2a);
+                            cieMark.setIa3Q2b(s2b);
+                            cieMark.setIa3Q3a(s3a);
+                            cieMark.setIa3Q3b(s3b);
+                        }
+                        cieMark.setIa3(Math.min(20, Math.max(0, intScore)));
                     }
-                    cieMark.setIa1(Math.min(20, Math.max(0, intScore)));
-                } else if (type.contains("IA2") || type.equals("2")) {
-                    if (hasSubQuestions) {
-                        cieMark.setIa2Q1a(s1a);
-                        cieMark.setIa2Q1b(s1b);
-                        cieMark.setIa2Q2a(s2a);
-                        cieMark.setIa2Q2b(s2b);
-                        cieMark.setIa2Q3a(s3a);
-                        cieMark.setIa2Q3b(s3b);
-                    }
-                    cieMark.setIa2(Math.min(20, Math.max(0, intScore)));
-                } else if (type.contains("IA3") || type.equals("3")) {
-                    if (hasSubQuestions) {
-                        cieMark.setIa3Q1a(s1a);
-                        cieMark.setIa3Q1b(s1b);
-                        cieMark.setIa3Q2a(s2a);
-                        cieMark.setIa3Q2b(s2b);
-                        cieMark.setIa3Q3a(s3a);
-                        cieMark.setIa3Q3b(s3b);
-                    }
-                    cieMark.setIa3(Math.min(20, Math.max(0, intScore)));
-                } else if (type.contains("CTA") || type.contains("ASSIGNMENT") || type.contains("LAB") || type.contains("QUIZ")) {
-                    // Course Total Assessment (CTA) evaluated out of 10 marks
-                    cieMark.setCta(Math.min(10, Math.max(0, intScore)));
                 }
 
                 // Internal score calculation: Best of 2 IAs (each out of 20) = sum of best 2 out of 40 marks
@@ -129,6 +157,15 @@ public class MarksService {
     @Transactional(readOnly = true)
     public List<CieMark> getStudentMarks(String usn) {
         return cieMarkRepository.findByStudentUsnIgnoreCase(usn != null ? usn.trim().toUpperCase() : "");
+    }
+
+    @Transactional(readOnly = true)
+    public List<CieMark> getCourseMarks(String courseCode, User user) {
+        String cleanCode = courseCode != null ? courseCode.trim().toUpperCase() : "";
+        if (!attendanceService.isFacultyAuthorizedForCourse(user, cleanCode)) {
+            throw new AccessDeniedException("Unauthorized to view CIE marks for this course.");
+        }
+        return cieMarkRepository.findByCourseCodeIgnoreCase(cleanCode);
     }
 
     @Transactional(readOnly = true)

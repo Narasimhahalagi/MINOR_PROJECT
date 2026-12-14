@@ -30,6 +30,7 @@ import {
   TrendingUp,
   BarChart3
 } from 'lucide-react';
+import { resolveBackendUrl } from '../services/api';
 import { 
   DEPARTMENT_INFO, 
   VISION_MISSION, 
@@ -389,7 +390,7 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
                       </span>
                       {item.attachmentUrl && (
                         <a
-                          href={item.attachmentUrl}
+                          href={resolveBackendUrl(item.attachmentUrl)}
                           target="_blank"
                           rel="noreferrer"
                           className="text-[#D95D39] hover:text-[#C84B28] font-semibold flex items-center space-x-1 text-xs"
@@ -1108,8 +1109,14 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
       {/* 7. PLACEMENTS & CAREER RECORDS SECTION */}
       {/* ============================================================ */}
       {activeTab === 'placements' && (() => {
+        const matchesYearFilter = (itemYear) => {
+          if (placementYearFilter === 'all') return true;
+          const startYear = placementYearFilter.split('-')[0];
+          return String(itemYear || '').startsWith(startYear);
+        };
+
         const filteredIseOffers = ISE_PLACEMENT_OFFERS.filter(item => {
-          const matchesYear = placementYearFilter === 'all' || item.year.includes(placementYearFilter.replace('*', ''));
+          const matchesYear = matchesYearFilter(item.year);
           const matchesSearch = !placementSearch.trim() || 
             item.year.toLowerCase().includes(placementSearch.toLowerCase().trim()) ||
             item.highlight.toLowerCase().includes(placementSearch.toLowerCase().trim());
@@ -1117,7 +1124,7 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
         });
 
         const filteredIsePlaced = ISE_PLACED_STUDENTS.filter(item => {
-          const matchesYear = placementYearFilter === 'all' || item.year.includes(placementYearFilter.replace('*', ''));
+          const matchesYear = matchesYearFilter(item.year);
           const matchesSearch = !placementSearch.trim() || 
             item.year.toLowerCase().includes(placementSearch.toLowerCase().trim()) ||
             item.notes.toLowerCase().includes(placementSearch.toLowerCase().trim()) ||

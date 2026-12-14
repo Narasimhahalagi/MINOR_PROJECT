@@ -22,8 +22,22 @@ export default function App() {
     if (user) {
       setCurrentUser(user);
     }
+    api.warmUpBackend();
     loadAnnouncements();
+
+    const handleAuthExpired = () => {
+      setCurrentUser(null);
+      setActiveTab('overview');
+    };
+    window.addEventListener('sdmcet-auth-expired', handleAuthExpired);
+    return () => window.removeEventListener('sdmcet-auth-expired', handleAuthExpired);
   }, []);
+
+  useEffect(() => {
+    if (activeTab === 'overview') {
+      loadAnnouncements();
+    }
+  }, [activeTab]);
 
   const loadAnnouncements = async () => {
     try {
@@ -106,7 +120,7 @@ export default function App() {
                 {currentUser.role === 'ROLE_STUDENT' ? (
                   <StudentDashboard currentUser={currentUser} />
                 ) : (
-                  <FacultyDashboard currentUser={currentUser} />
+                  <FacultyDashboard currentUser={currentUser} onAnnouncementsChange={loadAnnouncements} />
                 )}
               </motion.div>
             ) : (

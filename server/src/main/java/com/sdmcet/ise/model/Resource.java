@@ -37,8 +37,19 @@ public class Resource {
     @Column(nullable = false, length = 255)
     private String fileName;
 
+    @Column(length = 300)
+    private String storedFileName;
+
     @Column(length = 500)
     private String fileUrl;
+
+    @Column(length = 120)
+    private String contentType;
+
+    @Lob
+    @Basic(fetch = FetchType.LAZY)
+    @JsonIgnore
+    private byte[] fileData;
 
     @Column(length = 50)
     private String fileType; // PDF, PPTX, DOCX

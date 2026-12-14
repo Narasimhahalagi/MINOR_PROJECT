@@ -71,7 +71,7 @@ public class MarksIntegrationTest {
                 .andExpect(jsonPath("$.message", containsString("CIE Marks saved successfully")))
                 .andExpect(jsonPath("$.count", is(1)));
 
-        // Faculty updates CTA = 10
+        // Faculty updates CTA = 7 (even if legacy q1a..q3b fields are present, CTA must save 7, not 10!)
         String ctaPayload = """
             {
               "courseCode": "22UISC502",
@@ -80,7 +80,8 @@ public class MarksIntegrationTest {
               "studentScores": [
                 {
                   "usn": "2SD24IS001",
-                  "score": 10
+                  "score": 7,
+                  "q1a": 4, "q1b": 4, "q2a": 4, "q2b": 4, "q3a": 4, "q3b": 4
                 }
               ]
             }
@@ -93,13 +94,22 @@ public class MarksIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.count", is(1)));
 
-        // Student fetches updated marks and sees IA3 = 18, CTA = 10
+        // Student fetches updated marks and sees IA3 = 18, CTA = 7
         mockMvc.perform(get("/marks/student/2sd24is001")
                         .header("Authorization", "Bearer " + studentToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3", hasItem(18)))
                 .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3Q1a", hasItem(4)))
                 .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3Q3a", hasItem(5)))
-                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].cta", hasItem(10)));
+                .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].cta", hasItem(7)));
+
+        // Unauthorized teacher (tsh - Environmental Studies) must be blocked from editing DBMS (22UISC502)
+        User tsh = userRepository.findByUsernameIgnoreCase("tsh").orElseThrow();
+        String tshToken = jwtTokenProvider.generateTokenForUser(tsh.getUsername(), tsh.getId(), tsh.getRole().name());
+        mockMvc.perform(post("/marks/entry")
+                        .header("Authorization", "Bearer " + tshToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(ctaPayload))
+                .andExpect(status().isForbidden());
     }
 }

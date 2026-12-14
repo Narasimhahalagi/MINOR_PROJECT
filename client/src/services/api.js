@@ -17,11 +17,28 @@ import {
 
 // Use Vite proxy in development (relative URL) — avoids CORS issues
 // In production, set VITE_API_BASE_URL env variable
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const API_ORIGIN = /^https?:\/\//i.test(API_BASE_URL)
+  ? API_BASE_URL.replace(/\/api$/i, '')
+  : '';
+
+export function resolveBackendUrl(url) {
+  if (!url || typeof url !== 'string') return '#';
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === '#') return '#';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('/api/')) {
+    return API_ORIGIN ? `${API_ORIGIN}${trimmed}` : trimmed;
+  }
+  if (trimmed.startsWith('/')) {
+    return `${API_BASE_URL}${trimmed}`;
+  }
+  return `${API_BASE_URL}/${trimmed}`;
+}
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 65000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -61,6 +78,10 @@ apiClient.interceptors.request.use((config) => {
       delete config.headers.Authorization;
     }
   }
+  // Let Axios/Browser compute exact multipart boundary when uploading FormData
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData && config.headers) {
+    delete config.headers['Content-Type'];
+  }
   return config;
 }, (error) => Promise.reject(error));
 
@@ -71,12 +92,21 @@ apiClient.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       localStorage.clear();
       sessionStorage.clear();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('sdmcet-auth-expired'));
+      }
     }
     return Promise.reject(error);
   }
 );
 
 export const api = {
+  async warmUpBackend() {
+    try {
+      await apiClient.get('/health', { timeout: 65000 });
+    } catch (_) {}
+  },
+
   // Authentication: Strict Database Authentication (Zero Mock Fallbacks)
   async login(username, password) {
     const cleanUsername = (username || '').trim();
@@ -224,58 +254,24 @@ export const api = {
     try {
       const response = await apiClient.get(`/resources?semester=${semester}`);
       const data = response.data;
-      if (Array.isArray(data)) {
-        return data;
-      }
-      return [];
+      return Array.isArray(data) ? data : [];
     } catch (err) {
-      // In offline mode, check dynamically uploaded notes from storage (starts completely empty: 0 records)
-      try {
-        const stored = localStorage.getItem('sdmcet_dynamic_resources');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (_) {}
       return [];
     }
   },
 
   async uploadResource(formData) {
     try {
-      const response = await apiClient.post('/resources/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      });
+      const response = await apiClient.post('/resources/upload', formData);
       return response.data;
     } catch (err) {
-      // Cache dynamic upload for offline responsiveness
-      const title = formData.get('title') || 'Study Material';
-      const courseCode = formData.get('courseCode') || '22UISC501';
-      const courseName = formData.get('courseName') || courseCode;
-      const moduleNumber = formData.get('moduleNumber') || 'Module 1';
-      const file = formData.get('file');
-      const fileName = file?.name || `${title.replace(/\s+/g, '_')}.pdf`;
-      const newRes = {
-        id: Date.now(),
-        title,
-        courseCode,
-        courseName,
-        semester: 5,
-        moduleNumber,
-        fileName,
-        fileUrl: '#',
-        fileType: 'PDF',
-        fileSize: '1.8 MB',
-        authorName: 'SDMCET ISE Faculty',
-        downloadsCount: 0
-      };
-      try {
-        const stored = JSON.parse(localStorage.getItem('sdmcet_dynamic_resources') || '[]');
-        stored.unshift(newRes);
-        localStorage.setItem('sdmcet_dynamic_resources', JSON.stringify(stored));
-      } catch (_) {}
-      return newRes;
+      const serverMsg = err.response?.data?.message || err.response?.data?.error;
+      throw new Error(serverMsg || err.message || 'Failed to upload study material to server.');
     }
+  },
+
+  async deleteResource(id) {
+    return (await apiClient.delete(`/resources/${id}`)).data;
   },
 
   // Attendance (Pulls live database records; credit-based deterministic fallback if offline)
@@ -543,77 +539,18 @@ export const api = {
 
   // Feedback (Strict RBAC: HOD sees all, Regular faculty sees only their own)
   async submitFeedback(data) {
-    try {
-      const response = await apiClient.post('/feedback/submit', data);
-      return response.data;
-    } catch (err) {
-      // Offline fallback: save to localStorage to ensure demo reliability
-      const feedbackList = JSON.parse(localStorage.getItem('sdmcet_feedback') || '[]');
-      const newFb = {
-        id: Date.now(),
-        courseCode: data.courseCode,
-        facultyName: data.facultyName,
-        facultyUsername: (data.facultyUsername || '').toLowerCase(),
-        studentSemester: data.studentSemester || 5,
-        contentRating: data.contentRating,
-        deliveryRating: data.deliveryRating,
-        labRating: data.labRating,
-        comments: data.comments,
-        facultyResponse: null,
-        createdAt: new Date().toISOString()
-      };
-      feedbackList.unshift(newFb);
-      localStorage.setItem('sdmcet_feedback', JSON.stringify(feedbackList));
-      return { message: "Feedback submitted successfully.", id: newFb.id };
-    }
+    const response = await apiClient.post('/feedback/submit', data);
+    return response.data;
   },
 
   async getFeedback(courseCode) {
-    try {
-      const url = courseCode ? `/feedback/course/${courseCode}` : '/feedback/all';
-      const response = await apiClient.get(url);
-      return response.data || [];
-    } catch (err) {
-      // Offline fallback: retrieve from localStorage with strict RBAC filtering
-      const feedbackList = JSON.parse(localStorage.getItem('sdmcet_feedback') || '[]');
-      const currentUser = this.getCurrentUser();
-      if (!currentUser) return feedbackList;
-
-      const user = (currentUser.username || '').toLowerCase();
-      const name = (currentUser.fullName || '').toLowerCase();
-      const isHOD = currentUser.role === 'ROLE_HOD' || user === 'jdp' || user === 'isedept01';
-
-      if (isHOD) return feedbackList;
-
-      return feedbackList.filter(fb => {
-        const fbUser = (fb.facultyUsername || '').toLowerCase();
-        const fbName = (fb.facultyName || '').toLowerCase();
-        return (fbUser && fbUser === user) ||
-               (user && fbName.includes(user)) ||
-               (name && fbName.includes(name)) ||
-               (user === 'ad' && (fbName.includes('dixit') || fbUser === 'ad')) ||
-               (user === 'an' && (fbName.includes('arati') || fbUser === 'an')) ||
-               (user === 'vsh' && (fbName.includes('varsha') || fbUser === 'vsh')) ||
-               (user === 'srb' && (fbName.includes('biradar') || fbUser === 'srb')) ||
-               (user === 'psn' && (fbName.includes('nikkam') || fbUser === 'psn')) ||
-               (user === 'db' && (fbName.includes('bendigeri') || fbUser === 'db')) ||
-               (user === 'saj' && (fbName.includes('joshi') || fbUser === 'saj')) ||
-               (user === 'rk' && (fbName.includes('rajashekarappa') || fbUser === 'rk')) ||
-               (user === 'pan' && (fbName.includes('nadiger') || fbUser === 'pan')) ||
-               (user === 'tsh' && (fbName.includes('tanweer') || fbUser === 'tsh'));
-      });
-    }
+    const url = courseCode ? `/feedback/course/${courseCode}` : '/feedback/all';
+    const response = await apiClient.get(url);
+    return response.data || [];
   },
 
   async respondFeedback(id, response) {
-    try {
-      return (await apiClient.post(`/feedback/${id}/respond`, { response })).data;
-    } catch (err) {
-      const feedbackList = JSON.parse(localStorage.getItem('sdmcet_feedback') || '[]');
-      const updated = feedbackList.map(fb => fb.id === id ? { ...fb, facultyResponse: response } : fb);
-      localStorage.setItem('sdmcet_feedback', JSON.stringify(updated));
-      return { id, response };
-    }
+    return (await apiClient.post(`/feedback/${id}/respond`, { response })).data;
   }
 };
 

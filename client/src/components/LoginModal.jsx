@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, 
@@ -13,7 +13,17 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [slowWakeup, setSlowWakeup] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!loading) {
+      setSlowWakeup(false);
+      return;
+    }
+    const t = setTimeout(() => setSlowWakeup(true), 3500);
+    return () => clearTimeout(t);
+  }, [loading]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -149,7 +159,10 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
                     className="w-full bg-[#D95D39] hover:bg-[#C84B28] active:bg-[#B83E1D] text-white font-semibold py-3 rounded-2xl transition-all shadow-sm flex items-center justify-center space-x-2 text-sm disabled:opacity-50"
                   >
                     {loading ? (
-                      <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <>
+                        <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>{slowWakeup ? 'Waking up server...' : 'Signing In...'}</span>
+                      </>
                     ) : (
                       <>
                         <LogIn className="w-4 h-4 text-white" />
@@ -157,6 +170,11 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
                       </>
                     )}
                   </motion.button>
+                  {loading && slowWakeup && (
+                    <p className="text-[11px] text-[#4B5563] text-center mt-2">
+                      Cloud backend is waking up from idle sleep (~30–45s first time). Please wait...
+                    </p>
+                  )}
                 </div>
               </form>
             </div>

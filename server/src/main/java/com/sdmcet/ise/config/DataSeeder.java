@@ -39,25 +39,18 @@ public class DataSeeder implements CommandLineRunner {
             log.info("SDMCET ISE Users and Profiles already initialized ({} users exist).", userRepository.count());
         }
 
-        // Wipe any pre-loaded / dummy notes or lab manuals so the repository starts completely empty (0 records)
-        if (resourceRepository.count() > 0) {
-            log.info("Wiping {} existing dummy notes/lab manuals. Repository starts completely empty (0 records).", resourceRepository.count());
-            resourceRepository.deleteAll();
-        } else {
-            log.info("Notes and study materials repository verified empty (0 records).");
-        }
+        // Preserve uploaded notes/lab manuals across restarts (do not wipe real teacher uploads)
+        log.info("Notes and study materials repository active ({} files stored).", resourceRepository.count());
 
-        // Check if database already has credit-based seeding (Java 22UISC501 has 52 classes * 69 students = 3588 records)
-        List<StudentProfile> allStudents = studentProfileRepository.findAll();
-        int expectedJavaRecords = allStudents.size() * 52;
-        int currentJavaRecords = attendanceRecordRepository.findByCourseCodeIgnoreCase("22UISC501").size();
-
-        if (currentJavaRecords != expectedJavaRecords || cieMarkRepository.count() == 0) {
-            log.info("Refreshing attendance and marks tables with credit-based totals (13, 26, 39, 52) and distinct student-subject data. Preserving users and feedback...");
-            attendanceRecordRepository.deleteAll();
-            cieMarkRepository.deleteAll();
-            seedAttendance();
-            seedCieMarks();
+        // Seed credit-based attendance and CIE marks only when empty so dynamic faculty edits are never wiped
+        if (attendanceRecordRepository.count() == 0 || cieMarkRepository.count() == 0) {
+            log.info("Initializing credit-based attendance and CIE marks tables...");
+            if (attendanceRecordRepository.count() == 0) {
+                seedAttendance();
+            }
+            if (cieMarkRepository.count() == 0) {
+                seedCieMarks();
+            }
         } else {
             log.info("Credit-based attendance and distinct CIE marks verified ({} attendance, {} marks). Preserving dynamic faculty edits.",
                     attendanceRecordRepository.count(), cieMarkRepository.count());

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Users, 
@@ -27,12 +27,15 @@ import {
   CheckSquare,
   RefreshCw,
   Eye,
-  BookOpen
+  BookOpen,
+  Download,
+  Trash2,
+  AlertCircle
 } from 'lucide-react';
-import api from '../services/api';
+import api, { resolveBackendUrl } from '../services/api';
 import { SAMPLE_STUDENTS, getCourseCredits, getTotalClassesForCourse } from '../data/sdmcetData';
 
-export default function FacultyDashboard({ currentUser }) {
+export default function FacultyDashboard({ currentUser, onAnnouncementsChange }) {
   const [activeSection, setActiveSection] = useState('attendance');
   const [statusMessage, setStatusMessage] = useState({ text: '', type: '' });
 
@@ -144,9 +147,14 @@ export default function FacultyDashboard({ currentUser }) {
   // 2. Marks Entry State (Question-Wise: Q1 Choice, Q2 Choice, Q3 Compulsory out of 20)
   const [marksCourse, setMarksCourse] = useState(defaultCourse);
   const [assessmentType, setAssessmentType] = useState('IA1'); // IA1, IA2, IA3, CTA
+  const [marksStudents, setMarksStudents] = useState([]);
   const [marksState, setMarksState] = useState({});
   const [subMarksState, setSubMarksState] = useState({});
   const [ctaMarksState, setCtaMarksState] = useState({});
+  const [existingIaUsns, setExistingIaUsns] = useState({});
+  const [dirtyMarksUsns, setDirtyMarksUsns] = useState(() => new Set());
+  const [submittingAttendance, setSubmittingAttendance] = useState(false);
+  const [submittingMarks, setSubmittingMarks] = useState(false);
 
   // 3. Mentorship List State (69 Students)
   const [mentorsList, setMentorsList] = useState([]);
@@ -158,6 +166,8 @@ export default function FacultyDashboard({ currentUser }) {
   const [uploadCourse, setUploadCourse] = useState(defaultCourse);
   const [uploadModule, setUploadModule] = useState('Module 1');
   const [uploadFile, setUploadFile] = useState(null);
+  const [uploadingMaterial, setUploadingMaterial] = useState(false);
+  const uploadInputRef = useRef(null);
   const [facultyMaterials, setFacultyMaterials] = useState([]);
   const [materialCategory, setMaterialCategory] = useState('all'); // 'all' | 'lecture' | 'lab'
 
@@ -166,6 +176,8 @@ export default function FacultyDashboard({ currentUser }) {
   const [noticeContent, setNoticeContent] = useState('');
   const [noticeCategory, setNoticeCategory] = useState('Academic');
   const [noticeUrgency, setNoticeUrgency] = useState('Normal');
+  const [postingNotice, setPostingNotice] = useState(false);
+  const [facultyAnnouncements, setFacultyAnnouncements] = useState([]);
 
   // 6. Feedback State
   const [feedbackList, setFeedbackList] = useState([]);
@@ -177,15 +189,17 @@ export default function FacultyDashboard({ currentUser }) {
     loadAttendanceOverview(selectedCourse);
   }, [selectedCourse]);
 
-  // Load existing marks whenever marks course or assessment component changes
+  // Load existing marks & marks cohort whenever marks course or assessment component changes
   useEffect(() => {
+    loadMarksStudents(marksCourse);
     loadCourseMarks(marksCourse, assessmentType);
   }, [marksCourse, assessmentType]);
 
-  // Load Mentorship directory and faculty uploaded materials once on mount
+  // Load Mentorship directory, uploaded materials, and announcements once on mount
   useEffect(() => {
     loadMentorsList();
     loadFacultyMaterials();
+    loadFacultyAnnouncements();
   }, []);
 
   const loadFacultyMaterials = async () => {
@@ -194,6 +208,15 @@ export default function FacultyDashboard({ currentUser }) {
       setFacultyMaterials(data || []);
     } catch (_) {
       setFacultyMaterials([]);
+    }
+  };
+
+  const loadFacultyAnnouncements = async () => {
+    try {
+      const data = await api.getAnnouncements();
+      setFacultyAnnouncements(data || []);
+    } catch (_) {
+      setFacultyAnnouncements([]);
     }
   };
 
@@ -231,49 +254,72 @@ export default function FacultyDashboard({ currentUser }) {
       const subMap = {};
       const ctaMap = {};
       const simpleMap = {};
+      const existingMap = { IA1: new Set(), IA2: new Set(), IA3: new Set(), CTA: new Set() };
 
       if (marksData && marksData.length > 0) {
         marksData.forEach(m => {
           const u = (m.studentUsn || '').trim().toUpperCase();
+          if (m.ia1 != null) existingMap.IA1.add(u);
+          if (m.ia2 != null) existingMap.IA2.add(u);
+          if (m.ia3 != null) existingMap.IA3.add(u);
+          if (m.cta != null) existingMap.CTA.add(u);
+
           if (type === 'IA1') {
             subMap[u] = {
-              q1a: m.ia1Q1a ?? 4,
-              q1b: m.ia1Q1b ?? 4,
-              q2a: m.ia1Q2a ?? 3,
-              q2b: m.ia1Q2b ?? 4,
-              q3a: m.ia1Q3a ?? 4,
-              q3b: m.ia1Q3b ?? 4
+              q1a: m.ia1Q1a ?? 0,
+              q1b: m.ia1Q1b ?? 0,
+              q2a: m.ia1Q2a ?? 0,
+              q2b: m.ia1Q2b ?? 0,
+              q3a: m.ia1Q3a ?? 0,
+              q3b: m.ia1Q3b ?? 0
             };
-            simpleMap[u] = m.ia1 ?? 16;
+            simpleMap[u] = m.ia1 ?? 0;
           } else if (type === 'IA2') {
             subMap[u] = {
-              q1a: m.ia2Q1a ?? 4,
-              q1b: m.ia2Q1b ?? 5,
-              q2a: m.ia2Q2a ?? 4,
-              q2b: m.ia2Q2b ?? 4,
-              q3a: m.ia2Q3a ?? 4,
-              q3b: m.ia2Q3b ?? 4
+              q1a: m.ia2Q1a ?? 0,
+              q1b: m.ia2Q1b ?? 0,
+              q2a: m.ia2Q2a ?? 0,
+              q2b: m.ia2Q2b ?? 0,
+              q3a: m.ia2Q3a ?? 0,
+              q3b: m.ia2Q3b ?? 0
             };
-            simpleMap[u] = m.ia2 ?? 17;
+            simpleMap[u] = m.ia2 ?? 0;
           } else if (type === 'IA3') {
             subMap[u] = {
-              q1a: m.ia3Q1a ?? 4,
-              q1b: m.ia3Q1b ?? 4,
-              q2a: m.ia3Q2a ?? 4,
-              q2b: m.ia3Q2b ?? 4,
-              q3a: m.ia3Q3a ?? 4,
-              q3b: m.ia3Q3b ?? 4
+              q1a: m.ia3Q1a ?? 0,
+              q1b: m.ia3Q1b ?? 0,
+              q2a: m.ia3Q2a ?? 0,
+              q2b: m.ia3Q2b ?? 0,
+              q3a: m.ia3Q3a ?? 0,
+              q3b: m.ia3Q3b ?? 0
             };
-            simpleMap[u] = m.ia3 ?? 16;
+            simpleMap[u] = m.ia3 ?? 0;
           }
-          ctaMap[u] = m.cta ?? 9;
+          ctaMap[u] = m.cta ?? 0;
         });
       }
 
       setSubMarksState(subMap);
       setCtaMarksState(ctaMap);
       setMarksState(simpleMap);
+      setExistingIaUsns(existingMap);
+      setDirtyMarksUsns(new Set());
     } catch (_) {}
+  };
+
+  const loadMarksStudents = async (courseCode) => {
+    try {
+      const data = await api.getStudents(5, 'A', courseCode);
+      setMarksStudents(data || []);
+    } catch (err) {
+      let fallbackList = SAMPLE_STUDENTS;
+      if (courseCode.includes('22UISE521') || courseCode.includes('ADS')) {
+        fallbackList = SAMPLE_STUDENTS.filter(s => s.elective === 'ADS');
+      } else if (courseCode.includes('22UISE522') || courseCode.includes('HCI')) {
+        fallbackList = SAMPLE_STUDENTS.filter(s => s.elective === 'HCI');
+      }
+      setMarksStudents(fallbackList);
+    }
   };
 
   const loadClassStudents = async (courseCode) => {
@@ -322,6 +368,7 @@ export default function FacultyDashboard({ currentUser }) {
       return;
     }
 
+    setSubmittingAttendance(true);
     try {
       const studentRecords = students.map(st => {
         const isPres = attendanceState[st.usn] ?? true;
@@ -347,34 +394,61 @@ export default function FacultyDashboard({ currentUser }) {
     } catch (err) {
       const msg = err.response?.data?.message || err.message || 'Failed to submit attendance to server.';
       showToast(msg, 'error');
+    } finally {
+      setSubmittingAttendance(false);
     }
   };
 
   // Save Marks Handler (Strict Question-Wise Pattern: Best of Q1 & Q2 + Q3 = Max 20 Marks | CTA Max 10)
   const handleMarksSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const studentScores = students.map(st => {
-        const u = st.usn;
-        const sub = subMarksState[u] || { q1a: 4, q1b: 4, q2a: 3, q2b: 4, q3a: 4, q3b: 4 };
-        const q1 = (Number(sub.q1a) || 0) + (Number(sub.q1b) || 0);
-        const q2 = (Number(sub.q2a) || 0) + (Number(sub.q2b) || 0);
-        const bestChoice = Math.max(q1, q2);
-        const q3 = (Number(sub.q3a) || 0) + (Number(sub.q3b) || 0);
-        const calculatedTotal = bestChoice + q3;
-        const ctaScore = Math.min(10, Math.max(0, Math.round(Number(ctaMarksState[u] ?? 9))));
+    const targetCohort = marksStudents.length > 0 ? marksStudents : students;
+    if (!targetCohort || targetCohort.length === 0) {
+      showToast('No enrolled students loaded for this course.', 'error');
+      return;
+    }
 
-        return {
-          usn: u,
-          score: assessmentType === 'CTA' ? ctaScore : calculatedTotal,
-          q1a: Number(sub.q1a) || 0,
-          q1b: Number(sub.q1b) || 0,
-          q2a: Number(sub.q2a) || 0,
-          q2b: Number(sub.q2b) || 0,
-          q3a: Number(sub.q3a) || 0,
-          q3b: Number(sub.q3b) || 0
-        };
-      });
+    setSubmittingMarks(true);
+    try {
+      const existingForType = existingIaUsns[assessmentType] || new Set();
+      let studentScores = [];
+
+      if (assessmentType === 'CTA') {
+        studentScores = targetCohort.map(st => {
+          const u = (st.usn || '').trim().toUpperCase();
+          const ctaScore = Math.min(10, Math.max(0, Math.round(Number(ctaMarksState[u] ?? 0))));
+          return { usn: u, score: ctaScore };
+        });
+      } else {
+        targetCohort.forEach(st => {
+          const u = (st.usn || '').trim().toUpperCase();
+          const sub = subMarksState[u] || { q1a: 0, q1b: 0, q2a: 0, q2b: 0, q3a: 0, q3b: 0 };
+          const q1 = (Number(sub.q1a) || 0) + (Number(sub.q1b) || 0);
+          const q2 = (Number(sub.q2a) || 0) + (Number(sub.q2b) || 0);
+          const bestChoice = Math.max(q1, q2);
+          const q3 = (Number(sub.q3a) || 0) + (Number(sub.q3b) || 0);
+          const calculatedTotal = bestChoice + q3;
+
+          if (dirtyMarksUsns.has(u) || existingForType.has(u) || calculatedTotal > 0) {
+            studentScores.push({
+              usn: u,
+              score: calculatedTotal,
+              q1a: Number(sub.q1a) || 0,
+              q1b: Number(sub.q1b) || 0,
+              q2a: Number(sub.q2a) || 0,
+              q2b: Number(sub.q2b) || 0,
+              q3a: Number(sub.q3a) || 0,
+              q3b: Number(sub.q3b) || 0
+            });
+          }
+        });
+      }
+
+      if (studentScores.length === 0) {
+        showToast(`Please enter marks for at least one student before saving ${assessmentType}.`, 'error');
+        setSubmittingMarks(false);
+        return;
+      }
 
       await api.saveMarks({
         courseCode: marksCourse,
@@ -384,10 +458,13 @@ export default function FacultyDashboard({ currentUser }) {
         studentScores
       });
 
-      showToast(`CIE Marks for ${assessmentType} (Best-choice integer calculated) saved successfully!`, 'success');
+      showToast(`CIE Marks for ${assessmentType} saved to database for ${studentScores.length} students!`, 'success');
       loadCourseMarks(marksCourse, assessmentType);
     } catch (err) {
-      showToast(`CIE Marks for ${assessmentType} recorded in local session.`, 'success');
+      const msg = err.response?.data?.message || err.message || `Failed to save ${assessmentType} marks to server.`;
+      showToast(msg, 'error');
+    } finally {
+      setSubmittingMarks(false);
     }
   };
 
@@ -398,31 +475,44 @@ export default function FacultyDashboard({ currentUser }) {
       showToast('Please provide a title for the study material.', 'error');
       return;
     }
+    if (!uploadFile) {
+      showToast('Please attach a valid PDF, PPTX, or DOCX file before uploading.', 'error');
+      return;
+    }
 
+    setUploadingMaterial(true);
     try {
       const formData = new FormData();
-      formData.append('title', uploadTitle);
+      formData.append('title', uploadTitle.trim());
       formData.append('courseCode', uploadCourse);
       formData.append('courseName', getCourseName(uploadCourse));
       formData.append('semester', 5);
       formData.append('moduleNumber', uploadModule);
-      if (uploadFile) {
-        formData.append('file', uploadFile);
-      } else {
-        const dummyBlob = new Blob(["SDMCET ISE Study Notes Content"], { type: 'application/pdf' });
-        formData.append('file', dummyBlob, `${uploadTitle.replace(/\s+/g, '_')}.pdf`);
-      }
+      formData.append('file', uploadFile);
 
       await api.uploadResource(formData);
       await loadFacultyMaterials();
-      showToast(`Notes '${uploadTitle}' uploaded successfully!`, 'success');
+      showToast(`Study material '${uploadTitle.trim()}' uploaded successfully!`, 'success');
       setUploadTitle('');
       setUploadFile(null);
+      if (uploadInputRef.current) {
+        uploadInputRef.current.value = '';
+      }
     } catch (err) {
+      const msg = err.response?.data?.message || err.message || 'Upload failed. Please check file size/connection and retry.';
+      showToast(msg, 'error');
+    } finally {
+      setUploadingMaterial(false);
+    }
+  };
+
+  const handleDeleteResource = async (id, title) => {
+    try {
+      await api.deleteResource(id);
       await loadFacultyMaterials();
-      showToast(`Notes '${uploadTitle}' registered in course repository!`, 'success');
-      setUploadTitle('');
-      setUploadFile(null);
+      showToast(`Deleted material '${title}'.`, 'success');
+    } catch (err) {
+      showToast(err.response?.data?.message || err.message || 'Could not delete material.', 'error');
     }
   };
 
@@ -434,35 +524,53 @@ export default function FacultyDashboard({ currentUser }) {
       return;
     }
 
+    setPostingNotice(true);
     try {
       await api.createAnnouncement({
-        title: noticeTitle,
-        content: noticeContent,
+        title: noticeTitle.trim(),
+        content: noticeContent.trim(),
         category: noticeCategory,
         urgency: noticeUrgency
       });
+      await loadFacultyAnnouncements();
+      onAnnouncementsChange?.();
       showToast('Announcement posted to department notice board!', 'success');
       setNoticeTitle('');
       setNoticeContent('');
     } catch (err) {
-      showToast('Announcement published to department feed!', 'success');
-      setNoticeTitle('');
-      setNoticeContent('');
+      const msg = err.response?.data?.message || err.message || 'Failed to publish announcement to server.';
+      showToast(msg, 'error');
+    } finally {
+      setPostingNotice(false);
+    }
+  };
+
+  const handleDeleteAnnouncement = async (id, title) => {
+    try {
+      await api.deleteAnnouncement(id);
+      await loadFacultyAnnouncements();
+      onAnnouncementsChange?.();
+      showToast(`Notice '${title}' deleted.`, 'success');
+    } catch (err) {
+      showToast(err.response?.data?.message || err.message || 'Failed to delete notice.', 'error');
     }
   };
 
   // Respond to Feedback Handler
   const handleReplyFeedback = async (id) => {
     const text = replyText[id];
-    if (!text || !text.trim()) return;
+    if (!text || !text.trim()) {
+      showToast('Please type a response before clicking Reply.', 'error');
+      return;
+    }
 
     try {
-      await api.respondFeedback(id, text);
+      await api.respondFeedback(id, text.trim());
       showToast('Feedback response published!', 'success');
       loadFeedback();
       setReplyText({ ...replyText, [id]: '' });
     } catch (err) {
-      showToast('Response recorded!', 'success');
+      showToast(err.response?.data?.message || err.message || 'Failed to publish feedback response.', 'error');
     }
   };
 
@@ -531,9 +639,17 @@ export default function FacultyDashboard({ currentUser }) {
         <motion.div 
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-2xl text-xs font-semibold flex items-center space-x-2 border shadow-xs bg-[#F4EFEA] text-[#111827] border-[#EADBCE]"
+          className={`p-4 rounded-2xl text-xs font-semibold flex items-center space-x-2 border shadow-xs ${
+            statusMessage.type === 'error'
+              ? 'bg-red-50 text-red-700 border-red-200'
+              : 'bg-[#F4EFEA] text-[#111827] border-[#EADBCE]'
+          }`}
         >
-          <CheckCircle2 className="w-4 h-4 text-[#D95D39] shrink-0" />
+          {statusMessage.type === 'error' ? (
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 text-[#D95D39] shrink-0" />
+          )}
           <span>{statusMessage.text}</span>
         </motion.div>
       )}
@@ -1066,10 +1182,11 @@ export default function FacultyDashboard({ currentUser }) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2"
+                  disabled={submittingAttendance}
+                  className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
                 >
                   <Save className="w-4 h-4 text-white" />
-                  <span>Submit & Lock Attendance Record</span>
+                  <span>{submittingAttendance ? 'Saving Attendance...' : 'Submit & Lock Attendance Record'}</span>
                 </motion.button>
               </div>
             </form>
@@ -1132,11 +1249,7 @@ export default function FacultyDashboard({ currentUser }) {
                 <label className="block text-xs font-semibold text-[#111827] mb-1.5">Select Course</label>
                 <select
                   value={marksCourse}
-                  onChange={(e) => {
-                    setMarksCourse(e.target.value);
-                    loadClassStudents(e.target.value);
-                    loadCourseMarks(e.target.value, assessmentType);
-                  }}
+                  onChange={(e) => setMarksCourse(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
                 >
                   {permittedCourses.map(c => (
@@ -1149,10 +1262,7 @@ export default function FacultyDashboard({ currentUser }) {
                 <label className="block text-xs font-semibold text-[#111827] mb-1.5">Assessment Component</label>
                 <select
                   value={assessmentType}
-                  onChange={(e) => {
-                    setAssessmentType(e.target.value);
-                    loadCourseMarks(marksCourse, e.target.value);
-                  }}
+                  onChange={(e) => setAssessmentType(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
                 >
                   <option value="IA1">Internal Assessment 1 (IA-1, Question-Wise, Max: 20)</option>
@@ -1176,9 +1286,9 @@ export default function FacultyDashboard({ currentUser }) {
                   <span className="col-span-1 text-right">IA Total</span>
                 </div>
 
-                {students.map((st, idx) => {
-                  const u = st.usn;
-                  const sub = subMarksState[u] || { q1a: 4, q1b: 4, q2a: 3, q2b: 4, q3a: 4, q3b: 4 };
+                {(marksStudents.length > 0 ? marksStudents : students).map((st, idx) => {
+                  const u = (st.usn || '').trim().toUpperCase();
+                  const sub = subMarksState[u] || { q1a: 0, q1b: 0, q2a: 0, q2b: 0, q3a: 0, q3b: 0 };
                   const s1a = Number(sub.q1a) || 0;
                   const s1b = Number(sub.q1b) || 0;
                   const s2a = Number(sub.q2a) || 0;
@@ -1194,10 +1304,15 @@ export default function FacultyDashboard({ currentUser }) {
 
                   const updateSubField = (field, val) => {
                     const intVal = Math.min(5, Math.max(0, Math.round(Number(val) || 0)));
+                    setDirtyMarksUsns(prev => {
+                      const next = new Set(prev);
+                      next.add(u);
+                      return next;
+                    });
                     setSubMarksState(prev => ({
                       ...prev,
                       [u]: {
-                        ...(prev[u] || { q1a: 4, q1b: 4, q2a: 3, q2b: 4, q3a: 4, q3b: 4 }),
+                        ...(prev[u] || { q1a: 0, q1b: 0, q2a: 0, q2b: 0, q3a: 0, q3b: 0 }),
                         [field]: intVal
                       }
                     }));
@@ -1335,8 +1450,9 @@ export default function FacultyDashboard({ currentUser }) {
                   <span className="col-span-3 text-right">CTA Score (Max: 10 Marks)</span>
                 </div>
 
-                {students.map((st, idx) => {
-                  const val = ctaMarksState[st.usn] ?? 9;
+                {(marksStudents.length > 0 ? marksStudents : students).map((st, idx) => {
+                  const u = (st.usn || '').trim().toUpperCase();
+                  const val = ctaMarksState[u] ?? 0;
                   return (
                     <div key={st.usn} className="px-5 py-3 text-xs grid grid-cols-12 items-center hover:bg-[#F8F9FA] transition-colors">
                       <span className="col-span-1 text-stone-400 font-mono">{idx + 1}</span>
@@ -1351,7 +1467,7 @@ export default function FacultyDashboard({ currentUser }) {
                           value={val}
                           onChange={(e) => {
                             const num = Math.min(10, Math.max(0, Math.round(Number(e.target.value) || 0)));
-                            setCtaMarksState(prev => ({ ...prev, [st.usn]: num }));
+                            setCtaMarksState(prev => ({ ...prev, [u]: num }));
                           }}
                           className="w-20 px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-right font-mono font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white"
                         />
@@ -1368,10 +1484,11 @@ export default function FacultyDashboard({ currentUser }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2"
+                disabled={submittingMarks}
+                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
               >
                 <Save className="w-4 h-4 text-white" />
-                <span>Save & Lock {assessmentType} Marks</span>
+                <span>{submittingMarks ? `Saving ${assessmentType}...` : `Save & Lock ${assessmentType} Marks`}</span>
               </motion.button>
             </div>
           </form>
@@ -1539,7 +1656,7 @@ export default function FacultyDashboard({ currentUser }) {
                   filteredStudents.map((st, idx) => {
                     const mentorName = st.mentorName || st.mentor || 'Dr. Jagadeesh Pujari';
                     const isMyMentee = currentUser?.fullName && mentorName.toLowerCase().includes(currentUser.fullName.toLowerCase());
-                    const elective = st.electiveCourse || st.elective || (st.usn in {'2SD24IS003':1} ? 'ADS' : 'HCI');
+                    const elective = st.electiveCourse || st.elective || (SAMPLE_STUDENTS.find(s => s.usn === st.usn)?.elective) || 'HCI';
 
                     return (
                       <div 
@@ -1663,11 +1780,14 @@ export default function FacultyDashboard({ currentUser }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Attach Document (PDF, PPTX, DOCX)</label>
+              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Attach Document (PDF, PPTX, DOCX) *</label>
               <input
+                ref={uploadInputRef}
                 type="file"
-                onChange={(e) => setUploadFile(e.target.files[0])}
+                accept=".pdf,.ppt,.pptx,.doc,.docx,.txt"
+                onChange={(e) => setUploadFile(e.target.files[0] || null)}
                 className="w-full px-3 py-2 rounded-xl border border-dashed border-stone-300 text-xs text-[#4B5563] focus:outline-none bg-[#F8F9FA]"
+                required
               />
             </div>
 
@@ -1676,10 +1796,11 @@ export default function FacultyDashboard({ currentUser }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2"
+                disabled={uploadingMaterial}
+                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
               >
                 <FileUp className="w-4 h-4 text-white" />
-                <span>Upload to Student Portal</span>
+                <span>{uploadingMaterial ? 'Uploading to Server...' : 'Upload to Student Portal'}</span>
               </motion.button>
             </div>
           </form>
@@ -1693,36 +1814,55 @@ export default function FacultyDashboard({ currentUser }) {
               </div>
 
               {/* Sub-Category Filter */}
-              <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1.5 rounded-xl border border-stone-200 self-start sm:self-auto">
-                {[
-                  { id: 'all', label: 'All Files', count: facultyMaterials.length },
-                  { id: 'lecture', label: 'Lecture Notes', count: facultyMaterials.filter(m => !(m.moduleNumber?.toLowerCase().includes('lab') || m.title?.toLowerCase().includes('lab') || m.courseCode?.includes('503') || m.courseCode?.includes('504'))).length },
-                  { id: 'lab', label: 'Lab Manuals', count: facultyMaterials.filter(m => m.moduleNumber?.toLowerCase().includes('lab') || m.title?.toLowerCase().includes('lab') || m.courseCode?.includes('503') || m.courseCode?.includes('504')).length }
-                ].map(cat => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setMaterialCategory(cat.id)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center space-x-1.5 ${
-                      materialCategory === cat.id
-                        ? 'bg-[#111827] text-white shadow-2xs'
-                        : 'text-[#4B5563] hover:text-[#111827]'
-                    }`}
-                  >
-                    <span>{cat.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                      materialCategory === cat.id ? 'bg-white/20 text-white' : 'bg-stone-200 text-[#4B5563]'
-                    }`}>
-                      {cat.count}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {(() => {
+                const isLabItem = (m) => {
+                  const mod = (m.moduleNumber || '').toLowerCase();
+                  const ttl = (m.title || '').toLowerCase();
+                  const cod = (m.courseCode || '').toUpperCase();
+                  const cname = (m.courseName || '').toLowerCase();
+                  return mod.includes('lab') || mod.includes('manual') || ttl.includes('lab') || ttl.includes('manual') || cname.includes('lab') || cod.includes('503') || cod.includes('504') || cod.includes('UISL');
+                };
+                const lecCount = facultyMaterials.filter(m => !isLabItem(m)).length;
+                const labCount = facultyMaterials.filter(m => isLabItem(m)).length;
+                return (
+                  <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1.5 rounded-xl border border-stone-200 self-start sm:self-auto">
+                    {[
+                      { id: 'all', label: 'All Files', count: facultyMaterials.length },
+                      { id: 'lecture', label: 'Lecture Notes', count: lecCount },
+                      { id: 'lab', label: 'Lab Manuals', count: labCount }
+                    ].map(cat => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setMaterialCategory(cat.id)}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center space-x-1.5 ${
+                          materialCategory === cat.id
+                            ? 'bg-[#111827] text-white shadow-2xs'
+                            : 'text-[#4B5563] hover:text-[#111827]'
+                        }`}
+                      >
+                        <span>{cat.label}</span>
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                          materialCategory === cat.id ? 'bg-white/20 text-white' : 'bg-stone-200 text-[#4B5563]'
+                        }`}>
+                          {cat.count}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* List or Empty State */}
             {(() => {
-              const isLab = (m) => m.moduleNumber?.toLowerCase().includes('lab') || m.title?.toLowerCase().includes('lab') || m.courseCode?.includes('503') || m.courseCode?.includes('504');
+              const isLab = (m) => {
+                const mod = (m.moduleNumber || '').toLowerCase();
+                const ttl = (m.title || '').toLowerCase();
+                const cod = (m.courseCode || '').toUpperCase();
+                const cname = (m.courseName || '').toLowerCase();
+                return mod.includes('lab') || mod.includes('manual') || ttl.includes('lab') || ttl.includes('manual') || cname.includes('lab') || cod.includes('503') || cod.includes('504') || cod.includes('UISL');
+              };
               const filtered = facultyMaterials.filter(m => {
                 if (materialCategory === 'lab') return isLab(m);
                 if (materialCategory === 'lecture') return !isLab(m);
@@ -1744,7 +1884,7 @@ export default function FacultyDashboard({ currentUser }) {
                           : 'No study materials or lab manuals uploaded yet'}
                       </h5>
                       <p className="text-[11px] text-[#4B5563] max-w-sm mx-auto">
-                        All pre-loaded placeholder notes have been completely cleared out. Use the upload form above to add lecture modules or lab manuals for your students.
+                        Use the upload form above to attach PDF, PPTX, or DOCX lecture notes or lab manuals for your students.
                       </p>
                     </div>
                   </div>
@@ -1754,19 +1894,20 @@ export default function FacultyDashboard({ currentUser }) {
               return (
                 <div className="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-100 shadow-2xs">
                   <div className="bg-[#F8F9FA] px-4 py-2.5 text-xs font-bold text-[#4B5563] grid grid-cols-12">
-                    <span className="col-span-3">Course</span>
-                    <span className="col-span-5">Document Title</span>
+                    <span className="col-span-2">Course</span>
+                    <span className="col-span-4">Document Title</span>
                     <span className="col-span-2">Module</span>
-                    <span className="col-span-2 text-right">File</span>
+                    <span className="col-span-2">Size</span>
+                    <span className="col-span-2 text-right">Actions</span>
                   </div>
                   {filtered.map(m => (
                     <div key={m.id} className="px-4 py-3 text-xs grid grid-cols-12 items-center hover:bg-[#F8F9FA] transition-colors">
-                      <div className="col-span-3">
+                      <div className="col-span-2">
                         <span className="font-mono font-bold text-[#111827] bg-[#F4EFEA] border border-stone-200 px-2 py-0.5 rounded text-[11px]">
                           {m.courseCode}
                         </span>
                       </div>
-                      <div className="col-span-5 font-semibold text-[#111827]">
+                      <div className="col-span-4 font-semibold text-[#111827] pr-2 truncate" title={m.title}>
                         {m.title}
                       </div>
                       <div className="col-span-2">
@@ -1774,8 +1915,28 @@ export default function FacultyDashboard({ currentUser }) {
                           {m.moduleNumber || 'General'}
                         </span>
                       </div>
-                      <div className="col-span-2 text-right font-mono text-[11px] text-[#4B5563]">
+                      <div className="col-span-2 font-mono text-[11px] text-[#4B5563]">
                         {m.fileSize || '1.5 MB'} • {m.fileType || 'PDF'}
+                      </div>
+                      <div className="col-span-2 flex items-center justify-end space-x-1.5">
+                        <a
+                          href={resolveBackendUrl(m.fileUrl || (m.id ? `/api/resources/file/${m.id}` : '#'))}
+                          target="_blank"
+                          rel="noreferrer"
+                          download={m.fileName || true}
+                          title="Download file"
+                          className="p-1.5 rounded-lg bg-[#F4EFEA] text-[#111827] hover:bg-[#D95D39] hover:text-white border border-stone-200 transition-colors"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteResource(m.id, m.title)}
+                          title="Delete file"
+                          className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -1859,13 +2020,49 @@ export default function FacultyDashboard({ currentUser }) {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2"
+                disabled={postingNotice}
+                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
               >
                 <Send className="w-4 h-4 text-white" />
-                <span>Broadcast to Notice Board</span>
+                <span>{postingNotice ? 'Publishing Notice...' : 'Broadcast to Notice Board'}</span>
               </motion.button>
             </div>
           </form>
+
+          {/* Active Published Notices */}
+          <div className="pt-6 border-t border-stone-200 space-y-3">
+            <div className="flex items-center justify-between">
+              <h4 className="text-sm font-bold text-[#111827]">Published Department Notices ({facultyAnnouncements.length})</h4>
+            </div>
+            {facultyAnnouncements.length > 0 ? (
+              <div className="space-y-3">
+                {facultyAnnouncements.map(ann => (
+                  <div key={ann.id} className="p-4 rounded-2xl bg-[#F8F9FA] border border-stone-200 flex items-start justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center space-x-2">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-stone-200 text-[#111827]">
+                          {ann.category} • {ann.urgency}
+                        </span>
+                        <span className="text-[11px] text-[#4B5563]">By {ann.authorName}</span>
+                      </div>
+                      <h5 className="text-xs font-bold text-[#111827]">{ann.title}</h5>
+                      <p className="text-xs text-[#4B5563]">{ann.content}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAnnouncement(ann.id, ann.title)}
+                      title="Delete announcement"
+                      className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 shrink-0 transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-[#4B5563]">No active announcements posted yet.</p>
+            )}
+          </div>
         </motion.div>
       )}
 

@@ -85,9 +85,12 @@ public class FeedbackService {
 
     @Transactional
     public CourseFeedback respondToFeedback(Long id, String response) {
+        if (response == null || response.isBlank()) {
+            throw new IllegalArgumentException("Feedback response cannot be empty.");
+        }
         CourseFeedback fb = feedbackRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Feedback not found with id: " + id));
-        fb.setFacultyResponse(response);
+                .orElseThrow(() -> new IllegalArgumentException("Feedback not found with id: " + id));
+        fb.setFacultyResponse(response.trim());
         return feedbackRepository.save(fb);
     }
 

@@ -5,8 +5,8 @@ import com.sdmcet.ise.model.User;
 import com.sdmcet.ise.service.AuthService;
 import com.sdmcet.ise.service.ResourceService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,10 +14,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -28,9 +26,6 @@ public class ResourceController {
 
     private final ResourceService resourceService;
     private final AuthService authService;
-
-    @Value("${app.upload.dir:./uploads}")
-    private String uploadDir;
 
     @GetMapping
     public ResponseEntity<List<Resource>> getResources(
@@ -47,7 +42,7 @@ public class ResourceController {
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
     public ResponseEntity<Resource> uploadResource(
-            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam("title") String title,
             @RequestParam("courseCode") String courseCode,
             @RequestParam(value = "courseName", required = false) String courseName,
@@ -63,17 +58,36 @@ public class ResourceController {
 
     @GetMapping("/download/{fileName:.+}")
     public ResponseEntity<org.springframework.core.io.Resource> downloadFile(@PathVariable String fileName) {
-        Path filePath = Paths.get(uploadDir).resolve(fileName).normalize();
-        File file = filePath.toFile();
+        return resourceService.loadResourceForDownload(fileName)
+                .map(this::buildDownloadResponse)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
-        if (!file.exists()) {
-            return ResponseEntity.notFound().build();
+    @GetMapping("/file/{id}")
+    public ResponseEntity<org.springframework.core.io.Resource> downloadFileById(@PathVariable Long id) {
+        return resourceService.loadResourceByIdForDownload(id)
+                .map(this::buildDownloadResponse)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    private ResponseEntity<org.springframework.core.io.Resource> buildDownloadResponse(ResourceService.DownloadPayload payload) {
+        ByteArrayResource resource = new ByteArrayResource(payload.data());
+        MediaType mediaType;
+        try {
+            mediaType = MediaType.parseMediaType(payload.contentType());
+        } catch (Exception ex) {
+            mediaType = MediaType.APPLICATION_OCTET_STREAM;
         }
 
-        FileSystemResource resource = new FileSystemResource(file);
+        String safeHeaderName = payload.fileName().replaceAll("[\\r\\n\"]", "_");
+        ContentDisposition disposition = ContentDisposition.attachment()
+                .filename(safeHeaderName, StandardCharsets.UTF_8)
+                .build();
+
         return ResponseEntity.ok()
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.getName() + "\"")
+                .contentType(mediaType)
+                .contentLength(payload.data().length)
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .body(resource);
     }
 

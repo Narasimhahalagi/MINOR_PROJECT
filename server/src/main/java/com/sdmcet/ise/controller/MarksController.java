@@ -41,6 +41,7 @@ public class MarksController {
     @GetMapping("/course/{courseCode}")
     @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
     public ResponseEntity<List<CieMark>> getCourseMarks(@PathVariable String courseCode) {
-        return ResponseEntity.ok(marksService.getCourseMarks(courseCode));
+        User user = authService.getCurrentAuthenticatedUser();
+        return ResponseEntity.ok(marksService.getCourseMarks(courseCode, user));
     }
 }

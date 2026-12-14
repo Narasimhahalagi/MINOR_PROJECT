@@ -11,9 +11,11 @@ import {
   Send,
   Star,
   GraduationCap,
-  FileText
+  FileText,
+  RefreshCw,
+  AlertCircle
 } from 'lucide-react';
-import api from '../services/api';
+import api, { resolveBackendUrl } from '../services/api';
 import { SAMPLE_STUDENTS, getCourseCredits } from '../data/sdmcetData';
 
 export default function StudentDashboard({ currentUser }) {
@@ -39,6 +41,8 @@ export default function StudentDashboard({ currentUser }) {
     '22UISC500': { name: 'Dr. Sangappa Ramachandra Biradar', username: 'srb' },
     '22UISC501': { name: 'Prof. Pratibha A. Nadiger', username: 'pan' },
     '22UISC502': { name: 'Dr. Anita Dixit', username: 'ad' },
+    '22UISL503': { name: 'Dr. Pushpalatha S. Nikkam', username: 'psn' },
+    '22UISL504': { name: 'Prof. Pratibha A. Nadiger', username: 'pan' },
     '22URMK506': { name: 'Dr. Sachidanand S. Joshi', username: 'saj' },
     '22UESK507': { name: 'Prof. Tanweer Ahmed', username: 'tsh' }
   };
@@ -52,33 +56,66 @@ export default function StudentDashboard({ currentUser }) {
   const [labRating, setLabRating] = useState(5);
   const [comments, setComments] = useState('');
   const [fbSubmitted, setFbSubmitted] = useState(false);
+  const [fbError, setFbError] = useState('');
+  const [refreshingTab, setRefreshingTab] = useState(false);
 
   useEffect(() => {
     loadDashboardData();
   }, [currentUser]);
 
-  // Real-time refresh when switching to Attendance tab
+  // Real-time refresh when switching between live tabs
   useEffect(() => {
     if (activeTab === 'attendance') {
       refreshAttendance();
+    } else if (activeTab === 'marks') {
+      refreshMarks();
+    } else if (activeTab === 'notes') {
+      refreshResources();
+    } else if (activeTab === 'announcements') {
+      refreshAnnouncements();
     }
   }, [activeTab]);
 
+  const getCleanUsn = () => (currentUser?.username || currentUser?.usn || studentInfo?.usn || '').trim().toUpperCase();
+
   const refreshAttendance = async () => {
-    const rawUsn = currentUser?.username || currentUser?.usn || studentInfo?.usn || '';
-    const usn = rawUsn.trim().toUpperCase();
+    const usn = getCleanUsn();
     if (!usn) return;
     try {
       const attData = await api.getStudentAttendance(usn);
-      if (attData) {
-        setAttendance(attData);
-      }
+      if (attData) setAttendance(attData);
+    } catch (_) {}
+  };
+
+  const refreshMarks = async () => {
+    const usn = getCleanUsn();
+    if (!usn) return;
+    try {
+      const marksData = await api.getStudentMarks(usn);
+      if (marksData) setMarks(marksData);
+    } catch (_) {}
+  };
+
+  const refreshResources = async () => {
+    setRefreshingTab(true);
+    try {
+      const resData = await api.getResources(5);
+      if (Array.isArray(resData)) setResources(resData);
+    } catch (_) {
+    } finally {
+      setRefreshingTab(false);
+    }
+  };
+
+  const refreshAnnouncements = async () => {
+    try {
+      const annData = await api.getAnnouncements();
+      if (Array.isArray(annData)) setAnnouncements(annData);
     } catch (_) {}
   };
 
   const loadDashboardData = async () => {
-    const rawUsn = currentUser?.username || currentUser?.usn || studentInfo?.usn || '';
-    const usn = rawUsn.trim().toUpperCase();
+    const usn = getCleanUsn();
     try {
       const [attData, marksData, resData, annData] = await Promise.all([
         api.getStudentAttendance(usn),
@@ -105,6 +142,7 @@ export default function StudentDashboard({ currentUser }) {
 
   const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
+    setFbError('');
     try {
       await api.submitFeedback({
         courseCode: fbCourse,
@@ -120,7 +158,8 @@ export default function StudentDashboard({ currentUser }) {
       setTimeout(() => setFbSubmitted(false), 5000);
       setComments('');
     } catch (err) {
-      setFbSubmitted(true);
+      const msg = err.response?.data?.message || err.message || 'Could not submit feedback to server. Please check connection and try again.';
+      setFbError(msg);
     }
   };
 
@@ -359,7 +398,7 @@ export default function StudentDashboard({ currentUser }) {
                 const ia1 = m.ia1 ?? '-';
                 const ia2 = m.ia2 ?? '-';
                 const ia3 = m.ia3 ?? '-';
-                const best2 = m.bestOfTwoIa ?? (m.ia1 && m.ia2 ? m.ia1 + m.ia2 : '-');
+                const best2 = m.bestOfTwoIa ?? (m.ia1 != null && m.ia2 != null ? m.ia1 + m.ia2 : '-');
                 const cta = m.cta ?? m.assignment ?? '-';
                 const total = m.totalCie ?? (typeof best2 === 'number' && typeof cta === 'number' ? best2 + cta : '-');
 
@@ -448,8 +487,9 @@ export default function StudentDashboard({ currentUser }) {
                 <p className="text-xs text-[#4B5563]">Verified lecture modules and lab manuals uploaded by SDMCET faculty</p>
               </div>
 
-              {/* Category Tabs: All, Lecture Notes, Lab Manuals */}
-              <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1.5 rounded-2xl border border-stone-200 self-start sm:self-auto">
+              {/* Category Tabs & Live Refresh */}
+              <div className="flex items-center flex-wrap gap-2 self-start sm:self-auto">
+              <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1.5 rounded-2xl border border-stone-200">
                 <button
                   type="button"
                   onClick={() => setNotesCategory('all')}
@@ -503,6 +543,17 @@ export default function StudentDashboard({ currentUser }) {
                   </span>
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={refreshResources}
+                disabled={refreshingTab}
+                title="Refresh study materials"
+                className="p-2 rounded-xl border border-stone-200 bg-white hover:bg-[#F4EFEA] text-[#111827] shadow-2xs transition-colors flex items-center space-x-1.5 text-xs font-semibold"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-[#D95D39] ${refreshingTab ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+              </div>
             </div>
 
             {/* List or Clean Empty State */}
@@ -536,9 +587,10 @@ export default function StudentDashboard({ currentUser }) {
                       <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-xs">
                         <span className="text-[#4B5563] font-mono text-[11px]">{r.fileSize || '1.5 MB'} • {r.fileType || 'PDF'}</span>
                         <motion.a
-                          href={r.fileUrl}
+                          href={resolveBackendUrl(r.fileUrl || (r.id ? `/api/resources/file/${r.id}` : '#'))}
                           target="_blank"
                           rel="noreferrer"
+                          download={r.fileName || true}
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           className="bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center space-x-1.5 transition-colors shadow-2xs"
@@ -573,7 +625,7 @@ export default function StudentDashboard({ currentUser }) {
                       ? 'Course instructors have not uploaded lecture notes or module study materials yet. When faculty members upload lecture notes, they will appear here.'
                       : notesCategory === 'lab'
                       ? 'Lab instructors have not uploaded experimental manuals or lab guides yet. When lab faculty upload manuals, they will appear here.'
-                      : 'All pre-loaded placeholder notes have been completely cleared out. Study materials and lab manuals will appear dynamically once uploaded by faculty.'}
+                      : 'Study materials, lecture slides, and lab manuals will appear here immediately once uploaded by your course faculty.'}
                   </p>
                   <div className="pt-2">
                     <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-500">
@@ -657,6 +709,12 @@ export default function StudentDashboard({ currentUser }) {
             </motion.div>
           ) : (
             <form onSubmit={handleFeedbackSubmit} className="space-y-5 max-w-xl">
+              {fbError && (
+                <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center space-x-2">
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                  <span className="font-medium">{fbError}</span>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111827] mb-1.5">Select Course</label>
@@ -670,6 +728,8 @@ export default function StudentDashboard({ currentUser }) {
                     <option value="22UISC500">22UISC500 - Project Management and Economics</option>
                     <option value="22UISC501">22UISC501 - Programming with Java</option>
                     <option value="22UISC502">22UISC502 - Database Management System</option>
+                    <option value="22UISL503">22UISL503 - DBMS Laboratory (Dr. Pushpalatha S. Nikkam)</option>
+                    <option value="22UISL504">22UISL504 - Java Laboratory (Prof. Pratibha A. Nadiger)</option>
                     <option value="22URMK506">22URMK506 - Research Methodology and IPR (Dr. Sachidanand S. Joshi)</option>
                     <option value="22UESK507">22UESK507 - Environmental Studies (Prof. Tanweer Ahmed)</option>
                   </select>
