@@ -3,6 +3,8 @@ package com.sdmcet.ise.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
@@ -46,7 +48,7 @@ public class Resource {
     @Column(length = 120)
     private String contentType;
 
-    @Lob
+    @JdbcTypeCode(SqlTypes.LONG32VARBINARY)
     @Basic(fetch = FetchType.LAZY)
     @JsonIgnore
     private byte[] fileData;
