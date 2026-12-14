@@ -25,6 +25,7 @@ public class DataSeeder implements CommandLineRunner {
     private final CieMarkRepository cieMarkRepository;
     private final CourseFeedbackRepository feedbackRepository;
     private final PasswordEncoder passwordEncoder;
+    private final org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) {
@@ -411,7 +412,24 @@ public class DataSeeder implements CommandLineRunner {
             }
         }
 
-        attendanceRecordRepository.saveAll(records);
+        java.sql.Timestamp now = java.sql.Timestamp.valueOf(java.time.LocalDateTime.now());
+        jdbcTemplate.batchUpdate(
+                "INSERT INTO attendance_records " +
+                        "(course_code, course_name, student_usn, session_date, hour_period, is_present, marked_by_user_id, created_at) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                records,
+                500,
+                (ps, r) -> {
+                    ps.setString(1, r.getCourseCode());
+                    ps.setString(2, r.getCourseName());
+                    ps.setString(3, r.getStudentUsn());
+                    ps.setDate(4, java.sql.Date.valueOf(r.getSessionDate()));
+                    ps.setString(5, r.getHourPeriod());
+                    ps.setBoolean(6, r.isPresent());
+                    ps.setObject(7, r.getMarkedBy() != null ? r.getMarkedBy().getId() : null, java.sql.Types.BIGINT);
+                    ps.setTimestamp(8, now);
+                }
+        );
         log.info("Seeded {} credit-based attendance records across courses (13, 26, 39, 52 classes) for SDMCET students.", records.size());
     }
 
@@ -534,7 +552,42 @@ public class DataSeeder implements CommandLineRunner {
             }
         }
 
-        cieMarkRepository.saveAll(marksList);
+        java.sql.Timestamp now = java.sql.Timestamp.valueOf(java.time.LocalDateTime.now());
+        jdbcTemplate.batchUpdate(
+                "INSERT INTO cie_marks " +
+                        "(course_code, course_name, student_usn, semester, ia1, " +
+                        "ia1_q1a, ia1_q1b, ia1_q2a, ia1_q2b, ia1_q3a, ia1_q3b, " +
+                        "ia2, ia2_q1a, ia2_q1b, ia2_q2a, ia2_q2b, ia2_q3a, ia2_q3b, " +
+                        "ia3, best_of_two_ia, cta, total_cie, updated_at) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                marksList,
+                500,
+                (ps, m) -> {
+                    ps.setString(1, m.getCourseCode());
+                    ps.setString(2, m.getCourseName());
+                    ps.setString(3, m.getStudentUsn());
+                    ps.setObject(4, m.getSemester(), java.sql.Types.INTEGER);
+                    ps.setObject(5, m.getIa1(), java.sql.Types.INTEGER);
+                    ps.setObject(6, m.getIa1Q1a(), java.sql.Types.INTEGER);
+                    ps.setObject(7, m.getIa1Q1b(), java.sql.Types.INTEGER);
+                    ps.setObject(8, m.getIa1Q2a(), java.sql.Types.INTEGER);
+                    ps.setObject(9, m.getIa1Q2b(), java.sql.Types.INTEGER);
+                    ps.setObject(10, m.getIa1Q3a(), java.sql.Types.INTEGER);
+                    ps.setObject(11, m.getIa1Q3b(), java.sql.Types.INTEGER);
+                    ps.setObject(12, m.getIa2(), java.sql.Types.INTEGER);
+                    ps.setObject(13, m.getIa2Q1a(), java.sql.Types.INTEGER);
+                    ps.setObject(14, m.getIa2Q1b(), java.sql.Types.INTEGER);
+                    ps.setObject(15, m.getIa2Q2a(), java.sql.Types.INTEGER);
+                    ps.setObject(16, m.getIa2Q2b(), java.sql.Types.INTEGER);
+                    ps.setObject(17, m.getIa2Q3a(), java.sql.Types.INTEGER);
+                    ps.setObject(18, m.getIa2Q3b(), java.sql.Types.INTEGER);
+                    ps.setObject(19, m.getIa3(), java.sql.Types.INTEGER);
+                    ps.setObject(20, m.getBestOfTwoIa(), java.sql.Types.INTEGER);
+                    ps.setObject(21, m.getCta(), java.sql.Types.INTEGER);
+                    ps.setObject(22, m.getTotalCie(), java.sql.Types.INTEGER);
+                    ps.setTimestamp(23, now);
+                }
+        );
         log.info("Seeded {} distinct Question-Wise CIE Marks records for SDMCET students.", marksList.size());
     }
 

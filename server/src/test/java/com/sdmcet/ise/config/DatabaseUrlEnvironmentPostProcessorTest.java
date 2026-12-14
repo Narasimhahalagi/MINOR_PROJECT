@@ -16,7 +16,7 @@ class DatabaseUrlEnvironmentPostProcessorTest {
                 null,
                 null
         );
-        assertEquals("jdbc:postgresql://dpg-xyz.oregon-postgres.render.com/ise_portal?sslmode=require",
+        assertEquals("jdbc:postgresql://dpg-xyz.oregon-postgres.render.com/ise_portal?sslmode=require&reWriteBatchedInserts=true",
                 out.get("spring.datasource.url"));
         assertEquals("ise_user", out.get("spring.datasource.username"));
         assertEquals("sec@123", out.get("spring.datasource.password"));
@@ -31,7 +31,7 @@ class DatabaseUrlEnvironmentPostProcessorTest {
                 null,
                 null
         );
-        assertEquals("jdbc:postgresql://db.neon.tech:5432/neondb", out.get("spring.datasource.url"));
+        assertEquals("jdbc:postgresql://db.neon.tech:5432/neondb?reWriteBatchedInserts=true", out.get("spring.datasource.url"));
         assertEquals("org.postgresql.Driver", out.get("spring.datasource.driver-class-name"));
     }
 
@@ -43,7 +43,7 @@ class DatabaseUrlEnvironmentPostProcessorTest {
                 null,
                 null
         );
-        assertEquals("jdbc:mysql://mysql-demo.aivencloud.com:21000/defaultdb?sslMode=REQUIRED",
+        assertEquals("jdbc:mysql://mysql-demo.aivencloud.com:21000/defaultdb?sslMode=REQUIRED&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true",
                 out.get("spring.datasource.url"));
         assertEquals("avnadmin", out.get("spring.datasource.username"));
         assertEquals("pass123", out.get("spring.datasource.password"));
@@ -58,7 +58,22 @@ class DatabaseUrlEnvironmentPostProcessorTest {
                 null,
                 null
         );
-        assertEquals("jdbc:mysql://localhost:3306/sdmcet_ise", out.get("spring.datasource.url"));
+        assertEquals("jdbc:mysql://localhost:3306/sdmcet_ise?rewriteBatchedStatements=true&allowPublicKeyRetrieval=true",
+                out.get("spring.datasource.url"));
         assertEquals("com.mysql.cj.jdbc.Driver", out.get("spring.datasource.driver-class-name"));
+    }
+
+    @Test
+    void testQuotedUriStripsQuotesAndPreservesExplicitBatchFlag() {
+        Map<String, Object> out = DatabaseUrlEnvironmentPostProcessor.buildOverrides(
+                "\"mysql://u:p@mysql-host.aivencloud.com:25060/defaultdb?sslMode=VERIFY_CA&rewriteBatchedStatements=false\"",
+                null,
+                null,
+                null
+        );
+        assertEquals("jdbc:mysql://mysql-host.aivencloud.com:25060/defaultdb?sslMode=VERIFY_CA&rewriteBatchedStatements=false&allowPublicKeyRetrieval=true",
+                out.get("spring.datasource.url"));
+        assertEquals("u", out.get("spring.datasource.username"));
+        assertEquals("p", out.get("spring.datasource.password"));
     }
 }

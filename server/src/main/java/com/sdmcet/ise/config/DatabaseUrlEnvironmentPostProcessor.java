@@ -47,6 +47,50 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
         }
     }
 
+    private static String enhanceJdbcUrl(String jdbcUrl) {
+        boolean isMysql = jdbcUrl.startsWith("jdbc:mysql://");
+        boolean isPostgres = jdbcUrl.startsWith("jdbc:postgresql://");
+        if (!isMysql && !isPostgres) {
+            return jdbcUrl;
+        }
+
+        int qIdx = jdbcUrl.indexOf('?');
+        String base = qIdx >= 0 ? jdbcUrl.substring(0, qIdx) : jdbcUrl;
+        String query = qIdx >= 0 ? jdbcUrl.substring(qIdx + 1) : "";
+        if (isMysql && !query.isEmpty()) {
+            query = query.replace("ssl-mode=", "sslMode=");
+        }
+
+        java.util.List<String> params = new java.util.ArrayList<>();
+        java.util.Set<String> keysLower = new java.util.HashSet<>();
+        if (!query.isBlank()) {
+            for (String part : query.split("&")) {
+                if (part.isBlank()) {
+                    continue;
+                }
+                params.add(part);
+                int eqIdx = part.indexOf('=');
+                String key = (eqIdx >= 0 ? part.substring(0, eqIdx) : part).trim().toLowerCase(java.util.Locale.ROOT);
+                keysLower.add(key);
+            }
+        }
+
+        if (isMysql) {
+            if (!keysLower.contains("rewritebatchedstatements")) {
+                params.add("rewriteBatchedStatements=true");
+            }
+            if (!keysLower.contains("allowpublickeyretrieval")) {
+                params.add("allowPublicKeyRetrieval=true");
+            }
+        } else if (isPostgres) {
+            if (!keysLower.contains("rewritebatchedinserts")) {
+                params.add("reWriteBatchedInserts=true");
+            }
+        }
+
+        return params.isEmpty() ? base : base + "?" + String.join("&", params);
+    }
+
     public static Map<String, Object> buildOverrides(String rawUrl,
                                                      String explicitUser,
                                                      String explicitPass,
@@ -57,10 +101,16 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
         }
 
         String normalized = rawUrl.trim();
+        if (normalized.length() >= 2
+                && ((normalized.startsWith("\"") && normalized.endsWith("\""))
+                || (normalized.startsWith("'") && normalized.endsWith("'")))) {
+            normalized = normalized.substring(1, normalized.length() - 1).trim();
+        }
         if (normalized.startsWith("jdbc:")) {
-            props.put("spring.datasource.url", normalized);
+            String enhancedUrl = enhanceJdbcUrl(normalized);
+            props.put("spring.datasource.url", enhancedUrl);
             if (isBlank(explicitDriver)) {
-                String inferred = inferDriver(normalized);
+                String inferred = inferDriver(enhancedUrl);
                 if (inferred != null) {
                     props.put("spring.datasource.driver-class-name", inferred);
                 }
@@ -90,11 +140,10 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
             jdbcUrl.append((path == null || path.isEmpty()) ? "/" : path);
 
             if (query != null && !query.isBlank()) {
-                String cleanQuery = isMysql ? query.replace("ssl-mode=", "sslMode=") : query;
-                jdbcUrl.append("?").append(cleanQuery);
+                jdbcUrl.append("?").append(query);
             }
 
-            props.put("spring.datasource.url", jdbcUrl.toString());
+            props.put("spring.datasource.url", enhanceJdbcUrl(jdbcUrl.toString()));
 
             String userInfo = uri.getRawUserInfo();
             if (userInfo != null && !userInfo.isBlank()) {
