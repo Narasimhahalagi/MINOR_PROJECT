@@ -22,17 +22,17 @@ public class FeedbackService {
         String name = facultyName != null ? facultyName.toLowerCase() : "";
         String code = courseCode != null ? courseCode.toUpperCase() : "";
 
-        if (name.contains("dixit") || name.contains("anita") || code.contains("22UISC502")) return "ad";
-        if (name.contains("arati") || name.contains("arti") || name.contains("nayak") || code.contains("22UISE521")) return "an";
-        if (name.contains("varsha") || name.contains("jadhav") || code.contains("22UISE522")) return "vsh";
-        if (name.contains("biradar") || name.contains("sangappa") || code.contains("22UISC500")) return "srb";
-        if (name.contains("nadiger") || name.contains("pratibha") || code.contains("22UISC501")) return "pan";
-        if (name.contains("joshi") || name.contains("sachidanand") || code.contains("22URMK506")) return "saj";
-        if (name.contains("tanweer") || name.contains("tanwir") || name.contains("ahmed") || code.contains("22UESK507")) return "tsh";
-        if (name.contains("pujari") || name.contains("jagadeesh")) return "jdp";
-        if (name.contains("nikkam") || name.contains("pushpa")) return "psn";
-        if (name.contains("bendigeri") || name.contains("deepa")) return "db";
-        if (name.contains("rajashekarappa")) return "rk";
+        if (name.contains("dixit") || name.contains("anita") || code.contains("22UISC502")) return "anita";
+        if (name.contains("arati") || name.contains("arti") || name.contains("nayak") || code.contains("22UISE521")) return "arati";
+        if (name.contains("varsha") || name.contains("jadhav") || code.contains("22UISE522")) return "varsha";
+        if (name.contains("biradar") || name.contains("sangappa") || code.contains("22UISC500")) return "sangappa";
+        if (name.contains("nadiger") || name.contains("pratibha") || code.contains("22UISC501")) return "pratibha";
+        if (name.contains("joshi") || name.contains("sachidanand") || code.contains("22URMK506")) return "sachidanand";
+        if (name.contains("tanweer") || name.contains("tanwir") || name.contains("ahmed") || code.contains("22UESK507")) return "tanweer";
+        if (name.contains("pujari") || name.contains("jagadeesh")) return "jagadeesh";
+        if (name.contains("nikkam") || name.contains("pushpa")) return "pushpalatha";
+        if (name.contains("bendigeri") || name.contains("deepa")) return "deepa";
+        if (name.contains("rajashekarappa")) return "rajashekarappa";
 
         return null;
     }
@@ -40,17 +40,17 @@ public class FeedbackService {
     public static String resolveFacultyName(String username) {
         if (username == null) return null;
         switch (username.toLowerCase().trim()) {
-            case "ad": return "Dr. Anita Dixit";
-            case "an": return "Prof. Arati S. Nayak";
-            case "vsh": return "Dr. Varsha S Jadhav";
-            case "srb": return "Dr. Sangappa Ramachandra Biradar";
-            case "pan": return "Prof. Pratibha A. Nadiger";
-            case "saj": return "Dr. Sachidanand S. Joshi";
-            case "tsh": return "Prof. Tanweer Ahmed";
-            case "jdp": case "isedept01": return "Dr. Jagadeesh Pujari";
-            case "psn": return "Dr. Pushpalatha S. Nikkam";
-            case "db": return "Dr. Deepa Bendigeri";
-            case "rk": return "Dr. Rajashekarappa";
+            case "anita": case "ad": return "Dr. Anita Dixit";
+            case "arati": case "an": return "Prof. Arati S. Nayak";
+            case "varsha": case "vsh": return "Dr. Varsha S Jadhav";
+            case "sangappa": case "srb": return "Dr. Sangappa Ramachandra Biradar";
+            case "pratibha": case "pan": return "Prof. Pratibha A. Nadiger";
+            case "sachidanand": case "saj": return "Dr. Sachidanand S. Joshi";
+            case "tanweer": case "tsh": return "Prof. Tanweer Ahmed";
+            case "jagadeesh": case "jdp": case "isedept01": return "Dr. Jagadeesh Pujari";
+            case "pushpalatha": case "psn": return "Dr. Pushpalatha S. Nikkam";
+            case "deepa": case "db": return "Dr. Deepa Bendigeri";
+            case "rajashekarappa": case "rk": return "Dr. Rajashekarappa";
             default: return null;
         }
     }
@@ -100,10 +100,8 @@ public class FeedbackService {
             return Collections.emptyList();
         }
 
-        // HOD (ROLE_HOD, jdp, or isedept01) has department-wide audit access to view ALL feedback
-        if (user.getRole() == Role.ROLE_HOD || 
-            "jdp".equalsIgnoreCase(user.getUsername()) || 
-            "isedept01".equalsIgnoreCase(user.getUsername())) {
+        // HOD (ROLE_HOD or jagadeesh) has department-wide audit access to view ALL feedback
+        if (user.getRole() == Role.ROLE_HOD || "jagadeesh".equalsIgnoreCase(user.getUsername())) {
             return feedbackRepository.findAllByOrderByCreatedAtDesc();
         }
 
@@ -128,16 +126,16 @@ public class FeedbackService {
                     if (target.contains(username) || (!fullName.isEmpty() && target.contains(fullName))) {
                         return true;
                     }
-                    if (username.equals("ad") || fullName.contains("dixit")) return target.contains("dixit") || target.contains("anita");
-                    if (username.equals("an") || fullName.contains("arati") || fullName.contains("arti")) return target.contains("arati") || target.contains("arti");
-                    if (username.equals("vsh") || fullName.contains("varsha")) return target.contains("varsha") || target.contains("jadhav");
-                    if (username.equals("srb") || fullName.contains("biradar")) return target.contains("biradar");
-                    if (username.equals("psn") || fullName.contains("nikkam") || fullName.contains("pushpa")) return target.contains("nikkam") || target.contains("pushpa");
-                    if (username.equals("db") || fullName.contains("bendigeri") || fullName.contains("deepa")) return target.contains("bendigeri") || target.contains("deepa");
-                    if (username.equals("saj") || fullName.contains("joshi") || fullName.contains("sachidanand")) return target.contains("joshi") || target.contains("sachidanand");
-                    if (username.equals("rk") || fullName.contains("rajashekarappa")) return target.contains("rajashekarappa");
-                    if (username.equals("pan") || fullName.contains("nadiger") || fullName.contains("pratibha")) return target.contains("nadiger") || target.contains("pratibha");
-                    if (username.equals("tsh") || fullName.contains("tanweer") || fullName.contains("tanwir")) return target.contains("tanweer") || target.contains("tanwir");
+                    if (username.equals("anita") || fullName.contains("dixit")) return target.contains("dixit") || target.contains("anita");
+                    if (username.equals("arati") || fullName.contains("arati") || fullName.contains("arti")) return target.contains("arati") || target.contains("arti");
+                    if (username.equals("varsha") || fullName.contains("varsha")) return target.contains("varsha") || target.contains("jadhav");
+                    if (username.equals("sangappa") || fullName.contains("biradar")) return target.contains("biradar") || target.contains("sangappa");
+                    if (username.equals("pushpalatha") || fullName.contains("nikkam") || fullName.contains("pushpa")) return target.contains("nikkam") || target.contains("pushpa");
+                    if (username.equals("deepa") || fullName.contains("bendigeri") || fullName.contains("deepa")) return target.contains("bendigeri") || target.contains("deepa");
+                    if (username.equals("sachidanand") || fullName.contains("joshi") || fullName.contains("sachidanand")) return target.contains("joshi") || target.contains("sachidanand");
+                    if (username.equals("rajashekarappa") || fullName.contains("rajashekarappa")) return target.contains("rajashekarappa");
+                    if (username.equals("pratibha") || fullName.contains("nadiger") || fullName.contains("pratibha")) return target.contains("nadiger") || target.contains("pratibha");
+                    if (username.equals("tanweer") || fullName.contains("tanweer") || fullName.contains("tanwir")) return target.contains("tanweer") || target.contains("tanwir");
                     return false;
                 })
                 .toList();

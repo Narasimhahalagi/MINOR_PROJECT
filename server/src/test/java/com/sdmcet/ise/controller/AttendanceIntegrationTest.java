@@ -50,7 +50,7 @@ public class AttendanceIntegrationTest {
     void setUp() {
         attendanceRecordRepository.deleteAll();
 
-        User dixit = userRepository.findByUsernameIgnoreCase("ad").orElseThrow();
+        User dixit = userRepository.findByUsernameIgnoreCase("anita").orElseThrow();
         facultyToken = jwtTokenProvider.generateTokenForUser(dixit.getUsername(), dixit.getId(), dixit.getRole().name());
 
         User student = userRepository.findByUsernameIgnoreCase("2SD24IS001").orElseThrow();

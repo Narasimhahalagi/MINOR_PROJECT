@@ -19,7 +19,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Student USN (e.g., 2SD21IS001) or Faculty ID (e.g., TCH101 or jdpujari)
+    // Student USN (e.g., 2SD24IS001) or Faculty Staff ID (first name, e.g., jagadeesh, anita)
     @Column(nullable = false, unique = true, length = 100)
     private String username;
 

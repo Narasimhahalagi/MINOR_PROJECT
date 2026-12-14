@@ -36,14 +36,14 @@ class FeedbackServiceTest {
     void setUp() {
         hodUser = User.builder()
                 .id(1L)
-                .username("jdp")
+                .username("jagadeesh")
                 .fullName("Dr. Jagadeesh Pujari")
                 .role(Role.ROLE_HOD)
                 .build();
 
         anitaDixitUser = User.builder()
                 .id(7L)
-                .username("ad")
+                .username("anita")
                 .fullName("Dr. Anita Dixit")
                 .role(Role.ROLE_FACULTY)
                 .build();
@@ -52,7 +52,7 @@ class FeedbackServiceTest {
                 .id(101L)
                 .courseCode("22UISC502")
                 .facultyName("Dr. Anita Dixit")
-                .facultyUsername("ad")
+                .facultyUsername("anita")
                 .studentSemester(5)
                 .contentRating(5)
                 .deliveryRating(5)
@@ -64,7 +64,7 @@ class FeedbackServiceTest {
                 .id(102L)
                 .courseCode("22UISE521")
                 .facultyName("Prof. Arati S. Nayak")
-                .facultyUsername("an")
+                .facultyUsername("arati")
                 .studentSemester(5)
                 .contentRating(4)
                 .deliveryRating(5)
@@ -75,11 +75,11 @@ class FeedbackServiceTest {
 
     @Test
     void testResolveFacultyUsername() {
-        assertEquals("ad", FeedbackService.resolveFacultyUsername("Dr. Anita Dixit", "22UISC502"));
-        assertEquals("ad", FeedbackService.resolveFacultyUsername(null, "22UISC502"));
-        assertEquals("an", FeedbackService.resolveFacultyUsername("Prof. Arati S. Nayak", "22UISE521"));
-        assertEquals("vsh", FeedbackService.resolveFacultyUsername("Dr. Varsha S Jadhav", "22UISE522"));
-        assertEquals("saj", FeedbackService.resolveFacultyUsername("Dr. Sachidanand S. Joshi", "22URMK506"));
+        assertEquals("anita", FeedbackService.resolveFacultyUsername("Dr. Anita Dixit", "22UISC502"));
+        assertEquals("anita", FeedbackService.resolveFacultyUsername(null, "22UISC502"));
+        assertEquals("arati", FeedbackService.resolveFacultyUsername("Prof. Arati S. Nayak", "22UISE521"));
+        assertEquals("varsha", FeedbackService.resolveFacultyUsername("Dr. Varsha S Jadhav", "22UISE522"));
+        assertEquals("sachidanand", FeedbackService.resolveFacultyUsername("Dr. Sachidanand S. Joshi", "22URMK506"));
     }
 
     @Test
@@ -96,7 +96,7 @@ class FeedbackServiceTest {
 
         CourseFeedback saved = feedbackService.submitFeedback(request);
         assertNotNull(saved);
-        assertEquals("ad", saved.getFacultyUsername());
+        assertEquals("anita", saved.getFacultyUsername());
         assertEquals("Dr. Anita Dixit", saved.getFacultyName());
     }
 
@@ -110,12 +110,12 @@ class FeedbackServiceTest {
 
     @Test
     void testAnitaDixitViewsOnlyHerOwnFeedback() {
-        when(feedbackRepository.findByFacultyUsernameIgnoreCaseOrderByCreatedAtDesc("ad"))
+        when(feedbackRepository.findByFacultyUsernameIgnoreCaseOrderByCreatedAtDesc("anita"))
                 .thenReturn(List.of(dixitFeedback));
 
         List<CourseFeedback> result = feedbackService.getFeedbackForUser(anitaDixitUser);
         assertEquals(1, result.size());
-        assertEquals("ad", result.get(0).getFacultyUsername());
+        assertEquals("anita", result.get(0).getFacultyUsername());
         assertEquals("Dr. Anita Dixit", result.get(0).getFacultyName());
     }
 }

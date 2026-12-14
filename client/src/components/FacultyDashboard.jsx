@@ -42,17 +42,17 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
   // Detect faculty persona & role
   const username = (currentUser.username || '').toLowerCase();
   const fullName = (currentUser.fullName || '').toLowerCase();
-  const isHOD = currentUser.role === 'ROLE_HOD' || username === 'isedept01' || username === 'jdp';
-  const isArtiMam = username === 'an' || username.includes('arati') || username.includes('arti') || fullName.includes('arati');
-  const isVarshaMam = username === 'vsh' || username.includes('varsha') || fullName.includes('varsha');
-  const isSajSir = username === 'saj' || username.includes('sachidanand') || fullName.includes('sachidanand');
-  const isTanweerSir = username === 'tsh' || username.includes('tanweer') || username.includes('tanwir') || fullName.includes('tanweer');
-  const isBiradarSir = username === 'srb' || username.includes('biradar') || fullName.includes('biradar');
-  const isPratibhaMam = username === 'pan' || username.includes('pratibha') || fullName.includes('pratibha');
-  const isDixitMam = username === 'ad' || username.includes('dixit') || fullName.includes('anita');
-  const isRajashekarappa = username === 'rk' || username.includes('rajashekarappa') || fullName.includes('rajashekarappa');
-  const isDeepaMam = username === 'db' || username.includes('deepa') || fullName.includes('deepa');
-  const isPushpalathaMam = username === 'psn' || username.includes('pushpa') || fullName.includes('pushpalatha');
+  const isHOD = currentUser.role === 'ROLE_HOD' || username === 'jagadeesh';
+  const isArtiMam = username === 'arati' || username.includes('arti') || fullName.includes('arati');
+  const isVarshaMam = username === 'varsha' || fullName.includes('varsha');
+  const isSajSir = username === 'sachidanand' || fullName.includes('sachidanand');
+  const isTanweerSir = username === 'tanweer' || username.includes('tanwir') || fullName.includes('tanweer');
+  const isBiradarSir = username === 'sangappa' || fullName.includes('biradar');
+  const isPratibhaMam = username === 'pratibha' || fullName.includes('pratibha');
+  const isDixitMam = username === 'anita' || fullName.includes('anita');
+  const isRajashekarappa = username === 'rajashekarappa' || fullName.includes('rajashekarappa');
+  const isDeepaMam = username === 'deepa' || fullName.includes('deepa');
+  const isPushpalathaMam = username === 'pushpalatha' || fullName.includes('pushpalatha');
 
   // Available courses based on Strict RBAC
   const getPermittedCourses = () => {

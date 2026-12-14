@@ -30,13 +30,14 @@ public class DataSeeder implements CommandLineRunner {
     public void run(String... args) {
         if (userRepository.count() == 0) {
             log.info("Initializing SDMCET ISE Department database with verified student and faculty accounts...");
-            // Seed Real SDMCET Faculty (HOD isedept01, Arti Mam, Varsha Mam, etc. - default pass 'a')
+            // Seed Real SDMCET Faculty (Staff ID = first name, e.g. jagadeesh, arati, varsha - default pass 'a')
             seedFaculty();
 
             // Seed 69 Students from PDF (skip 32, exact mentorship from image, ADS/HCI elective split - default pass 'a')
             seedStudents();
         } else {
             log.info("SDMCET ISE Users and Profiles already initialized ({} users exist).", userRepository.count());
+            migrateLegacyFacultyUsernames();
         }
 
         // Preserve uploaded notes/lab manuals across restarts (do not wipe real teacher uploads)
@@ -59,59 +60,118 @@ public class DataSeeder implements CommandLineRunner {
         log.info("SDMCET ISE Department database initialization check complete.");
     }
 
+    private void migrateLegacyFacultyUsernames() {
+        Map<String, String> legacyToFirstName = Map.ofEntries(
+                Map.entry("jdp", "jagadeesh"),
+                Map.entry("isedept01", "jagadeesh"),
+                Map.entry("an", "arati"),
+                Map.entry("vsh", "varsha"),
+                Map.entry("srb", "sangappa"),
+                Map.entry("psn", "pushpalatha"),
+                Map.entry("db", "deepa"),
+                Map.entry("ad", "anita"),
+                Map.entry("saj", "sachidanand"),
+                Map.entry("rk", "rajashekarappa"),
+                Map.entry("pan", "pratibha"),
+                Map.entry("tsh", "tanweer")
+        );
+
+        int migratedUsers = 0;
+        for (Map.Entry<String, String> entry : legacyToFirstName.entrySet()) {
+            String legacyId = entry.getKey();
+            String firstNameId = entry.getValue();
+
+            Optional<User> legacyUserOpt = userRepository.findByUsernameIgnoreCase(legacyId);
+            if (legacyUserOpt.isPresent() && userRepository.findByUsernameIgnoreCase(firstNameId).isEmpty()) {
+                User user = legacyUserOpt.get();
+                user.setUsername(firstNameId);
+                userRepository.save(user);
+                facultyProfileRepository.findByUserId(user.getId()).ifPresent(fp -> {
+                    fp.setEmployeeId(firstNameId);
+                    facultyProfileRepository.save(fp);
+                });
+                migratedUsers++;
+            }
+
+            facultyProfileRepository.findByEmployeeIdIgnoreCase(legacyId).ifPresent(fp -> {
+                fp.setEmployeeId(firstNameId);
+                facultyProfileRepository.save(fp);
+            });
+        }
+
+        List<CourseFeedback> feedbackToUpdate = new ArrayList<>();
+        for (CourseFeedback fb : feedbackRepository.findAll()) {
+            if (fb.getFacultyUsername() != null) {
+                String mapped = legacyToFirstName.get(fb.getFacultyUsername().toLowerCase().trim());
+                if (mapped != null) {
+                    fb.setFacultyUsername(mapped);
+                    feedbackToUpdate.add(fb);
+                }
+            }
+        }
+        if (!feedbackToUpdate.isEmpty()) {
+            feedbackRepository.saveAll(feedbackToUpdate);
+        }
+
+        if (migratedUsers > 0 || !feedbackToUpdate.isEmpty()) {
+            log.info("Migrated {} faculty account(s) and {} feedback record(s) to first-name Staff IDs.",
+                    migratedUsers, feedbackToUpdate.size());
+        }
+    }
+
     private void seedFaculty() {
         Object[][] facultyData = {
-            {"jdp", "jdpujari@sdmcet.ac.in", "Dr. Jagadeesh Pujari", Role.ROLE_HOD,
+            {"jagadeesh", "jdpujari@sdmcet.ac.in", "Dr. Jagadeesh Pujari", Role.ROLE_HOD,
              "HOD & Professor", "B.E., M.S, Ph D", "Image Processing, Pattern Recognition, Computer Vision, Machine Learning",
              "31 Years Teaching, 2 Years Industrial", "Image Processing", "IS-101 (HOD Chamber)", "9480 750 607",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/jagadeesh-pujari.jpg", 42,
              "With three decades of teaching experience. Guided 5 candidates for Ph.D. Currently guiding 8 Ph.D. students. Area of Interest: Image Processing, Pattern Recognition, Computer Vision, Machine learning."},
-            {"an", "arati_nayak@sdmcet.ac.in", "Prof. Arati S. Nayak", Role.ROLE_FACULTY,
+            {"arati", "arati_nayak@sdmcet.ac.in", "Prof. Arati S. Nayak", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech(CSE)", "Information Security, Computer Networks, Cryptography, Advanced Data Structures (ADS)",
              "10 Years Teaching", "Network Security & Data Structures", "IS-109", "9448 990 011",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/arati-nayak.jpg", 10,
              "Obtained Bachelor degree from Karnatak University Dharwad and Master degree from VTU Belagavi. Course Instructor for Advanced Data Structures (ADS)."},
-            {"vsh", "varsha_jadhav@sdmcet.ac.in", "Dr. Varsha S Jadhav", Role.ROLE_FACULTY,
+            {"varsha", "varsha_jadhav@sdmcet.ac.in", "Dr. Varsha S Jadhav", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech, Ph.D", "Image Processing, Storage Area Networks, Human-Computer Interaction (HCI)",
              "16 Years Teaching", "Image Processing & HCI", "IS-105", "9449 112 233",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/varsha-jadhav.jpg", 18,
              "Specialized in Storage Area Networks, HCI design, Unix/Linux kernel programming, and Cyber Security. Course Instructor for Human-Computer Interaction (HCI)."},
-            {"srb", "srbiradar@gmail.com", "Dr. Sangappa Ramachandra Biradar", Role.ROLE_FACULTY,
+            {"sangappa", "srbiradar@gmail.com", "Dr. Sangappa Ramachandra Biradar", Role.ROLE_FACULTY,
              "Professor", "B.E., M. Tech, Ph D", "Computer Networks, Internet of Things and Big Data, Project Management",
              "16 Years Teaching", "Computer Networks, IoT, Big Data", "IS-103", "9741 421 201",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/sr-biradar.jpg", 35,
              "Received 2 Lakhs from VGST, Govt of Karnataka for conducting FDP on Cloud Computing and Big Data. Received International Travel Support from DST, Govt of India."},
-            {"psn", "pushpalata_nikkam@sdmcet.ac.in", "Dr. Pushpalatha S. Nikkam", Role.ROLE_FACULTY,
+            {"pushpalatha", "pushpalata_nikkam@sdmcet.ac.in", "Dr. Pushpalatha S. Nikkam", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech, Ph D(CSE)", "Wireless Sensor Networks, IoT, Mobile Computing",
              "15 Years Teaching", "Sensor Networks, Distributed Systems", "IS-104", "9448 234 567",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/pushpalata-nikkam.jpg", 28,
              "Obtained Bachelor of Engineering and Master degree from VTU Belagavi. Completed Doctoral degree from JNTUA. Guided several UG and PG projects."},
-            {"db", "deepa_bendigeri@sdmcet.ac.in", "Dr. Deepa Bendigeri", Role.ROLE_FACULTY,
+            {"deepa", "deepa_bendigeri@sdmcet.ac.in", "Dr. Deepa Bendigeri", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech (2nd Rank), Ph D", "Theory of Computation, Algorithms, Optimization",
              "16 Years Teaching", "Algorithms & Automata", "IS-106", "9449 334 455",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/deepa-bendigeri.jpg", 14,
              "Secured 2nd rank in M.Tech from VTU Belagavi. Completed Ph.D from VTU. Guided numerous UG and PG research projects."},
-            {"ad", "anitadixit@sdmcet.ac.in", "Dr. Anita Dixit", Role.ROLE_FACULTY,
+            {"anita", "anitadixit@sdmcet.ac.in", "Dr. Anita Dixit", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech, Ph D(CSE)", "Database Management Systems, Data Mining, Image Processing",
              "22 Years Teaching", "Database Systems & Data Mining", "IS-107", "9449 556 677",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/anita-dixit.jpg", 25,
              "Serving as Assistant Professor in ISE since 2009. Completed Ph.D from JNTUA. Holds two registered patents and over seven international journal papers."},
-            {"saj", "sachidanandjoshi@sdmcet.ac.in", "Dr. Sachidanand S. Joshi", Role.ROLE_FACULTY,
+            {"sachidanand", "sachidanandjoshi@sdmcet.ac.in", "Dr. Sachidanand S. Joshi", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M. Tech, Ph D(CSE)", "Full-Stack Development, Cloud Systems, Research Methodology (RM & IPR)",
              "11 Years Teaching", "Research Methodology & Web Technologies", "IS-108", "9449 778 899",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/sachidananda-joshi.jpg", 15,
              "Obtained B.E. and M.Tech from VTU Belagavi. Completed Ph.D from VTU. Course Instructor for Research Methodology and IPR (22URMK506) and DBMS Lab."},
-            {"rk", "rajashekarappa@sdmcet.ac.in", "Dr. Rajashekarappa", Role.ROLE_FACULTY,
+            {"rajashekarappa", "rajashekarappa@sdmcet.ac.in", "Dr. Rajashekarappa", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E., M.Tech (RVCE), Ph.D (Jain Univ)", "Network Security, Big Data Analytics, Cloud Computing",
              "14 Years Teaching", "Network Security & Big Data", "IS-110", "9480 123 456",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/rajashekarappa.jpg", 30,
              "Senior Member IEEE, I2OR Outstanding Researcher Award winner. Deputy Counselor of SDMCET IEEE Student Branch."},
-            {"pan", "pratibha@sdmcet.ac.in", "Prof. Pratibha A. Nadiger", Role.ROLE_FACULTY,
+            {"pratibha", "pratibha@sdmcet.ac.in", "Prof. Pratibha A. Nadiger", Role.ROLE_FACULTY,
              "Assistant Professor", "B.E.(ISE), M.Tech.(CSE)", "Data Structures, Machine Learning, Python Programming, Java",
              "2 Years Teaching, 2 Years Industrial", "Data Structures & Java", "IS-111", "9164 717 490",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/pratibha-badiger.jpg", 6,
              "Alumna of SDMCET. Industry experience in enterprise software before joining academia. Faculty advisor for departmental student technical club."},
-            {"tsh", "tanweer.ahmed.j@gmail.com", "Prof. Tanweer Ahmed", Role.ROLE_FACULTY,
+            {"tanweer", "tanweer.ahmed.j@gmail.com", "Prof. Tanweer Ahmed", Role.ROLE_FACULTY,
              "Senior Lecturer", "MCA, Ph D", "Graph Theory, Discrete Mathematics, Environmental Studies (ES)",
              "18 Years Teaching", "Environmental Studies & Discrete Mathematics", "IS-112", "9964 988 973",
              "https://sdmcet.ac.in/wp-content/themes/SDMCET-theme/img/faculty/ise-ug/tanweer-ahmed.jpg", 12,
@@ -259,13 +319,13 @@ public class DataSeeder implements CommandLineRunner {
         List<StudentProfile> allStudents = studentProfileRepository.findAll();
         allStudents.sort(Comparator.comparing(StudentProfile::getUsn));
 
-        User adUser = userRepository.findByUsername("ad").orElse(null);
-        User panUser = userRepository.findByUsername("pan").orElse(null);
-        User srbUser = userRepository.findByUsername("srb").orElse(null);
-        User sajUser = userRepository.findByUsername("saj").orElse(null);
-        User tshUser = userRepository.findByUsername("tsh").orElse(null);
-        User anUser = userRepository.findByUsername("an").orElse(null);
-        User vshUser = userRepository.findByUsername("vsh").orElse(null);
+        User adUser = userRepository.findByUsername("anita").orElse(null);
+        User panUser = userRepository.findByUsername("pratibha").orElse(null);
+        User srbUser = userRepository.findByUsername("sangappa").orElse(null);
+        User sajUser = userRepository.findByUsername("sachidanand").orElse(null);
+        User tshUser = userRepository.findByUsername("tanweer").orElse(null);
+        User anUser = userRepository.findByUsername("arati").orElse(null);
+        User vshUser = userRepository.findByUsername("varsha").orElse(null);
 
         // SDMCET 5th Semester Course Catalog with Official Credit Allotment:
         // 1 Credit -> 13 classes | 2 Credits -> 26 classes | 3 Credits -> 39 classes | 4 Credits -> 52 classes

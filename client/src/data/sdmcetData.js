@@ -91,7 +91,7 @@ export const PSOS = [
 export const REAL_FACULTY = [
   {
     id: 1,
-    empId: "jdp",
+    empId: "jagadeesh",
     name: "Dr. Jagadeesh Pujari",
     designation: "HOD & Professor",
     qualification: "B.E., M.S, Ph D",
@@ -107,7 +107,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 2,
-    empId: "srb",
+    empId: "sangappa",
     name: "Dr. Sangappa Ramachandra Biradar",
     designation: "Professor",
     qualification: "B.E., M. Tech, Ph D",
@@ -123,7 +123,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 3,
-    empId: "psn",
+    empId: "pushpalatha",
     name: "Dr. Pushpalatha S. Nikkam",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech, Ph D(CSE)",
@@ -139,7 +139,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 4,
-    empId: "vsh",
+    empId: "varsha",
     name: "Dr. Varsha S Jadhav",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech, Ph.D",
@@ -155,7 +155,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 5,
-    empId: "db",
+    empId: "deepa",
     name: "Dr. Deepa Bendigeri",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech (2nd Rank), Ph D",
@@ -171,7 +171,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 6,
-    empId: "ad",
+    empId: "anita",
     name: "Dr. Anita Dixit",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech, Ph D(CSE)",
@@ -187,7 +187,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 7,
-    empId: "saj",
+    empId: "sachidanand",
     name: "Dr. Sachidanand S. Joshi",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech, Ph D(CSE)",
@@ -203,7 +203,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 8,
-    empId: "an",
+    empId: "arati",
     name: "Prof. Arati S. Nayak",
     designation: "Assistant Professor",
     qualification: "B.E., M. Tech(CSE)",
@@ -219,7 +219,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 9,
-    empId: "rk",
+    empId: "rajashekarappa",
     name: "Dr. Rajashekarappa",
     designation: "Assistant Professor",
     qualification: "B.E., M.Tech (RVCE), Ph.D (Jain Univ)",
@@ -235,7 +235,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 10,
-    empId: "pan",
+    empId: "pratibha",
     name: "Prof. Pratibha A. Nadiger",
     designation: "Assistant Professor",
     qualification: "B.E.(ISE), M.Tech.(CSE)",
@@ -251,7 +251,7 @@ export const REAL_FACULTY = [
   },
   {
     id: 11,
-    empId: "tsh",
+    empId: "tanweer",
     name: "Prof. Tanweer Ahmed",
     designation: "Senior Lecturer",
     qualification: "MCA, Ph D",
@@ -488,11 +488,11 @@ export const SAMPLE_STUDENTS = [
 export const DEMO_CREDENTIALS = [
   { role: "Student (ADS)", id: "2SD24IS003", name: "Ananya Pavate (ADS Elective)", pass: "a", desc: "Enrolled in ADS under Arti Mam • Mentor: Prof. Arati S. Nayak" },
   { role: "Student (HCI)", id: "2SD24IS001", name: "Aditya Lamani (HCI Elective)", pass: "a", desc: "Enrolled in HCI under Varsha Mam • Mentor: Dr. Jagadeesh Pujari" },
-  { role: "Faculty (Arti Mam)", id: "an", name: "Prof. Arati S. Nayak", pass: "a", desc: "Course Instructor for ADS (22UISE521) • 34 Students" },
-  { role: "Faculty (Varsha Mam)", id: "vsh", name: "Dr. Varsha S Jadhav", pass: "a", desc: "Course Instructor for HCI (22UISE522) • 35 Students" },
-  { role: "Faculty (RM & IPR)", id: "saj", name: "Dr. Sachidanand S. Joshi", pass: "a", desc: "Course Instructor for Research Methodology (22URMK506) & DBMS Lab" },
-  { role: "Faculty (ES)", id: "tsh", name: "Prof. Tanweer Ahmed", pass: "a", desc: "Course Instructor for Environmental Studies (22UESK507)" },
-  { role: "HOD Executive", id: "jdp", name: "Dr. Jagadeesh Pujari", pass: "a", desc: "Universal HOD Access across all 69 students, all courses, and all faculty feedback" }
+  { role: "Faculty (Arti Mam)", id: "arati", name: "Prof. Arati S. Nayak", pass: "a", desc: "Course Instructor for ADS (22UISE521) • 34 Students" },
+  { role: "Faculty (Varsha Mam)", id: "varsha", name: "Dr. Varsha S Jadhav", pass: "a", desc: "Course Instructor for HCI (22UISE522) • 35 Students" },
+  { role: "Faculty (RM & IPR)", id: "sachidanand", name: "Dr. Sachidanand S. Joshi", pass: "a", desc: "Course Instructor for Research Methodology (22URMK506) & DBMS Lab" },
+  { role: "Faculty (ES)", id: "tanweer", name: "Prof. Tanweer Ahmed", pass: "a", desc: "Course Instructor for Environmental Studies (22UESK507)" },
+  { role: "HOD Executive", id: "jagadeesh", name: "Dr. Jagadeesh Pujari", pass: "a", desc: "Universal HOD Access across all 69 students, all courses, and all faculty feedback" }
 ];
 
 export const getCourseCredits = (code) => {

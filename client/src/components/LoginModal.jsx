@@ -125,12 +125,12 @@ export default function LoginModal({ isOpen, onClose, onLoginSuccess }) {
                       type="text"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="e.g. 2SD24IS001 or Staff ID"
+                      placeholder="e.g. 2SD24IS001 or anita / jagadeesh"
                       className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-stone-200 bg-white text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] transition-all font-mono shadow-2xs"
                       required
                     />
                   </div>
-                  <p className="text-[10px] text-[#4B5563] mt-1">Students enter University Seat Number; Faculty enter Staff ID.</p>
+                  <p className="text-[10px] text-[#4B5563] mt-1">Students enter USN; Faculty enter Staff ID (first name, e.g. anita, jagadeesh).</p>
                 </div>
 
                 <div>

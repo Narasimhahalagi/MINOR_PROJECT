@@ -137,7 +137,7 @@ export default function App() {
                 </div>
                 <h3 className="text-lg font-bold text-[#111827] font-['Plus_Jakarta_Sans']">Portal Authentication Required</h3>
                 <p className="text-xs text-[#4B5563] leading-relaxed">
-                  Please sign in with your SDMCET Student USN (e.g. 2SD24IS001) or Faculty Staff Initials (e.g. saj, tsh, an, vsh, jdp) to access attendance registers, CIE marks, notes, and academic portals.
+                  Please sign in with your SDMCET Student USN (e.g. 2SD24IS001) or Faculty Staff ID (first name, e.g. jagadeesh, anita, arati, varsha) to access attendance registers, CIE marks, notes, and academic portals.
                 </p>
                 <motion.button
                   whileHover={{ scale: 1.02 }}

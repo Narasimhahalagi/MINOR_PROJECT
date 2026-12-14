@@ -45,13 +45,13 @@ public class PortalWorkflowIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        User hod = userRepository.findByUsernameIgnoreCase("jdp").orElseThrow();
+        User hod = userRepository.findByUsernameIgnoreCase("jagadeesh").orElseThrow();
         hodToken = jwtTokenProvider.generateTokenForUser(hod.getUsername(), hod.getId(), hod.getRole().name());
 
-        User ad = userRepository.findByUsernameIgnoreCase("ad").orElseThrow();
+        User ad = userRepository.findByUsernameIgnoreCase("anita").orElseThrow();
         facultyAdToken = jwtTokenProvider.generateTokenForUser(ad.getUsername(), ad.getId(), ad.getRole().name());
 
-        User tsh = userRepository.findByUsernameIgnoreCase("tsh").orElseThrow();
+        User tsh = userRepository.findByUsernameIgnoreCase("tanweer").orElseThrow();
         facultyTshToken = jwtTokenProvider.generateTokenForUser(tsh.getUsername(), tsh.getId(), tsh.getRole().name());
 
         User student = userRepository.findByUsernameIgnoreCase("2SD24IS001").orElseThrow();
@@ -94,7 +94,7 @@ public class PortalWorkflowIntegrationTest {
             {
               "courseCode": "22UISC502",
               "facultyName": "Dr. Anita Dixit",
-              "facultyUsername": "ad",
+              "facultyUsername": "anita",
               "studentSemester": 5,
               "contentRating": 5,
               "deliveryRating": 5,

@@ -27,7 +27,7 @@ public class AuthSecurityIntegrationTest {
     @Test
     void testValidLoginAnitaDixit() throws Exception {
         LoginRequest req = new LoginRequest();
-        req.setUsername("ad");
+        req.setUsername("anita");
         req.setPassword("a");
 
         mockMvc.perform(post("/auth/login")
@@ -35,7 +35,7 @@ public class AuthSecurityIntegrationTest {
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").isString())
-                .andExpect(jsonPath("$.username", is("ad")))
+                .andExpect(jsonPath("$.username", is("anita")))
                 .andExpect(jsonPath("$.fullName", is("Dr. Anita Dixit")))
                 .andExpect(jsonPath("$.role", is("ROLE_FACULTY")));
     }
@@ -43,7 +43,7 @@ public class AuthSecurityIntegrationTest {
     @Test
     void testValidLoginHODSir() throws Exception {
         LoginRequest req = new LoginRequest();
-        req.setUsername("jdp");
+        req.setUsername("jagadeesh");
         req.setPassword("a");
 
         mockMvc.perform(post("/auth/login")
@@ -51,16 +51,16 @@ public class AuthSecurityIntegrationTest {
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.token").isString())
-                .andExpect(jsonPath("$.username", is("jdp")))
+                .andExpect(jsonPath("$.username", is("jagadeesh")))
                 .andExpect(jsonPath("$.fullName", is("Dr. Jagadeesh Pujari")))
                 .andExpect(jsonPath("$.role", is("ROLE_HOD")))
-                .andExpect(jsonPath("$.facultyId", is("jdp")))
+                .andExpect(jsonPath("$.facultyId", is("jagadeesh")))
                 .andExpect(jsonPath("$.assignedSubjects", hasSize(9)));
     }
 
     @Test
     void testValidLoginFacultyCaseInsensitive() throws Exception {
-        for (String[] pair : new String[][]{{"AD", "ad", "ROLE_FACULTY"}, {"JDP", "jdp", "ROLE_HOD"}, {"Saj", "saj", "ROLE_FACULTY"}, {"TSH", "tsh", "ROLE_FACULTY"}}) {
+        for (String[] pair : new String[][]{{"ANITA", "anita", "ROLE_FACULTY"}, {"JAGADEESH", "jagadeesh", "ROLE_HOD"}, {"Sachidanand", "sachidanand", "ROLE_FACULTY"}, {"TANWEER", "tanweer", "ROLE_FACULTY"}}) {
             LoginRequest req = new LoginRequest();
             req.setUsername("  " + pair[0] + " ");
             req.setPassword("a");
@@ -107,7 +107,7 @@ public class AuthSecurityIntegrationTest {
     @Test
     void testRejectWrongPasswordCaseSensitive() throws Exception {
         LoginRequest req = new LoginRequest();
-        req.setUsername("ad");
+        req.setUsername("anita");
         req.setPassword("A"); // Uppercase 'A' must be rejected (password is lowercase 'a')
 
         mockMvc.perform(post("/auth/login")

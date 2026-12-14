@@ -90,51 +90,49 @@ public class AttendanceService {
 
     public boolean isFacultyAuthorizedForCourse(User user, String courseCode) {
         if (user == null) return false;
-        // HOD (jdp / isedept01 / ROLE_HOD) has universal administrative authority
-        if (user.getRole() == Role.ROLE_HOD || "isedept01".equalsIgnoreCase(user.getUsername()) || "jdp".equalsIgnoreCase(user.getUsername())) {
+        // HOD (jagadeesh / ROLE_HOD) has universal administrative authority
+        if (user.getRole() == Role.ROLE_HOD || "jagadeesh".equalsIgnoreCase(user.getUsername())) {
             return true;
         }
 
         String username = user.getUsername() != null ? user.getUsername().toLowerCase().trim() : "";
         String code = courseCode != null ? courseCode.trim().toUpperCase() : "";
 
-        // ADS (22UISE521) -> Arati Nayak (an)
+        // ADS (22UISE521) -> Prof. Arati S. Nayak (arati)
         if (code.contains("22UISE521") || code.contains("ADS")) {
-            return username.equals("an") || username.contains("arati") || username.contains("arti");
+            return username.equals("arati") || username.contains("arti");
         }
-        // HCI (22UISE522) -> Varsha Jadhav (vsh)
+        // HCI (22UISE522) -> Dr. Varsha S Jadhav (varsha)
         if (code.contains("22UISE522") || code.contains("HCI")) {
-            return username.equals("vsh") || username.contains("varsha");
+            return username.equals("varsha");
         }
-        // PME (22UISC500) -> Sangappa Biradar (srb)
+        // PME (22UISC500) -> Dr. Sangappa Ramachandra Biradar (sangappa)
         if (code.contains("22UISC500") || code.contains("PME")) {
-            return username.equals("srb") || username.contains("biradar");
+            return username.equals("sangappa") || username.contains("biradar");
         }
-        // Java (22UISC501) -> Pratibha Nadiger (pan)
+        // Java (22UISC501) -> Prof. Pratibha A. Nadiger (pratibha)
         if (code.contains("22UISC501")) {
-            return username.equals("pan") || username.contains("pratibha");
+            return username.equals("pratibha");
         }
-        // DBMS (22UISC502) -> Anita Dixit (ad) or Deepa Bendigeri (db)
+        // DBMS (22UISC502) -> Dr. Anita Dixit (anita) or Dr. Deepa Bendigeri (deepa)
         if (code.contains("22UISC502")) {
-            return username.equals("ad") || username.contains("anita") || username.equals("db") || username.contains("deepa");
+            return username.equals("anita") || username.equals("deepa");
         }
-        // DBMS Lab (22UISL503) -> Anita Dixit (ad), Pushpalatha (psn), Sachidanand Joshi (saj)
+        // DBMS Lab (22UISL503) -> Dr. Anita Dixit (anita), Dr. Pushpalatha S. Nikkam (pushpalatha), Dr. Sachidanand S. Joshi (sachidanand)
         if (code.contains("22UISL503")) {
-            return username.equals("ad") || username.equals("psn") || username.equals("saj") ||
-                   username.contains("anita") || username.contains("pushpa") || username.contains("sachidanand");
+            return username.equals("anita") || username.equals("pushpalatha") || username.equals("sachidanand");
         }
-        // Java Lab (22UISL504) -> Arati Nayak (an), Pratibha (pan), Sangappa Biradar (srb)
+        // Java Lab (22UISL504) -> Prof. Arati S. Nayak (arati), Prof. Pratibha A. Nadiger (pratibha), Dr. Sangappa Biradar (sangappa)
         if (code.contains("22UISL504")) {
-            return username.equals("an") || username.equals("pan") || username.equals("srb") ||
-                   username.contains("arati") || username.contains("pratibha") || username.contains("biradar");
+            return username.equals("arati") || username.equals("pratibha") || username.equals("sangappa");
         }
-        // Research Methodology & IPR (22URMK506) -> Sachidanand Joshi (saj) or Rajashekarappa (rk)
+        // Research Methodology & IPR (22URMK506) -> Dr. Sachidanand S. Joshi (sachidanand) or Dr. Rajashekarappa (rajashekarappa)
         if (code.contains("22URMK506") || code.contains("RM") || code.contains("IPR")) {
-            return username.equals("saj") || username.equals("rk") || username.contains("sachidanand") || username.contains("rajashekarappa");
+            return username.equals("sachidanand") || username.equals("rajashekarappa");
         }
-        // Environmental Studies (22UESK507) -> Tanweer Ahmed (tsh)
+        // Environmental Studies (22UESK507) -> Prof. Tanweer Ahmed (tanweer)
         if (code.contains("22UESK507") || code.contains("ES") || code.contains("ENV")) {
-            return username.equals("tsh") || username.contains("tanweer") || username.contains("tanwir");
+            return username.equals("tanweer") || username.contains("tanwir");
         }
 
         return true;
@@ -145,7 +143,7 @@ public class AttendanceService {
         String cleanCourseCode = request.getCourseCode() != null ? request.getCourseCode().trim().toUpperCase() : "";
 
         if (!isFacultyAuthorizedForCourse(markedBy, cleanCourseCode)) {
-            throw new AccessDeniedException("Regular Faculty can ONLY view and update attendance for students enrolled in their respective subject(s). HOD (isedept01 / jdp) has universal access.");
+            throw new AccessDeniedException("Regular Faculty can ONLY view and update attendance for students enrolled in their respective subject(s). HOD has universal access.");
         }
 
         List<AttendanceRecord> records = new ArrayList<>();

@@ -32,12 +32,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         // 1. Strict case-insensitive database lookup directly against the users table
         Optional<User> userOpt = userRepository.findByUsernameIgnoreCase(trimmed);
 
-        // 2. Allow 'isedept01' as legacy alias specifically for HOD 'jdp'
-        if (userOpt.isEmpty() && "isedept01".equalsIgnoreCase(trimmed)) {
-            userOpt = userRepository.findByUsernameIgnoreCase("jdp");
-        }
-
-        // 3. Fallback lookup by faculty employeeId (case-insensitive)
+        // 2. Fallback lookup by faculty employeeId (case-insensitive)
         if (userOpt.isEmpty()) {
             userOpt = facultyProfileRepository.findByEmployeeIdIgnoreCase(trimmed)
                     .map(FacultyProfile::getUser);

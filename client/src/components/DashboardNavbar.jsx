@@ -9,7 +9,7 @@ import { SAMPLE_STUDENTS } from '../data/sdmcetData';
 
 export default function DashboardNavbar({ currentUser, onLogout, onViewPublic }) {
   const isStudent = currentUser.role === 'ROLE_STUDENT';
-  const isHOD = currentUser.role === 'ROLE_HOD' || currentUser.username === 'jdp' || currentUser.username === 'isedept01';
+  const isHOD = currentUser.role === 'ROLE_HOD' || (currentUser.username || '').toLowerCase() === 'jagadeesh';
 
   // Find student metadata if available
   const studentInfo = isStudent

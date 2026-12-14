@@ -36,21 +36,21 @@ export default function StudentDashboard({ currentUser }) {
   const defaultTeacher = studentInfo.electiveTeacher || "Prof. Arati S. Nayak";
 
   const courseFacultyMap = {
-    '22UISE521': { name: 'Prof. Arati S. Nayak', username: 'an' },
-    '22UISE522': { name: 'Dr. Varsha S Jadhav', username: 'vsh' },
-    '22UISC500': { name: 'Dr. Sangappa Ramachandra Biradar', username: 'srb' },
-    '22UISC501': { name: 'Prof. Pratibha A. Nadiger', username: 'pan' },
-    '22UISC502': { name: 'Dr. Anita Dixit', username: 'ad' },
-    '22UISL503': { name: 'Dr. Pushpalatha S. Nikkam', username: 'psn' },
-    '22UISL504': { name: 'Prof. Pratibha A. Nadiger', username: 'pan' },
-    '22URMK506': { name: 'Dr. Sachidanand S. Joshi', username: 'saj' },
-    '22UESK507': { name: 'Prof. Tanweer Ahmed', username: 'tsh' }
+    '22UISE521': { name: 'Prof. Arati S. Nayak', username: 'arati' },
+    '22UISE522': { name: 'Dr. Varsha S Jadhav', username: 'varsha' },
+    '22UISC500': { name: 'Dr. Sangappa Ramachandra Biradar', username: 'sangappa' },
+    '22UISC501': { name: 'Prof. Pratibha A. Nadiger', username: 'pratibha' },
+    '22UISC502': { name: 'Dr. Anita Dixit', username: 'anita' },
+    '22UISL503': { name: 'Dr. Pushpalatha S. Nikkam', username: 'pushpalatha' },
+    '22UISL504': { name: 'Prof. Pratibha A. Nadiger', username: 'pratibha' },
+    '22URMK506': { name: 'Dr. Sachidanand S. Joshi', username: 'sachidanand' },
+    '22UESK507': { name: 'Prof. Tanweer Ahmed', username: 'tanweer' }
   };
 
   // Feedback Form State
   const [fbCourse, setFbCourse] = useState(defaultCourseCode);
   const [fbFaculty, setFbFaculty] = useState(courseFacultyMap[defaultCourseCode]?.name || defaultTeacher);
-  const [fbFacultyUsername, setFbFacultyUsername] = useState(courseFacultyMap[defaultCourseCode]?.username || 'an');
+  const [fbFacultyUsername, setFbFacultyUsername] = useState(courseFacultyMap[defaultCourseCode]?.username || 'arati');
   const [contentRating, setContentRating] = useState(5);
   const [deliveryRating, setDeliveryRating] = useState(5);
   const [labRating, setLabRating] = useState(5);

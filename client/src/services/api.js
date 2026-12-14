@@ -113,7 +113,7 @@ export const api = {
     const cleanPassword = (password || ''); // Preserve exact casing & whitespace
 
     // CRITICAL SECURITY RULE: Clear all stored tokens and sessions BEFORE login attempt
-    // Prevents session leakage (e.g., previous jdp session bleeding into ad login)
+    // Prevents session leakage (e.g., previous jagadeesh session bleeding into anita login)
     localStorage.clear();
     sessionStorage.clear();
 

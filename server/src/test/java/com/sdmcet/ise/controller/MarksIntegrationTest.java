@@ -35,7 +35,7 @@ public class MarksIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        User dixit = userRepository.findByUsernameIgnoreCase("ad").orElseThrow();
+        User dixit = userRepository.findByUsernameIgnoreCase("anita").orElseThrow();
         facultyToken = jwtTokenProvider.generateTokenForUser(dixit.getUsername(), dixit.getId(), dixit.getRole().name());
 
         User student = userRepository.findByUsernameIgnoreCase("2SD24IS001").orElseThrow();
@@ -103,8 +103,8 @@ public class MarksIntegrationTest {
                 .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].ia3Q3a", hasItem(5)))
                 .andExpect(jsonPath("$[?(@.courseCode=='22UISC502')].cta", hasItem(7)));
 
-        // Unauthorized teacher (tsh - Environmental Studies) must be blocked from editing DBMS (22UISC502)
-        User tsh = userRepository.findByUsernameIgnoreCase("tsh").orElseThrow();
+        // Unauthorized teacher (tanweer - Environmental Studies) must be blocked from editing DBMS (22UISC502)
+        User tsh = userRepository.findByUsernameIgnoreCase("tanweer").orElseThrow();
         String tshToken = jwtTokenProvider.generateTokenForUser(tsh.getUsername(), tsh.getId(), tsh.getRole().name());
         mockMvc.perform(post("/marks/entry")
                         .header("Authorization", "Bearer " + tshToken)
