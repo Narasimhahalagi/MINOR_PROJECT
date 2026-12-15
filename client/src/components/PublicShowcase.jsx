@@ -12,6 +12,7 @@ import {
   Clock, 
   CheckCircle2, 
   ChevronRight, 
+  ChevronDown,
   Search, 
   Briefcase, 
   GraduationCap, 
@@ -61,6 +62,7 @@ export default function PublicShowcase({
   const [copiedEmail, setCopiedEmail] = useState(null);
   const [syllabusYear, setSyllabusYear] = useState('III Year (Sem 5 & 6)');
   const [localAcademicYear, setLocalAcademicYear] = useState('2026-27');
+  const [cardYearMenuOpen, setCardYearMenuOpen] = useState(false);
   const [poFilter, setPoFilter] = useState('all');
   const [poSearch, setPoSearch] = useState('');
   const [placementYearFilter, setPlacementYearFilter] = useState('all');
@@ -982,14 +984,67 @@ export default function PublicShowcase({
             const activeDoc = activeBatch.years.find(y => y.year === currentYear.year) || activeBatch.years[2];
             return (
               <div className="space-y-6">
-                <div className="rounded-2xl border border-stone-200 overflow-hidden bg-white card-elevation">
+                <div className="rounded-2xl border border-stone-200 bg-white card-elevation">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 border-b border-stone-200">
                     <div>
                       <span className="text-xs font-bold text-[#D95D39] uppercase tracking-wider">{activeBatch.tag} • {activeDoc.shortYear}</span>
                       <h3 className="text-sm sm:text-base font-bold text-[#111827] mt-0.5">{activeDoc.title}</h3>
-                      <p className="text-[11px] text-[#4B5563] mt-0.5">Credit distribution, course outcomes, and official curriculum syllabus PDF</p>
+                      <p className="text-[11px] text-[#4B5563] mt-0.5">Hover or click Syllabus Year below to switch between 2024–25, 2025–26, and 2026–27 schemes</p>
                     </div>
                     <div className="flex items-center flex-wrap gap-2 self-start sm:self-auto">
+                      {/* Hover & Click Syllabus Year Dropdown Button inside Syllabus Section */}
+                      <div
+                        className="relative group/cardyear"
+                        onMouseEnter={() => setCardYearMenuOpen(true)}
+                        onMouseLeave={() => setCardYearMenuOpen(false)}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setCardYearMenuOpen((prev) => !prev)}
+                          aria-haspopup="menu"
+                          aria-expanded={cardYearMenuOpen}
+                          className="cursor-pointer px-3.5 py-2 rounded-xl border border-stone-200 bg-[#F8F9FA] hover:bg-[#F4EFEA] text-[#111827] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+                        >
+                          <Calendar className="w-3.5 h-3.5 text-[#D95D39]" />
+                          <span>Syllabus: {activeBatch.academicYear}</span>
+                          <ChevronDown className={`w-3.5 h-3.5 text-[#4B5563] transition-transform group-hover/cardyear:rotate-180 ${cardYearMenuOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        <div
+                          role="menu"
+                          aria-label="Card Syllabus Academic Years"
+                          className={`absolute right-0 sm:left-0 top-full pt-1.5 z-40 min-w-[215px] transition-all duration-150 ${
+                            cardYearMenuOpen
+                              ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                              : 'opacity-0 invisible -translate-y-1 pointer-events-none group-hover/cardyear:opacity-100 group-hover/cardyear:visible group-hover/cardyear:translate-y-0 group-hover/cardyear:pointer-events-auto'
+                          }`}
+                        >
+                          <div className="bg-white rounded-2xl border border-stone-200 shadow-xl p-1.5 space-y-1">
+                            {SYLLABUS_PDF_ARCHIVE.map((batch) => {
+                              const isSel = activeAcademicYear === batch.academicYear;
+                              return (
+                                <button
+                                  key={batch.academicYear}
+                                  type="button"
+                                  role="menuitem"
+                                  onClick={() => {
+                                    changeAcademicYear(batch.academicYear);
+                                    setCardYearMenuOpen(false);
+                                  }}
+                                  className={`w-full cursor-pointer text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs font-semibold transition-colors ${
+                                    isSel
+                                      ? 'bg-[#FCECE8] text-[#C84B28]'
+                                      : 'text-[#111827] hover:bg-[#F8F9FA]'
+                                  }`}
+                                >
+                                  <span>{batch.label}</span>
+                                  {isSel && <Check className="w-3.5 h-3.5 text-[#D95D39]" />}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+
                       <a
                         href={activeDoc.pdfUrl}
                         target="_blank"
@@ -1011,12 +1066,14 @@ export default function PublicShowcase({
                       </motion.a>
                     </div>
                   </div>
-                  <iframe
-                    key={activeDoc.pdfUrl}
-                    title={activeDoc.title}
-                    src={activeDoc.pdfUrl}
-                    className="w-full h-[540px] bg-[#F8F9FA]"
-                  />
+                  <div className="rounded-b-2xl overflow-hidden">
+                    <iframe
+                      key={activeDoc.pdfUrl}
+                      title={activeDoc.title}
+                      src={activeDoc.pdfUrl}
+                      className="w-full h-[540px] bg-[#F8F9FA]"
+                    />
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

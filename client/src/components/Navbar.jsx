@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   GraduationCap, 
   Building2, 
@@ -151,7 +151,7 @@ export default function Navbar({
                 return (
                   <div
                     key={item.id}
-                    className="relative"
+                    className={`relative ${isSyllabus ? 'group/syllabus' : ''}`}
                     onMouseEnter={() => {
                       setHoveredTab(item.id);
                       if (isSyllabus) setSyllabusMenuOpen(true);
@@ -165,8 +165,13 @@ export default function Navbar({
                       whileHover={{ y: -1 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={() => {
-                        setSyllabusMenuOpen(false);
-                        handleSelect(item.id);
+                        if (isSyllabus) {
+                          setSyllabusMenuOpen((prev) => !prev);
+                          handleSelect(item.id);
+                        } else {
+                          setSyllabusMenuOpen(false);
+                          handleSelect(item.id);
+                        }
                       }}
                       aria-current={isActive ? 'page' : undefined}
                       aria-haspopup={isSyllabus ? 'menu' : undefined}
@@ -201,71 +206,67 @@ export default function Navbar({
                       <span>{item.label}</span>
                       {isSyllabus && (
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          className={`w-3.5 h-3.5 transition-transform duration-200 group-hover/syllabus:rotate-180 ${
                             syllabusMenuOpen ? 'rotate-180' : ''
                           } ${isActive ? 'text-white/90' : 'text-[#4B5563] group-hover:text-[#D95D39]'}`}
                         />
                       )}
                     </motion.button>
 
-                    {/* Hover Dropdown Menu for Syllabus Years (2024-25, 2025-26, 2026-27) */}
+                    {/* Hover + Click Dropdown Menu for Syllabus Years (2024-25, 2025-26, 2026-27) */}
                     {isSyllabus && (
-                      <AnimatePresence>
-                        {syllabusMenuOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                            transition={{ duration: 0.16 }}
-                            role="menu"
-                            aria-label="Syllabus Academic Years"
-                            className="absolute left-0 top-full pt-1.5 z-50 min-w-[240px]"
-                          >
-                            <div className="bg-white rounded-2xl border border-stone-200 shadow-xl p-1.5 space-y-1">
-                              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400 flex items-center space-x-1.5 border-b border-stone-100">
-                                <Calendar className="w-3 h-3 text-[#D95D39]" />
-                                <span>Select Syllabus Year</span>
-                              </div>
-                              {SYLLABUS_PDF_ARCHIVE.map((batch) => {
-                                const isSelectedYear =
-                                  activeTab === 'syllabus' && syllabusAcademicYear === batch.academicYear;
-                                return (
-                                  <button
-                                    key={batch.academicYear}
-                                    type="button"
-                                    role="menuitem"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setSyllabusMenuOpen(false);
-                                      setHoveredTab(null);
-                                      if (onSelectSyllabusYear) {
-                                        onSelectSyllabusYear(batch.academicYear);
-                                      } else {
-                                        handleSelect('syllabus');
-                                      }
-                                    }}
-                                    className={`w-full cursor-pointer text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
-                                      isSelectedYear
-                                        ? 'bg-[#FCECE8] text-[#C84B28]'
-                                        : 'hover:bg-[#F8F9FA] text-[#111827]'
-                                    }`}
-                                  >
-                                    <div>
-                                      <div className="text-xs font-bold">{batch.label}</div>
-                                      <div className="text-[11px] text-[#4B5563]">
-                                        1st – 4th Year Curriculum PDFs
-                                      </div>
-                                    </div>
-                                    {isSelectedYear && (
-                                      <Check className="w-4 h-4 text-[#D95D39] shrink-0" />
-                                    )}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      <div
+                        role="menu"
+                        aria-label="Syllabus Academic Years"
+                        className={`absolute left-0 top-full pt-1.5 z-[120] min-w-[245px] transition-all duration-150 ${
+                          syllabusMenuOpen
+                            ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+                            : 'opacity-0 invisible -translate-y-1 pointer-events-none group-hover/syllabus:opacity-100 group-hover/syllabus:visible group-hover/syllabus:translate-y-0 group-hover/syllabus:pointer-events-auto'
+                        }`}
+                      >
+                        <div className="bg-white rounded-2xl border border-stone-200 shadow-2xl p-1.5 space-y-1">
+                          <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400 flex items-center space-x-1.5 border-b border-stone-100">
+                            <Calendar className="w-3 h-3 text-[#D95D39]" />
+                            <span>Select Syllabus Year</span>
+                          </div>
+                          {SYLLABUS_PDF_ARCHIVE.map((batch) => {
+                            const isSelectedYear =
+                              activeTab === 'syllabus' && syllabusAcademicYear === batch.academicYear;
+                            return (
+                              <button
+                                key={batch.academicYear}
+                                type="button"
+                                role="menuitem"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSyllabusMenuOpen(false);
+                                  setHoveredTab(null);
+                                  if (onSelectSyllabusYear) {
+                                    onSelectSyllabusYear(batch.academicYear);
+                                  } else {
+                                    handleSelect('syllabus');
+                                  }
+                                }}
+                                className={`w-full cursor-pointer text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition-colors ${
+                                  isSelectedYear
+                                    ? 'bg-[#FCECE8] text-[#C84B28]'
+                                    : 'hover:bg-[#F8F9FA] text-[#111827]'
+                                }`}
+                              >
+                                <div>
+                                  <div className="text-xs font-bold">{batch.label}</div>
+                                  <div className="text-[11px] text-[#4B5563]">
+                                    1st – 4th Year Curriculum PDFs
+                                  </div>
+                                </div>
+                                {isSelectedYear && (
+                                  <Check className="w-4 h-4 text-[#D95D39] shrink-0" />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
                     )}
                   </div>
                 );
