@@ -23,7 +23,7 @@ public class AttendanceController {
     private final AuthService authService;
 
     @PostMapping("/mark")
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Map<String, Object>> markAttendance(@Valid @RequestBody AttendanceMarkRequest request) {
         User user = authService.getCurrentAuthenticatedUser();
         List<AttendanceRecord> savedRecords = attendanceService.markAttendance(request, user);

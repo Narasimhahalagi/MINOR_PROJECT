@@ -140,6 +140,9 @@ public class AttendanceService {
 
     @Transactional
     public List<AttendanceRecord> markAttendance(AttendanceMarkRequest request, User markedBy) {
+        if (markedBy == null || markedBy.getRole() == Role.ROLE_HOD || "jagadeesh".equalsIgnoreCase(markedBy.getUsername())) {
+            throw new AccessDeniedException("HOD account has read-only oversight access and cannot modify attendance.");
+        }
         String cleanCourseCode = request.getCourseCode() != null ? request.getCourseCode().trim().toUpperCase() : "";
 
         if (!isFacultyAuthorizedForCourse(markedBy, cleanCourseCode)) {

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import api, { resolveBackendUrl } from '../services/api';
 import { SAMPLE_STUDENTS, getCourseCredits, isLabMaterial, filterStudyResources } from '../data/sdmcetData';
+import { buildStudentAcademicWorkbook, downloadWorkbookAsXls } from '../utils/excelExport';
 
 export default function StudentDashboard({ currentUser }) {
   const [activeTab, setActiveTab] = useState('attendance');
@@ -166,6 +167,21 @@ export default function StudentDashboard({ currentUser }) {
     }
   };
 
+  const handleDownloadAcademicXls = () => {
+    const usn = (currentUser.username || studentInfo.usn || 'STUDENT').toUpperCase();
+    const wb = buildStudentAcademicWorkbook({
+      studentName: currentUser.fullName || studentInfo.name,
+      studentUsn: usn,
+      semester: 5,
+      mentor: assignedMentor,
+      elective: currentUser.electiveCourse || studentInfo.elective || '',
+      attendance,
+      marks,
+      getCourseCredits
+    });
+    downloadWorkbookAsXls(wb, `${usn}_Attendance_And_CIE_Marks.xls`);
+  };
+
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Student Profile Executive Banner */}
@@ -200,6 +216,16 @@ export default function StudentDashboard({ currentUser }) {
             <span className="text-[10px] text-stone-300 uppercase tracking-wider block font-semibold">Faculty Mentor (Official)</span>
             <span className="text-xs font-bold text-white">{assignedMentor}</span>
           </div>
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleDownloadAcademicXls}
+            className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-sm flex items-center space-x-2 transition-colors"
+          >
+            <Download className="w-4 h-4 text-white" />
+            <span>Download Attendance & Marks (.xls)</span>
+          </motion.button>
         </div>
       </motion.div>
 
@@ -300,11 +326,19 @@ export default function StudentDashboard({ currentUser }) {
 
           {/* Subject-Wise Attendance Breakdown */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 card-elevation border border-stone-200 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-3">
               <div>
                 <h3 className="text-base font-bold text-[#111827] tracking-tight">Subject-Wise Attendance Register</h3>
                 <p className="text-xs text-[#4B5563]">Live attendance logs submitted by your course instructors</p>
               </div>
+              <button
+                type="button"
+                onClick={handleDownloadAcademicXls}
+                className="cursor-pointer bg-[#F4EFEA] hover:bg-[#EADBCE] text-[#111827] border border-[#EADBCE] text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center space-x-1.5 transition-colors self-start sm:self-auto"
+              >
+                <Download className="w-3.5 h-3.5 text-[#D95D39]" />
+                <span>Download Attendance & Marks (.xls)</span>
+              </button>
             </div>
 
             {attendance && attendance.courses && attendance.courses.length > 0 ? (
@@ -380,9 +414,19 @@ export default function StudentDashboard({ currentUser }) {
                 SDMCET Autonomous Scheme: 3 IAs (each out of 20) → <strong>Best 2 IAs (out of 40)</strong> + <strong>CTA (out of 10)</strong> = <strong>Total CIE (out of 50)</strong>
               </p>
             </div>
-            <span className="text-xs font-semibold px-3 py-1 rounded-xl bg-[#F4EFEA] text-[#111827] border border-stone-200 self-start sm:self-auto">
-              Strict Integer Grading (No Decimals)
-            </span>
+            <div className="flex items-center flex-wrap gap-2 self-start sm:self-auto">
+              <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#F4EFEA] text-[#111827] border border-stone-200">
+                Strict Integer Grading (No Decimals)
+              </span>
+              <button
+                type="button"
+                onClick={handleDownloadAcademicXls}
+                className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl flex items-center space-x-1.5 transition-colors shadow-2xs"
+              >
+                <Download className="w-3.5 h-3.5 text-white" />
+                <span>Download Attendance & Marks (.xls)</span>
+              </button>
+            </div>
           </div>
 
           {marks && marks.length > 0 ? (

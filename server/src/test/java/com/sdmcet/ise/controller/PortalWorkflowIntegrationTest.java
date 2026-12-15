@@ -70,7 +70,7 @@ public class PortalWorkflowIntegrationTest {
             """;
 
         MvcResult createRes = mockMvc.perform(post("/announcements")
-                        .header("Authorization", "Bearer " + hodToken)
+                        .header("Authorization", "Bearer " + facultyAdToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(noticeJson))
                 .andExpect(status().isOk())
@@ -84,8 +84,54 @@ public class PortalWorkflowIntegrationTest {
                 .andExpect(jsonPath("$[?(@.id==" + id + ")].title", hasItem("IA-2 Timetable Notice")));
 
         mockMvc.perform(delete("/announcements/" + id)
-                        .header("Authorization", "Bearer " + hodToken))
+                        .header("Authorization", "Bearer " + facultyAdToken))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void testHodHasReadOnlyAccessAndCannotModifyRecords() throws Exception {
+        // HOD can still view all academic data
+        mockMvc.perform(get("/attendance/course/22UISC502").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/marks/course/22UISC502").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/feedback/all").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/announcements").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/resources?semester=5").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isOk());
+
+        // HOD is blocked (403 Forbidden) from modifying attendance, marks, notes, announcements, or feedback replies
+        mockMvc.perform(post("/attendance/mark")
+                        .header("Authorization", "Bearer " + hodToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"courseCode\":\"22UISC502\",\"studentRecords\":[{\"usn\":\"2SD24IS001\",\"isPresent\":true}]}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/marks/entry")
+                        .header("Authorization", "Bearer " + hodToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"courseCode\":\"22UISC502\",\"assessmentType\":\"IA1\",\"studentScores\":[{\"usn\":\"2SD24IS001\",\"score\":15}]}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/announcements")
+                        .header("Authorization", "Bearer " + hodToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Blocked\",\"content\":\"HOD cannot post\",\"category\":\"Academic\",\"urgency\":\"Normal\"}"))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/announcements/1").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(delete("/resources/1").header("Authorization", "Bearer " + hodToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/feedback/1/respond")
+                        .header("Authorization", "Bearer " + hodToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"response\":\"HOD test\"}"))
+                .andExpect(status().isForbidden());
     }
 
     @Test

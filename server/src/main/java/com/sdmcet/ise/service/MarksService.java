@@ -25,6 +25,9 @@ public class MarksService {
 
     @Transactional
     public List<CieMark> saveOrUpdateMarks(CieMarkEntryRequest request, User user) {
+        if (user == null || user.getRole() == com.sdmcet.ise.model.Role.ROLE_HOD || "jagadeesh".equalsIgnoreCase(user.getUsername())) {
+            throw new AccessDeniedException("HOD account has read-only oversight access and cannot modify CIE marks.");
+        }
         String cleanCourseCode = request.getCourseCode() != null ? request.getCourseCode().trim().toUpperCase() : "";
         if (!attendanceService.isFacultyAuthorizedForCourse(user, cleanCourseCode)) {
             throw new AccessDeniedException("Regular Faculty can ONLY enter or update CIE marks for their assigned subject(s). HOD has universal access.");

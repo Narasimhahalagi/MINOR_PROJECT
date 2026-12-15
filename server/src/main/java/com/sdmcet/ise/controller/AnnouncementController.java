@@ -31,7 +31,7 @@ public class AnnouncementController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Announcement> createAnnouncement(@Valid @RequestBody AnnouncementRequest request) {
         User user = authService.getCurrentAuthenticatedUser();
         Announcement created = announcementService.createAnnouncement(request, user);
@@ -39,7 +39,7 @@ public class AnnouncementController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Map<String, String>> deleteAnnouncement(@PathVariable Long id) {
         announcementService.deleteAnnouncement(id);
         return ResponseEntity.ok(Map.of("message", "Announcement deleted successfully"));

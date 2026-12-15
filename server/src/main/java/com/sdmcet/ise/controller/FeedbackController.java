@@ -52,7 +52,7 @@ public class FeedbackController {
     }
 
     @PostMapping("/{id}/respond")
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<CourseFeedback> respondFeedback(@PathVariable Long id, @RequestBody Map<String, String> body) {
         String responseText = body.get("response");
         return ResponseEntity.ok(feedbackService.respondToFeedback(id, responseText));

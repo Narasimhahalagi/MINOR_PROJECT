@@ -40,7 +40,7 @@ public class ResourceController {
     }
 
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Resource> uploadResource(
             @RequestParam(value = "file", required = false) MultipartFile file,
             @RequestParam("title") String title,
@@ -92,7 +92,7 @@ public class ResourceController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Map<String, String>> deleteResource(@PathVariable Long id) {
         resourceService.deleteResource(id);
         return ResponseEntity.ok(Map.of("message", "Resource deleted successfully"));

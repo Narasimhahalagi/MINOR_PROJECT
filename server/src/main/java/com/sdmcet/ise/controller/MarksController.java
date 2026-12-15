@@ -23,7 +23,7 @@ public class MarksController {
     private final AuthService authService;
 
     @PostMapping("/entry")
-    @PreAuthorize("hasAnyRole('FACULTY', 'HOD', 'ADMIN')")
+    @PreAuthorize("hasAnyRole('FACULTY', 'ADMIN')")
     public ResponseEntity<Map<String, Object>> saveMarks(@Valid @RequestBody CieMarkEntryRequest request) {
         User user = authService.getCurrentAuthenticatedUser();
         List<CieMark> updated = marksService.saveOrUpdateMarks(request, user);

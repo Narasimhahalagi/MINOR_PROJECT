@@ -34,6 +34,11 @@ import {
 } from 'lucide-react';
 import api, { resolveBackendUrl } from '../services/api';
 import { SAMPLE_STUDENTS, getCourseCredits, getTotalClassesForCourse, isLabMaterial, filterStudyResources } from '../data/sdmcetData';
+import {
+  buildFacultyAttendanceWorkbook,
+  buildFacultyMarksWorkbook,
+  downloadWorkbookAsXls
+} from '../utils/excelExport';
 
 export default function FacultyDashboard({ currentUser, onAnnouncementsChange }) {
   const [activeSection, setActiveSection] = useState('attendance');
@@ -152,6 +157,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
   const [marksState, setMarksState] = useState({});
   const [subMarksState, setSubMarksState] = useState({});
   const [ctaMarksState, setCtaMarksState] = useState({});
+  const [rawCourseMarks, setRawCourseMarks] = useState([]);
   const [existingIaUsns, setExistingIaUsns] = useState({});
   const [dirtyMarksUsns, setDirtyMarksUsns] = useState(() => new Set());
   const [submittingAttendance, setSubmittingAttendance] = useState(false);
@@ -253,6 +259,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
   const loadCourseMarks = async (courseCode, type) => {
     try {
       const marksData = await api.getCourseMarks(courseCode);
+      setRawCourseMarks(Array.isArray(marksData) ? marksData : []);
       const subMap = {};
       const ctaMap = {};
       const simpleMap = {};
@@ -611,6 +618,62 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
     setAttendanceState(updated);
   };
 
+  const handleDownloadAttendanceXls = (courseCode, credits, totalConducted, avgPct, list) => {
+    const cleanCode = (courseCode || selectedCourse || 'COURSE').trim().toUpperCase();
+    const wb = buildFacultyAttendanceWorkbook({
+      courseCode: cleanCode,
+      courseName: getCourseName(cleanCode),
+      credits,
+      totalConducted,
+      averagePct: avgPct,
+      students: list
+    });
+    downloadWorkbookAsXls(wb, `${cleanCode}_Attendance_Register.xls`);
+  };
+
+  const handleDownloadMarksXls = () => {
+    const cleanCode = (marksCourse || defaultCourse || 'COURSE').trim().toUpperCase();
+    const targetCohort = marksStudents.length > 0 ? marksStudents : students;
+    const byUsn = new Map();
+    (rawCourseMarks || []).forEach((m) => {
+      if (m?.studentUsn) byUsn.set(m.studentUsn.trim().toUpperCase(), m);
+    });
+
+    const studentMarksRows = targetCohort.map((st) => {
+      const u = (st.usn || '').trim().toUpperCase();
+      const stored = byUsn.get(u) || {};
+      const sub = subMarksState[u];
+      const liveIaVal = isOneCreditMarksCourse
+        ? marksState[u]
+        : sub
+          ? Math.max((Number(sub.q1a) || 0) + (Number(sub.q1b) || 0), (Number(sub.q2a) || 0) + (Number(sub.q2b) || 0)) +
+            ((Number(sub.q3a) || 0) + (Number(sub.q3b) || 0))
+          : undefined;
+
+      const ia1 = assessmentType === 'IA1' && dirtyMarksUsns.has(u) && liveIaVal !== undefined ? liveIaVal : stored.ia1;
+      const ia2 = assessmentType === 'IA2' && dirtyMarksUsns.has(u) && liveIaVal !== undefined ? liveIaVal : stored.ia2;
+      const ia3 = assessmentType === 'IA3' && dirtyMarksUsns.has(u) && liveIaVal !== undefined ? liveIaVal : stored.ia3;
+      const cta = ctaMarksState[u] !== undefined ? ctaMarksState[u] : stored.cta;
+
+      return {
+        usn: u,
+        fullName: st.fullName || st.name || u,
+        ia1,
+        ia2,
+        ia3,
+        cta
+      };
+    });
+
+    const wb = buildFacultyMarksWorkbook({
+      courseCode: cleanCode,
+      courseName: getCourseName(cleanCode),
+      credits: getCourseCredits(cleanCode),
+      studentMarksRows
+    });
+    downloadWorkbookAsXls(wb, `${cleanCode}_CIE_Marks_Report.xls`);
+  };
+
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Header Executive Banner */}
@@ -627,7 +690,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
             <span>Faculty Management Console</span>
             <span className="text-stone-400">•</span>
             <span className="text-white">
-              {isHOD ? 'HOD Executive Authority (Universal Access)' : isArtiMam ? 'Arti Mam (ADS Faculty Lead)' : isVarshaMam ? 'Varsha Mam (HCI Faculty Lead)' : 'Academic Faculty'}
+              {isHOD ? 'HOD Oversight Console (Read-Only)' : isArtiMam ? 'Arti Mam (ADS Faculty Lead)' : isVarshaMam ? 'Varsha Mam (HCI Faculty Lead)' : 'Academic Faculty'}
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -635,7 +698,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           </h2>
           <p className="text-xs text-stone-300">
             {isHOD 
-              ? 'Universal Administrative Authority: Universal access across all 69 students, all subjects, and all faculty feedback.'
+              ? 'Read-Only Administrative Oversight: View all 69 students, attendance, CIE marks, mentors, materials & all faculty feedback (editing disabled).'
               : `Strict RBAC Active: Access restricted to students enrolled in your assigned curriculum.`}
           </p>
         </div>
@@ -671,11 +734,11 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
       {/* Navigation Sub-Tabs with Framer Motion Pill */}
       <div className="flex space-x-2 border-b border-stone-200 pb-2 overflow-x-auto">
         {[
-          { id: 'attendance', label: '1. Subject Attendance & Overview', icon: Users },
-          { id: 'marks', label: '2. CIE Marks Entry (20 Marks Pattern)', icon: Award },
+          { id: 'attendance', label: isHOD ? '1. Subject Attendance (View)' : '1. Subject Attendance & Overview', icon: Users },
+          { id: 'marks', label: isHOD ? '2. CIE Marks Overview (View)' : '2. CIE Marks Entry (20 Marks Pattern)', icon: Award },
           { id: 'mentors', label: '3. Student Mentor List (69 Students)', icon: ShieldCheck },
-          { id: 'notes', label: '4. Upload Notes & Material', icon: FileUp },
-          { id: 'announcements', label: '5. Post Announcements', icon: Bell },
+          { id: 'notes', label: isHOD ? '4. Notes & Materials (View)' : '4. Upload Notes & Material', icon: FileUp },
+          { id: 'announcements', label: isHOD ? '5. Department Notices (View)' : '5. Post Announcements', icon: Bell },
           { id: 'feedback', label: isHOD ? '6. Student Feedback (All 11 Faculty)' : '6. Student Feedback (My Reviews)', icon: MessageSquare }
         ].map((tab) => {
           const Icon = tab.icon;
@@ -739,7 +802,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                 type="button"
                 onClick={() => setAttendanceViewMode('overview')}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
-                  attendanceViewMode === 'overview'
+                  attendanceViewMode === 'overview' || isHOD
                     ? 'bg-[#D95D39] text-white shadow-xs'
                     : 'text-[#4B5563] hover:text-[#111827]'
                 }`}
@@ -747,18 +810,20 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Student Register & Smart Filters</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setAttendanceViewMode('mark')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
-                  attendanceViewMode === 'mark'
-                    ? 'bg-[#D95D39] text-white shadow-xs'
-                    : 'text-[#4B5563] hover:text-[#111827]'
-                }`}
-              >
-                <CheckSquare className="w-3.5 h-3.5" />
-                <span>Take Daily Attendance</span>
-              </button>
+              {!isHOD && (
+                <button
+                  type="button"
+                  onClick={() => setAttendanceViewMode('mark')}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 ${
+                    attendanceViewMode === 'mark'
+                      ? 'bg-[#D95D39] text-white shadow-xs'
+                      : 'text-[#4B5563] hover:text-[#111827]'
+                  }`}
+                >
+                  <CheckSquare className="w-3.5 h-3.5" />
+                  <span>Take Daily Attendance</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -793,7 +858,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           </div>
 
           {/* SUB-VIEW A: STUDENT ATTENDANCE OVERVIEW + SMART FILTERS */}
-          {attendanceViewMode === 'overview' && (() => {
+          {(attendanceViewMode === 'overview' || isHOD) && (() => {
             const totalConducted = attendanceOverview?.totalSessionsConducted || getTotalClassesForCourse(selectedCourse);
             const courseCredits = attendanceOverview?.credits || getCourseCredits(selectedCourse);
 
@@ -953,52 +1018,62 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                     </div>
                   </div>
 
-                  {/* Preset Filter Chips */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-200/60">
-                    <span className="text-[11px] font-bold text-[#4B5563] mr-1">Quick Presets:</span>
+                  {/* Preset Filter Chips + Excel Attendance Export */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/60">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-bold text-[#4B5563] mr-1">Quick Presets:</span>
+                      <button
+                        type="button"
+                        onClick={() => { setOverviewCondition('all'); }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          overviewCondition === 'all'
+                            ? 'bg-[#111827] text-white shadow-2xs'
+                            : 'bg-white text-[#4B5563] border border-stone-200 hover:bg-stone-100'
+                        }`}
+                      >
+                        All ({overviewList.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setOverviewCondition('<'); setOverviewThreshold(75); }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          overviewCondition === '<' && overviewThreshold === 75
+                            ? 'bg-[#D95D39] text-white shadow-2xs'
+                            : 'bg-white text-[#C84B28] border border-[#EADBCE] hover:bg-[#F4EFEA]'
+                        }`}
+                      >
+                        Shortage &lt; 75% ({shortageCount})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setOverviewCondition('<'); setOverviewThreshold(60); }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          overviewCondition === '<' && overviewThreshold === 60
+                            ? 'bg-[#D95D39] text-white shadow-2xs'
+                            : 'bg-white text-[#C84B28] border border-[#EADBCE] hover:bg-[#F4EFEA]'
+                        }`}
+                      >
+                        Critical Shortage &lt; 60% ({criticalCount})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setOverviewCondition('>'); setOverviewThreshold(85); }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                          overviewCondition === '>' && overviewThreshold === 85
+                            ? 'bg-[#111827] text-white shadow-2xs'
+                            : 'bg-white text-[#4B5563] border border-stone-200 hover:bg-stone-100'
+                        }`}
+                      >
+                        High Attendance &gt; 85%
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => { setOverviewCondition('all'); }}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                        overviewCondition === 'all'
-                          ? 'bg-[#111827] text-white shadow-2xs'
-                          : 'bg-white text-[#4B5563] border border-stone-200 hover:bg-stone-100'
-                      }`}
+                      onClick={() => handleDownloadAttendanceXls(selectedCourse, courseCredits, totalConducted, avgPct, overviewList)}
+                      className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl flex items-center space-x-1.5 transition-colors shadow-2xs"
                     >
-                      All ({overviewList.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setOverviewCondition('<'); setOverviewThreshold(75); }}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                        overviewCondition === '<' && overviewThreshold === 75
-                          ? 'bg-[#D95D39] text-white shadow-2xs'
-                          : 'bg-white text-[#C84B28] border border-[#EADBCE] hover:bg-[#F4EFEA]'
-                      }`}
-                    >
-                      Shortage &lt; 75% ({shortageCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setOverviewCondition('<'); setOverviewThreshold(60); }}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                        overviewCondition === '<' && overviewThreshold === 60
-                          ? 'bg-[#D95D39] text-white shadow-2xs'
-                          : 'bg-white text-[#C84B28] border border-[#EADBCE] hover:bg-[#F4EFEA]'
-                      }`}
-                    >
-                      Critical Shortage &lt; 60% ({criticalCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => { setOverviewCondition('>'); setOverviewThreshold(85); }}
-                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                        overviewCondition === '>' && overviewThreshold === 85
-                          ? 'bg-[#111827] text-white shadow-2xs'
-                          : 'bg-white text-[#4B5563] border border-stone-200 hover:bg-stone-100'
-                      }`}
-                    >
-                      High Attendance &gt; 85%
+                      <Download className="w-3.5 h-3.5 text-white" />
+                      <span>Download Attendance (.xls)</span>
                     </button>
                   </div>
                 </div>
@@ -1095,7 +1170,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           })()}
 
           {/* SUB-VIEW B: TAKE DAILY ATTENDANCE SESSION */}
-          {attendanceViewMode === 'mark' && (
+          {!isHOD && attendanceViewMode === 'mark' && (
             <form onSubmit={handleAttendanceSubmit} className="space-y-6 animate-fade-in">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8F9FA] p-4 rounded-2xl border border-stone-200">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
@@ -1220,7 +1295,9 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           <div className="border-b border-stone-100 pb-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="text-base font-bold text-[#111827] tracking-tight">Continuous Internal Evaluation (CIE) Marks Entry</h3>
+                <h3 className="text-base font-bold text-[#111827] tracking-tight">
+                  {isHOD ? 'Continuous Internal Evaluation (CIE) Marks Overview (Read-Only)' : 'Continuous Internal Evaluation (CIE) Marks Entry'}
+                </h3>
                 <p className="text-xs text-[#4B5563] mt-0.5">
                   {isOneCreditMarksCourse ? (
                     <>1-Credit Course / Lab pattern: <strong>20 direct questions / direct IA score (out of 20)</strong> — no Q1a/Q1b sub-question split.</>
@@ -1229,10 +1306,28 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                   )}
                 </p>
               </div>
-              <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#F4EFEA] text-[#111827] border border-stone-200 self-start sm:self-auto">
-                Strict Integer Round-Off (No Decimals)
-              </span>
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <span className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#F4EFEA] text-[#111827] border border-stone-200">
+                  Strict Integer Round-Off (No Decimals)
+                </span>
+                <button
+                  type="button"
+                  onClick={handleDownloadMarksXls}
+                  className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl flex items-center space-x-1.5 transition-colors shadow-2xs"
+                >
+                  <Download className="w-3.5 h-3.5 text-white" />
+                  <span>Download Marks (.xls)</span>
+                </button>
+              </div>
             </div>
+
+            {isHOD && (
+              <div className="mt-3 p-3.5 rounded-xl bg-[#F4EFEA] border border-[#EADBCE] text-xs text-[#111827] flex items-center justify-between gap-2">
+                <span>
+                  <strong className="text-[#C84B28]">HOD Read-Only Audit Mode:</strong> You can inspect IA-1, IA-2, IA-3, CTA, and Total CIE marks across all department courses and export them to Excel. Editing or locking student marks is restricted to assigned faculty.
+                </span>
+              </div>
+            )}
 
             {/* Question Paper Pattern Rule Explanatory Card */}
             <div className="mt-4 p-4 rounded-2xl bg-[#F8F9FA] border border-stone-200 text-xs space-y-2">
@@ -1315,6 +1410,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
             </div>
 
             {/* MARKS ENTRY TABLE: DIRECT /20 FOR 1-CREDIT COURSES vs QUESTION-WISE FOR 2-4 CREDIT COURSES */}
+            <fieldset disabled={isHOD} className="border-0 p-0 m-0 min-w-0 [&_input:disabled]:bg-stone-100 [&_input:disabled]:text-stone-500 [&_input:disabled]:cursor-not-allowed">
             {assessmentType !== 'CTA' && isOneCreditMarksCourse ? (
               <div className="border border-stone-200 rounded-2xl overflow-hidden divide-y divide-stone-100 max-h-[550px] overflow-y-auto shadow-2xs">
                 <div className="bg-[#F8F9FA] px-5 py-3 text-xs font-bold text-[#4B5563] grid grid-cols-12 sticky top-0 z-10 shadow-2xs items-center">
@@ -1560,19 +1656,22 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                 })}
               </div>
             )}
+            </fieldset>
 
-            <div className="flex justify-end pt-2">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={submittingMarks}
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
-              >
-                <Save className="w-4 h-4 text-white" />
-                <span>{submittingMarks ? `Saving ${assessmentType}...` : `Save & Lock ${assessmentType} Marks`}</span>
-              </motion.button>
-            </div>
+            {!isHOD && (
+              <div className="flex justify-end pt-2">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  disabled={submittingMarks}
+                  className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-3 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
+                >
+                  <Save className="w-4 h-4 text-white" />
+                  <span>{submittingMarks ? `Saving ${assessmentType}...` : `Save & Lock ${assessmentType} Marks`}</span>
+                </motion.button>
+              </div>
+            )}
           </form>
         </motion.div>
       )}
@@ -1812,80 +1911,92 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           className="bg-white rounded-3xl p-6 sm:p-8 card-elevation border border-stone-200 space-y-6"
         >
           <div className="border-b border-stone-100 pb-4">
-            <h3 className="text-base font-bold text-[#111827] tracking-tight">Upload Course Study Materials & Lab Manuals</h3>
-            <p className="text-xs text-[#4B5563]">Share lecture notes, question banks, and solution manuals with students</p>
+            <h3 className="text-base font-bold text-[#111827] tracking-tight">
+              {isHOD ? 'Departmental Study Materials & Lab Manuals (Read-Only)' : 'Upload Course Study Materials & Lab Manuals'}
+            </h3>
+            <p className="text-xs text-[#4B5563]">
+              {isHOD
+                ? 'Inspect and download lecture notes, question banks, and solution manuals shared across department courses'
+                : 'Share lecture notes, question banks, and solution manuals with students'}
+            </p>
           </div>
 
-          <form onSubmit={handleUploadSubmit} className="space-y-4 max-w-2xl">
-            <div>
-              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Material Title</label>
-              <input
-                type="text"
-                value={uploadTitle}
-                onChange={(e) => setUploadTitle(e.target.value)}
-                placeholder="e.g. Advanced Data Structures - Module 3: Splay Trees & Fibonacci Heaps"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {!isHOD ? (
+            <form onSubmit={handleUploadSubmit} className="space-y-4 max-w-2xl">
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Course Code</label>
-                <select
-                  value={uploadCourse}
-                  onChange={(e) => setUploadCourse(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                >
-                  {permittedCourses.map(c => (
-                    <option key={c.code} value={c.code}>{c.code} - {c.name}</option>
-                  ))}
-                </select>
+                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Material Title</label>
+                <input
+                  type="text"
+                  value={uploadTitle}
+                  onChange={(e) => setUploadTitle(e.target.value)}
+                  placeholder="e.g. Advanced Data Structures - Module 3: Splay Trees & Fibonacci Heaps"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1.5">Course Code</label>
+                  <select
+                    value={uploadCourse}
+                    onChange={(e) => setUploadCourse(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  >
+                    {permittedCourses.map(c => (
+                      <option key={c.code} value={c.code}>{c.code} - {c.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1.5">Module / Component</label>
+                  <select
+                    value={uploadModule}
+                    onChange={(e) => setUploadModule(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  >
+                    <option>Module 1</option>
+                    <option>Module 2</option>
+                    <option>Module 3</option>
+                    <option>Module 4</option>
+                    <option>Module 5</option>
+                    <option>Lab Manual</option>
+                    <option>Question Bank</option>
+                  </select>
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Module / Component</label>
-                <select
-                  value={uploadModule}
-                  onChange={(e) => setUploadModule(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                >
-                  <option>Module 1</option>
-                  <option>Module 2</option>
-                  <option>Module 3</option>
-                  <option>Module 4</option>
-                  <option>Module 5</option>
-                  <option>Lab Manual</option>
-                  <option>Question Bank</option>
-                </select>
+                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Attach Document (PDF, PPTX, DOCX) *</label>
+                <input
+                  ref={uploadInputRef}
+                  type="file"
+                  accept=".pdf,.ppt,.pptx,.doc,.docx,.txt"
+                  onChange={(e) => setUploadFile(e.target.files[0] || null)}
+                  className="w-full px-3 py-2 rounded-xl border border-dashed border-stone-300 text-xs text-[#4B5563] focus:outline-none bg-[#F8F9FA]"
+                  required
+                />
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Attach Document (PDF, PPTX, DOCX) *</label>
-              <input
-                ref={uploadInputRef}
-                type="file"
-                accept=".pdf,.ppt,.pptx,.doc,.docx,.txt"
-                onChange={(e) => setUploadFile(e.target.files[0] || null)}
-                className="w-full px-3 py-2 rounded-xl border border-dashed border-stone-300 text-xs text-[#4B5563] focus:outline-none bg-[#F8F9FA]"
-                required
-              />
+              <div className="pt-2">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  disabled={uploadingMaterial}
+                  className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
+                >
+                  <FileUp className="w-4 h-4 text-white" />
+                  <span>{uploadingMaterial ? 'Uploading to Server...' : 'Upload to Student Portal'}</span>
+                </motion.button>
+              </div>
+            </form>
+          ) : (
+            <div className="p-3.5 rounded-xl bg-[#F4EFEA] border border-[#EADBCE] text-xs text-[#111827]">
+              <strong className="text-[#C84B28]">HOD Read-Only Audit Mode:</strong> Uploading or deleting study materials is restricted to subject faculty. You can preview and download all uploaded materials below.
             </div>
-
-            <div className="pt-2">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={uploadingMaterial}
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
-              >
-                <FileUp className="w-4 h-4 text-white" />
-                <span>{uploadingMaterial ? 'Uploading to Server...' : 'Upload to Student Portal'}</span>
-              </motion.button>
-            </div>
-          </form>
+          )}
 
           {/* Repository Materials Listing & Clean Empty State */}
           <div className="pt-6 border-t border-stone-200 space-y-4">
@@ -2032,14 +2143,16 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                         >
                           <Download className="w-3.5 h-3.5" />
                         </a>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteResource(m.id, m.title)}
-                          title="Delete file"
-                          className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        {!isHOD && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteResource(m.id, m.title)}
+                            title="Delete file"
+                            className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 transition-colors"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -2060,77 +2173,89 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
           className="bg-white rounded-3xl p-6 sm:p-8 card-elevation border border-stone-200 space-y-6"
         >
           <div className="border-b border-stone-100 pb-4">
-            <h3 className="text-base font-bold text-[#111827] tracking-tight">Broadcast Departmental Notice</h3>
-            <p className="text-xs text-[#4B5563]">Publish exam notifications, placement updates, and academic deadlines</p>
+            <h3 className="text-base font-bold text-[#111827] tracking-tight">
+              {isHOD ? 'Departmental Notice Board (Read-Only)' : 'Broadcast Departmental Notice'}
+            </h3>
+            <p className="text-xs text-[#4B5563]">
+              {isHOD
+                ? 'Inspect active exam notifications, placement updates, and academic deadlines posted across the department'
+                : 'Publish exam notifications, placement updates, and academic deadlines'}
+            </p>
           </div>
 
-          <form onSubmit={handleAnnouncementSubmit} className="space-y-4 max-w-2xl">
-            <div>
-              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Notice Heading</label>
-              <input
-                type="text"
-                value={noticeTitle}
-                onChange={(e) => setNoticeTitle(e.target.value)}
-                placeholder="e.g. Schedule for Lab CIE-2 Exam & Seating Allotment"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {!isHOD ? (
+            <form onSubmit={handleAnnouncementSubmit} className="space-y-4 max-w-2xl">
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Category</label>
-                <select
-                  value={noticeCategory}
-                  onChange={(e) => setNoticeCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                >
-                  <option>Academic</option>
-                  <option>Examination</option>
-                  <option>Placement</option>
-                  <option>Event</option>
-                </select>
+                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Notice Heading</label>
+                <input
+                  type="text"
+                  value={noticeTitle}
+                  onChange={(e) => setNoticeTitle(e.target.value)}
+                  placeholder="e.g. Schedule for Lab CIE-2 Exam & Seating Allotment"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1.5">Category</label>
+                  <select
+                    value={noticeCategory}
+                    onChange={(e) => setNoticeCategory(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  >
+                    <option>Academic</option>
+                    <option>Examination</option>
+                    <option>Placement</option>
+                    <option>Event</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#111827] mb-1.5">Urgency Level</label>
+                  <select
+                    value={noticeUrgency}
+                    onChange={(e) => setNoticeUrgency(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  >
+                    <option>Normal</option>
+                    <option>High</option>
+                    <option>Urgent</option>
+                  </select>
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Urgency Level</label>
-                <select
-                  value={noticeUrgency}
-                  onChange={(e) => setNoticeUrgency(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                >
-                  <option>Normal</option>
-                  <option>High</option>
-                  <option>Urgent</option>
-                </select>
+                <label className="block text-xs font-semibold text-[#111827] mb-1.5">Detailed Message</label>
+                <textarea
+                  rows={4}
+                  value={noticeContent}
+                  onChange={(e) => setNoticeContent(e.target.value)}
+                  placeholder="Write the comprehensive notification body..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                  required
+                />
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-[#111827] mb-1.5">Detailed Message</label>
-              <textarea
-                rows={4}
-                value={noticeContent}
-                onChange={(e) => setNoticeContent(e.target.value)}
-                placeholder="Write the comprehensive notification body..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
-                required
-              />
+              <div className="pt-2">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  disabled={postingNotice}
+                  className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
+                >
+                  <Send className="w-4 h-4 text-white" />
+                  <span>{postingNotice ? 'Publishing Notice...' : 'Broadcast to Notice Board'}</span>
+                </motion.button>
+              </div>
+            </form>
+          ) : (
+            <div className="p-3.5 rounded-xl bg-[#F4EFEA] border border-[#EADBCE] text-xs text-[#111827]">
+              <strong className="text-[#C84B28]">HOD Read-Only Audit Mode:</strong> Publishing or removing department notices is restricted to faculty members. You can inspect all live notices below.
             </div>
-
-            <div className="pt-2">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={postingNotice}
-                className="bg-[#D95D39] hover:bg-[#C84B28] text-white font-semibold text-xs px-6 py-2.5 rounded-xl transition-all shadow-sm flex items-center space-x-2 disabled:opacity-60"
-              >
-                <Send className="w-4 h-4 text-white" />
-                <span>{postingNotice ? 'Publishing Notice...' : 'Broadcast to Notice Board'}</span>
-              </motion.button>
-            </div>
-          </form>
+          )}
 
           {/* Active Published Notices */}
           <div className="pt-6 border-t border-stone-200 space-y-3">
@@ -2151,14 +2276,16 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                       <h5 className="text-xs font-bold text-[#111827]">{ann.title}</h5>
                       <p className="text-xs text-[#4B5563]">{ann.content}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteAnnouncement(ann.id, ann.title)}
-                      title="Delete announcement"
-                      className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 shrink-0 transition-colors"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    {!isHOD && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteAnnouncement(ann.id, ann.title)}
+                        title="Delete announcement"
+                        className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200 shrink-0 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -2218,10 +2345,12 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
 
                   {fb.facultyResponse ? (
                     <div className="bg-[#F4EFEA] text-[#111827] p-3 rounded-xl border border-[#EADBCE] text-xs">
-                      <span className="font-bold text-[#C84B28] block text-[11px] uppercase tracking-wider mb-0.5">Your Response:</span>
+                      <span className="font-bold text-[#C84B28] block text-[11px] uppercase tracking-wider mb-0.5">
+                        {isHOD ? 'Instructor Response:' : 'Your Response:'}
+                      </span>
                       {fb.facultyResponse}
                     </div>
-                  ) : (
+                  ) : !isHOD ? (
                     <div className="flex items-center space-x-2 pt-1">
                       <input
                         type="text"
@@ -2239,6 +2368,10 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                         Reply
                       </motion.button>
                     </div>
+                  ) : (
+                    <span className="text-[11px] font-medium text-stone-500 italic block pt-1">
+                      Awaiting instructor acknowledgment response (HOD Read-Only View).
+                    </span>
                   )}
                 </div>
               ))
