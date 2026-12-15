@@ -1021,12 +1021,6 @@ export default function PublicShowcase({
                                   {c.code}
                                 </span>
                                 <h4 className="font-semibold text-[#111827] text-xs mt-1">{c.title}</h4>
-                                {c.faculty && (
-                                  <p className="text-[11px] text-[#4B5563] flex items-center space-x-1">
-                                    <span>Instructor:</span>
-                                    <strong className="text-[#111827] font-medium">{c.faculty}</strong>
-                                  </p>
-                                )}
                               </div>
                               <div className="text-right shrink-0">
                                 <span className="bg-[#F4EFEA] text-[#111827] px-2 py-0.5 rounded font-mono font-bold text-[11px] border border-stone-200">
