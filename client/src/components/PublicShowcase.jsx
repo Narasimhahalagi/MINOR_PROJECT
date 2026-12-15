@@ -43,6 +43,7 @@ import {
   COLLEGE_PLACEMENT_STATS,
   ISE_PLACEMENT_OFFERS,
   ISE_PLACED_STUDENTS,
+  ISE_STUDENT_PLACEMENTS,
   PROMINENT_RECRUITERS
 } from '../data/sdmcetData';
 
@@ -64,6 +65,9 @@ export default function PublicShowcase({
   const [poSearch, setPoSearch] = useState('');
   const [placementYearFilter, setPlacementYearFilter] = useState('all');
   const [placementSearch, setPlacementSearch] = useState('');
+  const [studentPlacementSearch, setStudentPlacementSearch] = useState('');
+  const [studentPlacementTypeFilter, setStudentPlacementTypeFilter] = useState('All');
+  const [selectedCompanyFilter, setSelectedCompanyFilter] = useState('all');
 
   const activeAcademicYear = syllabusAcademicYear || localAcademicYear;
   const changeAcademicYear = (yr) => {
@@ -1434,42 +1438,216 @@ export default function PublicShowcase({
                 <div className="pt-6 border-t border-stone-100 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-bold text-[#111827]">Prominent Employers & Tech Recruiters for ISE</h4>
-                      <p className="text-xs text-[#4B5563]">Leading multinational corporations and technology innovators hiring from SDMCET ISE</p>
+                      <h4 className="text-sm font-bold text-[#111827]">Prominent Employers &amp; Tech Recruiters for ISE</h4>
+                      <p className="text-xs text-[#4B5563]">
+                        Campus recruiters and companies from verified ISE student offer &amp; internship letters (click any highlighted company to filter students below)
+                      </p>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#C84B28] bg-[#F4EFEA] border border-[#EADBCE] px-2.5 py-0.5 rounded-lg">
-                      Tier-1 Campus Recruiters
+                    <span className="text-[11px] font-semibold text-[#C84B28] bg-[#F4EFEA] border border-[#EADBCE] px-2.5 py-0.5 rounded-lg self-start sm:self-auto">
+                      {PROMINENT_RECRUITERS.length} Companies • {ISE_STUDENT_PLACEMENTS.length} Verified Selections
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                    {PROMINENT_RECRUITERS.map((comp) => (
-                      <div 
-                        key={comp.name} 
-                        className="p-3.5 rounded-xl bg-[#F8F9FA] border border-stone-200 hover:border-[#D95D39]/30 transition-all flex flex-col justify-between space-y-2"
-                      >
-                        <div className="space-y-1">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md inline-block ${
-                            comp.tier.includes('Super') 
-                              ? 'bg-[#111827] text-white' 
-                              : comp.tier.includes('Dream') 
-                                ? 'bg-[#F4EFEA] text-[#C84B28] border border-[#EADBCE]' 
-                                : 'bg-white text-[#4B5563] border border-stone-200'
-                          }`}>
-                            {comp.tier}
+                    {PROMINENT_RECRUITERS.map((comp) => {
+                      const count = ISE_STUDENT_PLACEMENTS.filter((s) => s.company === comp.name).length || comp.studentCount || 0;
+                      const isSelected = selectedCompanyFilter === comp.name;
+                      return (
+                        <button
+                          key={comp.name}
+                          type="button"
+                          onClick={() => {
+                            if (count > 0) {
+                              setSelectedCompanyFilter(isSelected ? 'all' : comp.name);
+                            }
+                          }}
+                          className={`text-left p-3.5 rounded-xl border transition-all flex flex-col justify-between space-y-2 ${
+                            count > 0 ? 'cursor-pointer' : 'cursor-default'
+                          } ${
+                            isSelected
+                              ? 'bg-[#F4EFEA] border-[#D95D39] ring-2 ring-[#D95D39]/20'
+                              : 'bg-[#F8F9FA] border-stone-200 hover:border-[#D95D39]/30'
+                          }`}
+                        >
+                          <div className="space-y-1.5 w-full">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md inline-block truncate ${
+                                comp.tier.includes('Super')
+                                  ? 'bg-[#111827] text-white'
+                                  : comp.tier.includes('Dream')
+                                    ? 'bg-[#F4EFEA] text-[#C84B28] border border-[#EADBCE]'
+                                    : 'bg-white text-[#4B5563] border border-stone-200'
+                              }`}>
+                                {comp.tier}
+                              </span>
+                              <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                                count > 0
+                                  ? 'bg-[#D95D39] text-white'
+                                  : 'bg-stone-200/70 text-[#4B5563]'
+                              }`}>
+                                {count > 0 ? `${count} ${count === 1 ? 'Student' : 'Students'}` : 'Recruiter'}
+                              </span>
+                            </div>
+                            <h5 className="font-bold text-xs text-[#111827] leading-tight">{comp.name}</h5>
+                          </div>
+                          <span className="text-[10px] text-[#4B5563] border-t border-stone-200/60 pt-1.5 block w-full">
+                            {comp.domain}
                           </span>
-                          <h5 className="font-bold text-xs text-[#111827] leading-tight">{comp.name}</h5>
-                        </div>
-                        <span className="text-[10px] text-[#4B5563] border-t border-stone-200/60 pt-1.5 block">
-                          {comp.domain}
-                        </span>
-                      </div>
-                    ))}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
               </div>
             </div>
+
+            {/* ============================================================ */}
+            {/* 3. VERIFIED PLACED & INTERNED STUDENTS DIRECTORY (FROM PDFS) */}
+            {/* ============================================================ */}
+            {(() => {
+              const totalPlacementsCount = ISE_STUDENT_PLACEMENTS.filter((s) => s.type === 'Placement').length;
+              const totalInternshipsCount = ISE_STUDENT_PLACEMENTS.filter((s) => s.type === 'Internship').length;
+              const filteredStudentsList = ISE_STUDENT_PLACEMENTS.filter((entry) => {
+                const matchesCompany = selectedCompanyFilter === 'all' || entry.company === selectedCompanyFilter;
+                const matchesType = studentPlacementTypeFilter === 'All' || entry.type === studentPlacementTypeFilter;
+                const q = studentPlacementSearch.trim().toLowerCase();
+                const matchesSearch = !q ||
+                  entry.studentName.toLowerCase().includes(q) ||
+                  entry.company.toLowerCase().includes(q) ||
+                  entry.role.toLowerCase().includes(q) ||
+                  entry.type.toLowerCase().includes(q);
+                return matchesCompany && matchesType && matchesSearch;
+              });
+
+              return (
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 card-elevation space-y-5">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-100 pb-5">
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />
+                        <h3 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight">
+                          3. ISE Student Placement &amp; Internship Offer Records
+                        </h3>
+                      </div>
+                      <p className="text-xs text-[#4B5563] mt-1">
+                        Verified student-wise list extracted from official offer &amp; internship letters in the ISE placement archive.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-xl bg-[#F4EFEA] border border-[#EADBCE] text-[#C84B28] text-xs font-bold font-mono">
+                        {ISE_STUDENT_PLACEMENTS.length} Total Offers
+                      </span>
+                      <span className="px-3 py-1 rounded-xl bg-[#F8F9FA] border border-stone-200 text-[#111827] text-xs font-bold font-mono">
+                        {totalPlacementsCount} Placements • {totalInternshipsCount} Internships
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Filters & Search */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="relative w-full sm:w-80">
+                      <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={studentPlacementSearch}
+                        onChange={(e) => setStudentPlacementSearch(e.target.value)}
+                        placeholder="Search student name, company, or role..."
+                        className="w-full pl-9 pr-8 py-2 rounded-xl border border-stone-200 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#D95D39]/20 focus:border-[#D95D39] bg-white shadow-2xs"
+                      />
+                      {studentPlacementSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setStudentPlacementSearch('')}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#111827]"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {[
+                        { id: 'All', label: `All (${ISE_STUDENT_PLACEMENTS.length})` },
+                        { id: 'Placement', label: `Placements (${totalPlacementsCount})` },
+                        { id: 'Internship', label: `Internships (${totalInternshipsCount})` }
+                      ].map((chip) => (
+                        <button
+                          key={chip.id}
+                          type="button"
+                          onClick={() => setStudentPlacementTypeFilter(chip.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                            studentPlacementTypeFilter === chip.id
+                              ? 'bg-[#D95D39] text-white shadow-2xs'
+                              : 'bg-[#F8F9FA] text-[#4B5563] hover:text-[#111827] border border-stone-200'
+                          }`}
+                        >
+                          {chip.label}
+                        </button>
+                      ))}
+
+                      {selectedCompanyFilter !== 'all' && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCompanyFilter('all')}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-white flex items-center space-x-1.5 cursor-pointer"
+                        >
+                          <span>Company: {selectedCompanyFilter}</span>
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Student Placements & Internships Table */}
+                  <div className="border border-stone-200 rounded-2xl overflow-hidden bg-white shadow-2xs">
+                    {filteredStudentsList.length > 0 ? (
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-xs text-left">
+                          <thead className="bg-[#F8F9FA] text-[#4B5563] border-b border-stone-200 text-[11px] font-bold">
+                            <tr>
+                              <th className="px-4 py-3 w-14">#</th>
+                              <th className="px-4 py-3">Student Name</th>
+                              <th className="px-4 py-3">Company</th>
+                              <th className="px-4 py-3">Offer Type</th>
+                              <th className="px-4 py-3">Role / Program</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-stone-100">
+                            {filteredStudentsList.map((entry, idx) => (
+                              <tr key={`${entry.id}-${entry.studentName}-${entry.company}`} className="hover:bg-[#F8F9FA] transition-colors">
+                                <td className="px-4 py-3 font-mono text-stone-400">{idx + 1}</td>
+                                <td className="px-4 py-3 font-bold text-[#111827]">{entry.studentName}</td>
+                                <td className="px-4 py-3 font-semibold text-[#C84B28]">{entry.company}</td>
+                                <td className="px-4 py-3">
+                                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                    entry.type === 'Placement'
+                                      ? 'bg-[#F4EFEA] text-[#C84B28] border border-[#EADBCE]'
+                                      : 'bg-stone-100 text-[#111827] border border-stone-200'
+                                  }`}>
+                                    {entry.type}
+                                  </span>
+                                </td>
+                                <td className="px-4 py-3 text-[#4B5563]">{entry.role}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <div className="py-10 text-center text-xs text-[#4B5563] space-y-1">
+                        <p className="font-semibold text-[#111827]">No matching placed students or internships found</p>
+                        <p className="text-[11px] text-stone-400">Clear your search filter or reset the selected company badge.</p>
+                      </div>
+                    )}
+                    <div className="bg-[#F8F9FA] px-4 py-2.5 border-t border-stone-200 text-[11px] text-[#4B5563] flex items-center justify-between">
+                      <span>Showing {filteredStudentsList.length} of {ISE_STUDENT_PLACEMENTS.length} verified records (24 partner companies)</span>
+                      <span className="font-mono font-semibold text-[#111827]">Source: datas/PLACEMENTS ISE</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
           </motion.div>
         );

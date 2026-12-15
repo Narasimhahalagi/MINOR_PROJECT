@@ -12,6 +12,7 @@ import {
   COLLEGE_PLACEMENT_STATS,
   ISE_PLACEMENT_OFFERS,
   ISE_PLACED_STUDENTS,
+  ISE_STUDENT_PLACEMENTS,
   PROMINENT_RECRUITERS
 } from '../data/sdmcetData';
 
@@ -235,6 +236,7 @@ export const api = {
         collegeStats: COLLEGE_PLACEMENT_STATS,
         iseOffers: ISE_PLACEMENT_OFFERS,
         isePlaced: ISE_PLACED_STUDENTS,
+        studentPlacements: ISE_STUDENT_PLACEMENTS,
         recruiters: PROMINENT_RECRUITERS,
         summary: {
           totalCollegeOffers: 4023,
