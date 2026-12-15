@@ -996,6 +996,213 @@ export const PROMINENT_RECRUITERS = [
   { name: "Wipro Technologies", tier: "IT Services", domain: "Cloud & Cyber Solutions", studentCount: 0 }
 ];
 
+// Department Communities & Academic Committees (extracted from datas/community/)
+export const DEPARTMENT_COMMUNITIES = [
+  {
+    id: "naac",
+    code: "NAAC",
+    name: "NAAC Coordination Committee",
+    subtitle: "National Assessment & Accreditation Council — Dept. of ISE",
+    period: "Departmental Coordinator",
+    description: "Coordinates NAAC institutional accreditation documentation, criteria metrics, quality benchmarks, and departmental AQAR submissions.",
+    members: [
+      {
+        name: "Dr. Rajashekarappa",
+        role: "NAAC Coordinator",
+        category: "Internal Faculty",
+        affiliation: "Department of ISE, SDMCET",
+        portfolio: "NAAC – Coordinator, Dept. of ISE",
+        mobile: "9008291634",
+        email: "rajashekarmb@gmail.com"
+      }
+    ]
+  },
+  {
+    id: "nba",
+    code: "NBA",
+    name: "NBA Accreditation Committee",
+    subtitle: "National Board of Accreditation — Dept. of ISE",
+    period: "Departmental Coordinator",
+    description: "Oversees Outcome-Based Education (OBE) compliance, CO-PO attainment mapping, Self-Assessment Report (SAR) preparation, and NBA accreditation audits.",
+    members: [
+      {
+        name: "Prof. Arati S. Nayak",
+        role: "NBA Coordinator",
+        category: "Internal Faculty",
+        affiliation: "Department of ISE, SDMCET",
+        portfolio: "NBA – Coordinator, Dept. of ISE",
+        mobile: "9886197841",
+        email: "aratinayak252015@gmail.com"
+      }
+    ]
+  },
+  {
+    id: "dugc",
+    code: "DUGC",
+    name: "Departmental Undergraduate Committee (DUGC)",
+    subtitle: "UG Academic Governance & Curriculum Review — Dept. of ISE",
+    period: "Department Committee",
+    description: "Governs undergraduate curriculum delivery, CIE/attendance monitoring, academic regulations, student mentoring escalation, and course-level quality decisions.",
+    members: [
+      {
+        name: "Dr. J. D. Pujari",
+        role: "Chairperson",
+        category: "Internal Faculty",
+        affiliation: "Professor & Head, Dept. of ISE, SDMCET",
+        portfolio: "HoD & Chairperson",
+        mobile: "9480750607",
+        email: "hodise@sdmcet.ac.in"
+      },
+      {
+        name: "Dr. Pushpalatha S. Nikkam",
+        role: "Member Secretary",
+        category: "Internal Faculty",
+        affiliation: "Assistant Professor, Dept. of ISE, SDMCET",
+        portfolio: "DUGC / BoS Member Secretary",
+        mobile: "9880551722",
+        email: "geetasrikant@gmail.com"
+      },
+      {
+        name: "Dr. Rajashekarappa",
+        role: "Member",
+        category: "Internal Faculty",
+        affiliation: "Assistant Professor, Dept. of ISE, SDMCET",
+        portfolio: "Faculty Member",
+        mobile: "9008291634",
+        email: "rajashekarmb@gmail.com"
+      },
+      {
+        name: "Ms. Pratibha A. Nadiger",
+        role: "Member",
+        category: "Internal Faculty",
+        affiliation: "Assistant Professor, Dept. of ISE, SDMCET",
+        portfolio: "Faculty Member",
+        mobile: "9164717490",
+        email: "pratibha@sdmcet.ac.in"
+      }
+    ]
+  },
+  {
+    id: "boe",
+    code: "BOE",
+    name: "Board of Examiners (BOE) — UG Program",
+    subtitle: "List of Members of Board of Examiners (2024–25)",
+    period: "10-12-2025",
+    description: "Internal and external academic examiners supervising question paper moderation, evaluation standards, and end-semester examination governance for ISE UG courses.",
+    members: [
+      {
+        name: "Dr. Jagadeesh D. Pujari",
+        role: "Chairman",
+        category: "Internal Member",
+        affiliation: "Dept. of ISE, SDMCET, Dharwad",
+        portfolio: "Professor & Chairman",
+        mobile: "9480750607",
+        email: "jaggudp@gmail.com"
+      },
+      {
+        name: "Dr. Anita Dixit",
+        role: "IQAC Member Secretary",
+        category: "Internal Member",
+        affiliation: "Dept. of ISE, SDMCET, Dharwad",
+        portfolio: "Assistant Professor – IQAC Member Secretary",
+        mobile: "9972008964",
+        email: "anitadixit@sdmcet.ac.in"
+      },
+      {
+        name: "Dr. Pushpalatha S. N.",
+        role: "Member",
+        category: "Internal Member",
+        affiliation: "Dept. of ISE, SDMCET, Dharwad",
+        portfolio: "Assistant Professor – Member",
+        mobile: "9880551722",
+        email: "geetasrikant@gmail.com"
+      },
+      {
+        name: "Ms. Arati Nayak",
+        role: "Member",
+        category: "Internal Member",
+        affiliation: "Dept. of ISE, SDMCET, Dharwad",
+        portfolio: "Assistant Professor – Member",
+        mobile: "9886197841",
+        email: "aratinayak252015@gmail.com"
+      },
+      {
+        name: "Dr. Padmashree Desai",
+        role: "External Member",
+        category: "External Member",
+        affiliation: "School of Computer Science, KLE Technological University, Hubballi",
+        portfolio: "Professor",
+        mobile: "9449805119",
+        email: "padmashri@kletech.ac.in"
+      },
+      {
+        name: "Dr. Rajesh Yakkundimath",
+        role: "External Member",
+        category: "External Member",
+        affiliation: "Dept. of CSE, KLE Institute of Technology, Hubballi-580027",
+        portfolio: "Professor & Head",
+        mobile: "9481126276",
+        email: "rajeshmath@gmail.com"
+      }
+    ]
+  },
+  {
+    id: "iqac",
+    code: "IQAC",
+    name: "IQAC & External Academic Audit Committee",
+    subtitle: "Internal Quality Assurance Cell & Academic Audit Team",
+    period: "Audit Date: 05-09-2026",
+    description: "Conducts internal quality assurance monitoring, strategic plan tracking, and peer external academic audits for the Department of ISE.",
+    members: [
+      {
+        name: "Dr. Jagadeesh Pujari",
+        role: "Chairperson – Internal",
+        category: "Internal Member",
+        affiliation: "SDMCET, Dharwad",
+        portfolio: "HoD",
+        mobile: "9480750607",
+        email: "hodise@sdmcet.ac.in"
+      },
+      {
+        name: "Dr. Anita Dixit",
+        role: "Member – Internal",
+        category: "Internal Member",
+        affiliation: "SDMCET, Dharwad",
+        portfolio: "IQAC Coordinator",
+        mobile: "9972008964",
+        email: "anitadixit@sdmcet.ac.in"
+      },
+      {
+        name: "Dr. Pushpalatha S. Nikkam",
+        role: "Member – Internal",
+        category: "Internal Member",
+        affiliation: "SDMCET, Dharwad",
+        portfolio: "DUGC / BoS Member Secretary",
+        mobile: "9880551722",
+        email: "geetasrikant@gmail.com"
+      },
+      {
+        name: "Dr. Sachidananda Joshi",
+        role: "Member – Internal",
+        category: "Internal Member",
+        affiliation: "SDMCET, Dharwad",
+        portfolio: "Strategic Plan Coordinator",
+        mobile: "9880417014",
+        email: "sachinjoshi@sdmcet.ac.in"
+      },
+      {
+        name: "Dr. Tamal Das",
+        role: "External Auditor",
+        category: "External Auditor",
+        affiliation: "Dept. of CSE, IIT Dharwad",
+        portfolio: "Assistant Professor",
+        mobile: "9930035716",
+        email: "tamal@iitdh.ac.in"
+      }
+    ]
+  }
+];
+
 /** Identify whether an uploaded resource is a lab manual rather than lecture notes. */
 export function isLabMaterial(resource) {
   if (!resource) return false;

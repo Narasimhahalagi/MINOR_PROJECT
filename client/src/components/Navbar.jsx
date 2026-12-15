@@ -12,7 +12,8 @@ import {
   Briefcase,
   ChevronDown,
   Calendar,
-  Check
+  Check,
+  ShieldCheck
 } from 'lucide-react';
 import { DEPARTMENT_INFO, SYLLABUS_PDF_ARCHIVE } from '../data/sdmcetData';
 
@@ -34,7 +35,8 @@ export default function Navbar({
     { id: 'peos-pos', label: 'PEOs & POs', icon: Award },
     { id: 'faculty', label: 'Faculty Directory', icon: Users },
     { id: 'syllabus', label: 'Syllabus & Timetable', icon: BookOpen },
-    { id: 'placements', label: 'Placements', icon: Briefcase }
+    { id: 'placements', label: 'Placements', icon: Briefcase },
+    { id: 'communities', label: 'Communities', icon: ShieldCheck }
   ];
 
   const handleSelect = (id) => {
@@ -141,7 +143,7 @@ export default function Navbar({
                 setHoveredTab(null);
                 setSyllabusMenuOpen(false);
               }}
-              className="flex flex-wrap md:flex-nowrap gap-1.5 sm:space-x-2.5 overflow-visible py-2.5 items-center"
+              className="flex flex-wrap lg:flex-nowrap gap-1.5 sm:gap-2 overflow-visible py-2.5 items-center"
             >
               {navItems.map((item) => {
                 const Icon = item.icon;
