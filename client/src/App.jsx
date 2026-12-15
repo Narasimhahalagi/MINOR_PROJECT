@@ -12,6 +12,7 @@ import { Lock, ArrowLeft } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [syllabusAcademicYear, setSyllabusAcademicYear] = useState('2026-27');
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [announcements, setAnnouncements] = useState([]);
@@ -42,6 +43,14 @@ export default function App() {
   const handleTabChange = (nextTab) => {
     scrollToTop();
     setActiveTab(nextTab);
+  };
+
+  const handleSelectSyllabusYear = (academicYear) => {
+    if (academicYear) {
+      setSyllabusAcademicYear(academicYear);
+    }
+    scrollToTop();
+    setActiveTab('syllabus');
   };
 
   useEffect(() => {
@@ -113,6 +122,8 @@ export default function App() {
             currentUser={currentUser}
             onOpenLogin={() => setIsLoginOpen(true)}
             onLogout={handleLogout}
+            syllabusAcademicYear={syllabusAcademicYear}
+            onSelectSyllabusYear={handleSelectSyllabusYear}
           />
         </>
       )}
@@ -174,6 +185,8 @@ export default function App() {
                 setActiveTab={handleTabChange}
                 onOpenLogin={() => setIsLoginOpen(true)}
                 announcements={announcements}
+                syllabusAcademicYear={syllabusAcademicYear}
+                onSelectSyllabusYear={handleSelectSyllabusYear}
               />
             </motion.div>
           )}

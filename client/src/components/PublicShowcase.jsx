@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Building2, 
@@ -28,7 +28,6 @@ import {
   TrendingUp,
   BarChart3,
   ExternalLink,
-  FileText,
   Calendar
 } from 'lucide-react';
 import { resolveBackendUrl } from '../services/api';
@@ -48,32 +47,29 @@ import {
   PROMINENT_RECRUITERS
 } from '../data/sdmcetData';
 
-export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, announcements = [] }) {
+export default function PublicShowcase({
+  activeTab,
+  setActiveTab,
+  onOpenLogin,
+  announcements = [],
+  syllabusAcademicYear,
+  onSelectSyllabusYear
+}) {
   const [facultySearch, setFacultySearch] = useState('');
   const [facultyRoleFilter, setFacultyRoleFilter] = useState('All');
   const [selectedFaculty, setSelectedFaculty] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(null);
   const [syllabusYear, setSyllabusYear] = useState('III Year (Sem 5 & 6)');
-  const [showSyllabusModal, setShowSyllabusModal] = useState(false);
-  const [modalAcademicYear, setModalAcademicYear] = useState('2026-27');
-  const [modalStudyYear, setModalStudyYear] = useState('III Year (Sem 5 & 6)');
+  const [localAcademicYear, setLocalAcademicYear] = useState('2026-27');
   const [poFilter, setPoFilter] = useState('all');
   const [poSearch, setPoSearch] = useState('');
   const [placementYearFilter, setPlacementYearFilter] = useState('all');
   const [placementSearch, setPlacementSearch] = useState('');
 
-  useEffect(() => {
-    if (!showSyllabusModal) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setShowSyllabusModal(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [showSyllabusModal]);
-
-  const openSyllabusModal = (initialStudyYear) => {
-    if (initialStudyYear) setModalStudyYear(initialStudyYear);
-    setShowSyllabusModal(true);
+  const activeAcademicYear = syllabusAcademicYear || localAcademicYear;
+  const changeAcademicYear = (yr) => {
+    setLocalAcademicYear(yr);
+    if (onSelectSyllabusYear) onSelectSyllabusYear(yr);
   };
 
   // Copy email helper
@@ -900,11 +896,33 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
           transition={{ duration: 0.45 }}
           className="space-y-8"
         >
-          <div className="border-b border-stone-200 pb-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">Curriculum, Syllabus & Timetables</h2>
-            <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
-              Autonomous Credit Framework under VTU Belagavi for B.E. Information Science & Engineering (2026-27 Scheme)
-            </p>
+          <div className="border-b border-stone-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">Curriculum, Syllabus & Timetables</h2>
+              <p className="text-xs sm:text-sm text-[#4B5563] mt-1">
+                Autonomous Credit Framework under VTU Belagavi for B.E. Information Science & Engineering ({activeAcademicYear} Scheme)
+              </p>
+            </div>
+            <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1 rounded-xl border border-stone-200 self-start sm:self-auto">
+              <Calendar className="w-3.5 h-3.5 text-[#D95D39] ml-2 mr-1" />
+              {SYLLABUS_PDF_ARCHIVE.map((batch) => {
+                const selected = activeAcademicYear === batch.academicYear;
+                return (
+                  <button
+                    key={batch.academicYear}
+                    type="button"
+                    onClick={() => changeAcademicYear(batch.academicYear)}
+                    className={`cursor-pointer px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      selected
+                        ? 'bg-[#111827] text-white shadow-2xs'
+                        : 'text-[#4B5563] hover:text-[#111827]'
+                    }`}
+                  >
+                    {batch.academicYear}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Timetables Download Strip */}
@@ -960,23 +978,45 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
           {/* Selected Year Syllabus Content */}
           {(() => {
             const currentYear = SYLLABUS_DATA.years.find(y => y.year === syllabusYear) || SYLLABUS_DATA.years[2];
+            const activeBatch = SYLLABUS_PDF_ARCHIVE.find(b => b.academicYear === activeAcademicYear) || SYLLABUS_PDF_ARCHIVE[2];
+            const activeDoc = activeBatch.years.find(y => y.year === currentYear.year) || activeBatch.years[2];
             return (
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 card-elevation">
-                  <div>
-                    <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">{currentYear.year} Autonomous Scheme</span>
-                    <p className="text-[11px] text-[#4B5563] mt-0.5">Browse & view official 2024-25, 2025-26, and 2026-27 syllabus PDFs across all 4 years</p>
+                <div className="rounded-2xl border border-stone-200 overflow-hidden bg-white card-elevation">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 border-b border-stone-200">
+                    <div>
+                      <span className="text-xs font-bold text-[#D95D39] uppercase tracking-wider">{activeBatch.tag} • {activeDoc.shortYear}</span>
+                      <h3 className="text-sm sm:text-base font-bold text-[#111827] mt-0.5">{activeDoc.title}</h3>
+                      <p className="text-[11px] text-[#4B5563] mt-0.5">Credit distribution, course outcomes, and official curriculum syllabus PDF</p>
+                    </div>
+                    <div className="flex items-center flex-wrap gap-2 self-start sm:self-auto">
+                      <a
+                        href={activeDoc.pdfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3.5 py-2 rounded-xl border border-stone-200 bg-[#F8F9FA] hover:bg-[#F4EFEA] text-[#111827] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-[#D95D39]" />
+                        <span>Open New Tab</span>
+                      </a>
+                      <motion.a
+                        href={activeDoc.pdfUrl}
+                        download={activeDoc.fileName}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center justify-center space-x-2 shadow-xs transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5 text-white" />
+                        <span>Download {activeBatch.academicYear} PDF</span>
+                      </motion.a>
+                    </div>
                   </div>
-                  <motion.button
-                    type="button"
-                    onClick={() => openSyllabusModal(currentYear.year)}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="cursor-pointer bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 shadow-xs transition-colors self-start sm:self-auto"
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-white" />
-                    <span>View Syllabus PDFs (2024–26)</span>
-                  </motion.button>
+                  <iframe
+                    key={activeDoc.pdfUrl}
+                    title={activeDoc.title}
+                    src={activeDoc.pdfUrl}
+                    className="w-full h-[540px] bg-[#F8F9FA]"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1452,154 +1492,6 @@ export default function PublicShowcase({ activeTab, setActiveTab, onOpenLogin, a
           </motion.div>
         );
       })()}
-
-      {/* Syllabus Multi-Year PDF Popup Window (2024-25, 2025-26, 2026-27) */}
-      <AnimatePresence>
-        {showSyllabusModal && (() => {
-          const activeBatch = SYLLABUS_PDF_ARCHIVE.find(b => b.academicYear === modalAcademicYear) || SYLLABUS_PDF_ARCHIVE[2];
-          const activeDoc = activeBatch.years.find(y => y.year === modalStudyYear) || activeBatch.years[0];
-          return (
-            <div
-              onClick={() => setShowSyllabusModal(false)}
-              className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: 12 }}
-                onClick={(e) => e.stopPropagation()}
-                role="dialog"
-                aria-modal="true"
-                aria-label="ISE Department Syllabus Archive"
-                className="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-stone-200 flex flex-col"
-              >
-                {/* Header */}
-                <div className="bg-[#111827] text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-4 border-b border-stone-800 shrink-0">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                      <BookOpen className="w-5 h-5 text-[#D95D39]" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-bold text-[#D95D39] uppercase tracking-wider block">
-                        SDMCET ISE Official Curriculum Archive
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold text-white leading-tight">
-                        Syllabus Books (2024–25, 2025–26 & 2026–27)
-                      </h3>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label="Close syllabus popup"
-                    onClick={() => setShowSyllabusModal(false)}
-                    className="cursor-pointer text-stone-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition-colors shrink-0"
-                  >
-                    <X className="w-5 h-5 pointer-events-none" />
-                  </button>
-                </div>
-
-                {/* Body */}
-                <div className="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
-                  {/* Academic Year Buttons (2024-25, 2025-26, 2026-27) */}
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
-                      <Calendar className="w-3.5 h-3.5 text-[#D95D39]" />
-                      <span>1. Select Academic Year</span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {SYLLABUS_PDF_ARCHIVE.map((batch) => {
-                        const selected = modalAcademicYear === batch.academicYear;
-                        return (
-                          <button
-                            key={batch.academicYear}
-                            type="button"
-                            onClick={() => setModalAcademicYear(batch.academicYear)}
-                            className={`cursor-pointer px-3 py-2.5 rounded-xl border text-left transition-all ${
-                              selected
-                                ? 'bg-[#D95D39] border-[#D95D39] text-white shadow-sm'
-                                : 'bg-[#F8F9FA] border-stone-200 text-[#111827] hover:border-[#D95D39]/50 hover:bg-[#F4EFEA]'
-                            }`}
-                          >
-                            <div className="text-xs sm:text-sm font-extrabold">{batch.academicYear}</div>
-                            <div className={`text-[10px] sm:text-[11px] font-medium ${selected ? 'text-white/90' : 'text-[#4B5563]'}`}>
-                              I – IV Year PDFs
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Study Year Selector (I, II, III, IV Year) */}
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
-                      <FileText className="w-3.5 h-3.5 text-[#D95D39]" />
-                      <span>2. Select B.E. Study Year ({activeBatch.academicYear})</span>
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {activeBatch.years.map((item) => {
-                        const selected = activeDoc.year === item.year;
-                        return (
-                          <button
-                            key={item.pdfUrl}
-                            type="button"
-                            onClick={() => setModalStudyYear(item.year)}
-                            className={`cursor-pointer px-3 py-2 rounded-xl border text-xs font-semibold transition-all text-center ${
-                              selected
-                                ? 'bg-[#111827] border-[#111827] text-white shadow-xs'
-                                : 'bg-white border-stone-200 text-[#4B5563] hover:text-[#111827] hover:bg-[#F8F9FA]'
-                            }`}
-                          >
-                            {item.shortYear}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Selected PDF Action Strip & Live Embedded Viewer */}
-                  <div className="rounded-2xl border border-stone-200 overflow-hidden bg-[#F8F9FA]">
-                    <div className="px-4 py-3 bg-white border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                      <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#D95D39] font-bold">
-                          {activeBatch.tag} • {activeDoc.shortYear}
-                        </span>
-                        <h4 className="text-xs sm:text-sm font-bold text-[#111827]">{activeDoc.title}</h4>
-                      </div>
-                      <div className="flex items-center flex-wrap gap-2">
-                        <a
-                          href={activeDoc.pdfUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-3 py-1.5 rounded-lg border border-stone-200 bg-[#F8F9FA] hover:bg-[#F4EFEA] text-[#111827] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5 text-[#D95D39]" />
-                          <span>Open New Tab</span>
-                        </a>
-                        <a
-                          href={activeDoc.pdfUrl}
-                          download={activeDoc.fileName}
-                          className="px-3.5 py-1.5 rounded-lg bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold flex items-center space-x-1.5 transition-colors shadow-2xs"
-                        >
-                          <Download className="w-3.5 h-3.5 text-white" />
-                          <span>Download PDF</span>
-                        </a>
-                      </div>
-                    </div>
-
-                    <iframe
-                      key={activeDoc.pdfUrl}
-                      title={activeDoc.title}
-                      src={activeDoc.pdfUrl}
-                      className="w-full h-[46vh] min-h-[320px] bg-white"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          );
-        })()}
-      </AnimatePresence>
 
     </div>
   );
