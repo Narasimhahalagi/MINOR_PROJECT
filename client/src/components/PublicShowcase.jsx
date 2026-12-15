@@ -12,7 +12,6 @@ import {
   Clock, 
   CheckCircle2, 
   ChevronRight, 
-  ChevronDown,
   Search, 
   Briefcase, 
   GraduationCap, 
@@ -28,7 +27,6 @@ import {
   MapPin,
   TrendingUp,
   BarChart3,
-  ExternalLink,
   Calendar
 } from 'lucide-react';
 import { resolveBackendUrl } from '../services/api';
@@ -39,7 +37,7 @@ import {
   POS, 
   PSOS, 
   REAL_FACULTY, 
-  SYLLABUS_DATA,
+  SYLLABUS_DATA_BY_YEAR,
   SYLLABUS_PDF_ARCHIVE,
   TIMETABLES,
   COLLEGE_PLACEMENT_STATS,
@@ -62,7 +60,6 @@ export default function PublicShowcase({
   const [copiedEmail, setCopiedEmail] = useState(null);
   const [syllabusYear, setSyllabusYear] = useState('III Year (Sem 5 & 6)');
   const [localAcademicYear, setLocalAcademicYear] = useState('2026-27');
-  const [cardYearMenuOpen, setCardYearMenuOpen] = useState(false);
   const [poFilter, setPoFilter] = useState('all');
   const [poSearch, setPoSearch] = useState('');
   const [placementYearFilter, setPlacementYearFilter] = useState('all');
@@ -953,164 +950,98 @@ export default function PublicShowcase({
           </div>
 
           {/* Year Switcher (Framer Motion Pill) */}
-          <div className="flex space-x-2 border-b border-stone-200 pb-2 overflow-x-auto">
-            {SYLLABUS_DATA.years.map((y) => {
-              const isActive = syllabusYear === y.year;
-              return (
-                <button
-                  key={y.year}
-                  onClick={() => setSyllabusYear(y.year)}
-                  className={`relative px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
-                    isActive ? 'text-white' : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F4EFEA]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeSyllabusYearPill"
-                      className="absolute inset-0 bg-[#D95D39] rounded-xl shadow-xs"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{y.year}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Selected Year Syllabus Content */}
           {(() => {
-            const currentYear = SYLLABUS_DATA.years.find(y => y.year === syllabusYear) || SYLLABUS_DATA.years[2];
-            const activeBatch = SYLLABUS_PDF_ARCHIVE.find(b => b.academicYear === activeAcademicYear) || SYLLABUS_PDF_ARCHIVE[2];
-            const activeDoc = activeBatch.years.find(y => y.year === currentYear.year) || activeBatch.years[2];
+            const activeScheme = SYLLABUS_DATA_BY_YEAR[activeAcademicYear] || SYLLABUS_DATA_BY_YEAR["2026-27"];
+            const currentYear = activeScheme.years.find(y => y.year === syllabusYear) || activeScheme.years[2];
             return (
-              <div className="space-y-6">
-                <div className="rounded-2xl border border-stone-200 bg-white card-elevation">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 border-b border-stone-200">
-                    <div>
-                      <span className="text-xs font-bold text-[#D95D39] uppercase tracking-wider">{activeBatch.tag} • {activeDoc.shortYear}</span>
-                      <h3 className="text-sm sm:text-base font-bold text-[#111827] mt-0.5">{activeDoc.title}</h3>
-                      <p className="text-[11px] text-[#4B5563] mt-0.5">Hover or click Syllabus Year below to switch between 2024–25, 2025–26, and 2026–27 schemes</p>
-                    </div>
-                    <div className="flex items-center flex-wrap gap-2 self-start sm:self-auto">
-                      {/* Hover & Click Syllabus Year Dropdown Button inside Syllabus Section */}
-                      <div
-                        className="relative group/cardyear"
-                        onMouseEnter={() => setCardYearMenuOpen(true)}
-                        onMouseLeave={() => setCardYearMenuOpen(false)}
+              <>
+                <div className="flex space-x-2 border-b border-stone-200 pb-2 overflow-x-auto">
+                  {activeScheme.years.map((y) => {
+                    const isActive = syllabusYear === y.year;
+                    return (
+                      <button
+                        key={y.year}
+                        onClick={() => setSyllabusYear(y.year)}
+                        className={`relative px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                          isActive ? 'text-white' : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F4EFEA]'
+                        }`}
                       >
-                        <button
-                          type="button"
-                          onClick={() => setCardYearMenuOpen((prev) => !prev)}
-                          aria-haspopup="menu"
-                          aria-expanded={cardYearMenuOpen}
-                          className="cursor-pointer px-3.5 py-2 rounded-xl border border-stone-200 bg-[#F8F9FA] hover:bg-[#F4EFEA] text-[#111827] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
-                        >
-                          <Calendar className="w-3.5 h-3.5 text-[#D95D39]" />
-                          <span>Syllabus: {activeBatch.academicYear}</span>
-                          <ChevronDown className={`w-3.5 h-3.5 text-[#4B5563] transition-transform group-hover/cardyear:rotate-180 ${cardYearMenuOpen ? 'rotate-180' : ''}`} />
-                        </button>
-                        <div
-                          role="menu"
-                          aria-label="Card Syllabus Academic Years"
-                          className={`absolute right-0 sm:left-0 top-full pt-1.5 z-40 min-w-[215px] transition-all duration-150 ${
-                            cardYearMenuOpen
-                              ? 'opacity-100 visible translate-y-0 pointer-events-auto'
-                              : 'opacity-0 invisible -translate-y-1 pointer-events-none group-hover/cardyear:opacity-100 group-hover/cardyear:visible group-hover/cardyear:translate-y-0 group-hover/cardyear:pointer-events-auto'
-                          }`}
-                        >
-                          <div className="bg-white rounded-2xl border border-stone-200 shadow-xl p-1.5 space-y-1">
-                            {SYLLABUS_PDF_ARCHIVE.map((batch) => {
-                              const isSel = activeAcademicYear === batch.academicYear;
-                              return (
-                                <button
-                                  key={batch.academicYear}
-                                  type="button"
-                                  role="menuitem"
-                                  onClick={() => {
-                                    changeAcademicYear(batch.academicYear);
-                                    setCardYearMenuOpen(false);
-                                  }}
-                                  className={`w-full cursor-pointer text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs font-semibold transition-colors ${
-                                    isSel
-                                      ? 'bg-[#FCECE8] text-[#C84B28]'
-                                      : 'text-[#111827] hover:bg-[#F8F9FA]'
-                                  }`}
-                                >
-                                  <span>{batch.label}</span>
-                                  {isSel && <Check className="w-3.5 h-3.5 text-[#D95D39]" />}
-                                </button>
-                              );
-                            })}
-                          </div>
+                        {isActive && (
+                          <motion.div
+                            layoutId="activeSyllabusYearPill"
+                            className="absolute inset-0 bg-[#D95D39] rounded-xl shadow-xs"
+                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                          />
+                        )}
+                        <span className="relative z-10">{y.year}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Selected Year Syllabus Content */}
+                <div className="space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 card-elevation">
+                    <div>
+                      <span className="text-xs font-bold text-[#111827] uppercase tracking-wider">
+                        {currentYear.year} • {activeAcademicYear} Autonomous Scheme
+                      </span>
+                      <p className="text-[11px] text-[#4B5563] mt-0.5">
+                        Credit distribution, course outcomes, and official curriculum reference
+                      </p>
+                    </div>
+                    <motion.a
+                      href={currentYear.pdfLink}
+                      download={currentYear.fileName}
+                      target="_blank"
+                      rel="noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center justify-center space-x-2 shadow-xs transition-colors self-start sm:self-auto"
+                    >
+                      <Download className="w-3.5 h-3.5 text-white" />
+                      <span>Download {activeAcademicYear} Syllabus PDF</span>
+                    </motion.a>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {currentYear.semesters.map((sem) => (
+                      <div key={sem.sem} className="bg-white rounded-2xl border border-stone-200 overflow-hidden card-elevation">
+                        <div className="bg-[#111827] text-white px-5 py-3 font-bold text-xs uppercase tracking-wider flex items-center justify-between border-b border-stone-800">
+                          <span>{sem.sem}</span>
+                          <span className="text-[11px] text-stone-300 font-mono font-bold">
+                            {sem.totalCredits ? `${sem.totalCredits} Credits • ` : ''}SDMCET B.E. ISE
+                          </span>
+                        </div>
+                        <div className="divide-y divide-stone-100">
+                          {sem.courses.map((c) => (
+                            <div key={c.code} className="p-4 hover:bg-[#F8F9FA] transition-colors flex items-center justify-between gap-3 text-xs">
+                              <div className="space-y-1">
+                                <span className="font-mono font-bold text-[#111827] text-[11px] bg-[#F4EFEA] px-2 py-0.5 rounded border border-stone-200">
+                                  {c.code}
+                                </span>
+                                <h4 className="font-semibold text-[#111827] text-xs mt-1">{c.title}</h4>
+                                {c.faculty && (
+                                  <p className="text-[11px] text-[#4B5563] flex items-center space-x-1">
+                                    <span>Instructor:</span>
+                                    <strong className="text-[#111827] font-medium">{c.faculty}</strong>
+                                  </p>
+                                )}
+                              </div>
+                              <div className="text-right shrink-0">
+                                <span className="bg-[#F4EFEA] text-[#111827] px-2 py-0.5 rounded font-mono font-bold text-[11px] border border-stone-200">
+                                  {c.credits === 'Audit' ? 'Audit' : `${c.credits} Credits`}
+                                </span>
+                                <div className="text-[10px] text-stone-400 mt-1">{c.type}</div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
-
-                      <a
-                        href={activeDoc.pdfUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-3.5 py-2 rounded-xl border border-stone-200 bg-[#F8F9FA] hover:bg-[#F4EFEA] text-[#111827] text-xs font-semibold flex items-center space-x-1.5 transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5 text-[#D95D39]" />
-                        <span>Open New Tab</span>
-                      </a>
-                      <motion.a
-                        href={activeDoc.pdfUrl}
-                        download={activeDoc.fileName}
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className="bg-[#D95D39] hover:bg-[#C84B28] text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center justify-center space-x-2 shadow-xs transition-colors"
-                      >
-                        <Download className="w-3.5 h-3.5 text-white" />
-                        <span>Download {activeBatch.academicYear} PDF</span>
-                      </motion.a>
-                    </div>
-                  </div>
-                  <div className="rounded-b-2xl overflow-hidden">
-                    <iframe
-                      key={activeDoc.pdfUrl}
-                      title={activeDoc.title}
-                      src={activeDoc.pdfUrl}
-                      className="w-full h-[540px] bg-[#F8F9FA]"
-                    />
+                    ))}
                   </div>
                 </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {currentYear.semesters.map((sem) => (
-                    <div key={sem.sem} className="bg-white rounded-2xl border border-stone-200 overflow-hidden card-elevation">
-                      <div className="bg-[#111827] text-white px-5 py-3 font-bold text-xs uppercase tracking-wider flex items-center justify-between border-b border-stone-800">
-                        <span>{sem.sem}</span>
-                        <span className="text-[11px] text-stone-300 font-mono font-bold">SDMCET B.E. ISE</span>
-                      </div>
-                      <div className="divide-y divide-stone-100">
-                        {sem.courses.map((c) => (
-                          <div key={c.code} className="p-4 hover:bg-[#F8F9FA] transition-colors flex items-center justify-between text-xs">
-                            <div className="space-y-1">
-                              <span className="font-mono font-bold text-[#111827] text-[11px] bg-[#F4EFEA] px-2 py-0.5 rounded border border-stone-200">
-                                {c.code}
-                              </span>
-                              <h4 className="font-semibold text-[#111827] text-xs mt-1">{c.title}</h4>
-                              {c.faculty && (
-                                <p className="text-[11px] text-[#4B5563] flex items-center space-x-1">
-                                  <span>Instructor:</span>
-                                  <strong className="text-[#111827] font-medium">{c.faculty}</strong>
-                                </p>
-                              )}
-                            </div>
-                            <div className="text-right shrink-0">
-                              <span className="bg-[#F4EFEA] text-[#111827] px-2 py-0.5 rounded font-mono font-bold text-[11px] border border-stone-200">
-                                {c.credits} Credits
-                              </span>
-                              <div className="text-[10px] text-stone-400 mt-1">{c.type}</div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              </>
             );
           })()}
         </motion.div>

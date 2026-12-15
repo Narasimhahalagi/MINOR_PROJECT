@@ -267,144 +267,338 @@ export const REAL_FACULTY = [
   }
 ];
 
-export const SYLLABUS_DATA = {
-  years: [
-    {
-      year: "I Year (Sem 1 & 2)",
-      pdfLink: "/syllabus/I_Year_Syllabus_2026-27.pdf",
-      semesters: [
-        {
-          sem: "Semester 1",
-          courses: [
-            { code: "26UMATCS11", title: "Mathematics-I for CS Stream", credits: 4, type: "Theory + Lab", faculty: "Dr. Varsha Joshi" },
-            { code: "26UCHECS12", title: "Chemistry for CS Stream", credits: 4, type: "Integrated", faculty: "Dr. Asma Tatagar" },
-            { code: "26UPCP13", title: "Principles of C Programming", credits: 3, type: "Integrated", faculty: "Dr. Jagadeesh D Pujari" },
-            { code: "26UESC141", title: "Introduction to Electrical Engineering", credits: 3, type: "Theory", faculty: "Prof. V R Sheelavant" },
-            { code: "26UETC151", title: "Introduction to AI and its application", credits: 3, type: "Theory", faculty: "Dr. Rajashekarappa" },
-            { code: "26UPWS16", title: "Professional Writing Skills in English", credits: 1, type: "Theory", faculty: "Dr. Shashikant S Kurodi" },
-            { code: "26UICO17", title: "Indian Constitution", credits: 1, type: "Theory", faculty: "Mr. M P Vastrad" },
-            { code: "26UBEC18", title: "Biology for Engineers", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" }
-          ]
-        },
-        {
-          sem: "Semester 2",
-          courses: [
-            { code: "26UMATCS21", title: "Mathematics-II for CS Stream", credits: 4, type: "Integrated" },
-            { code: "26UPHYCS22", title: "Physics for CS Stream", credits: 4, type: "Integrated" },
-            { code: "26UCED23", title: "Computer-Aided Engineering Drawing", credits: 3, type: "Integrated" },
-            { code: "26UESC243", title: "Introduction to Electronics & Communication Engineering", credits: 3, type: "Theory" },
-            { code: "26UPLC254", title: "Advanced C Programming", credits: 3, type: "Integrated" },
-            { code: "26UENG26", title: "Communicative English", credits: 1, type: "Theory" },
-            { code: "26UKSK27", title: "Samskrutika Kannada / Balake Kannada", credits: 1, type: "Theory" },
-            { code: "26UIDT28", title: "Innovation and Design Thinking", credits: 1, type: "Theory" }
-          ]
-        }
-      ]
-    },
-    {
-      year: "II Year (Sem 3 & 4)",
-      pdfLink: "/syllabus/II_Year_Syllabus_2026-27.pdf",
-      semesters: [
-        {
-          sem: "Semester 3",
-          courses: [
-            { code: "22UMAC300", title: "Engineering Mathematics-III", credits: 3, type: "Theory", faculty: "Dr. Basavaraj S Hoogar" },
-            { code: "22UISC300", title: "Logic Design and Computer Organization (LDCO)", credits: 4, type: "Core", faculty: "Dr Deepa M Kalasad" },
-            { code: "22UISC301", title: "Finite Automata and Formal Languages (FAFL)", credits: 3, type: "Core", faculty: "Dr Pushpalatha S Nikkam" },
-            { code: "22UISC302", title: "Software Engineering (SE)", credits: 3, type: "Core", faculty: "Dr. Varsha S Jadhav" },
-            { code: "22UPISC305", title: "Data Structures (DS)", credits: 3, type: "Core", faculty: "Dr. Jagadeesh D. Pujari" },
-            { code: "22UISL303", title: "Digital Circuits Laboratory", credits: 1, type: "Lab", faculty: "Dr Deepa M Kalasad (I/C), Dr. Sachidanand S Joshi" },
-            { code: "22UISL304", title: "Data Structures Laboratory", credits: 1, type: "Lab", faculty: "Dr Pushpalatha S Nikkam, Dr. J D Pujari (I/C)" },
-            { code: "22UHVK306", title: "Universal Human Values-I", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" },
-            { code: "22UISE321", title: "Introduction to Web Programming (IWP)", credits: 1, type: "Skill Lab", faculty: "Prof. Arati S Nayak (I/C), Dr. Varsha S Jadhav" },
-            { code: "22UMBA301", title: "Mathematics (DIP)", credits: "Audit", type: "Audit", faculty: "Maths Dept" },
-            { code: "22UNSK307", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
-          ]
-        },
-        {
-          sem: "Semester 4",
-          courses: [
-            { code: "22UMAC400", title: "Engineering Mathematics-IV", credits: 3, type: "Theory" },
-            { code: "22UISC400", title: "Microcontroller", credits: 3, type: "Core" },
-            { code: "22UISC401", title: "Design and Analysis of Algorithms", credits: 3, type: "Core" },
-            { code: "22UISC402", title: "Operating System", credits: 3, type: "Core" },
-            { code: "22UPISC405", title: "Object Oriented Programming System with C++", credits: 3, type: "Core" },
-            { code: "22UISL403", title: "Object Oriented Programming System Laboratory", credits: 1, type: "Lab" },
-            { code: "22UISL404", title: "Microcontroller Laboratory", credits: 1, type: "Lab" },
-            { code: "22UHVK406", title: "Universal Human Values-II", credits: 1, type: "Theory" },
-            { code: "22UISE421", title: "Introduction to Web Content Management System Tools", credits: 1, type: "Skill Lab" },
-            { code: "22UBEK407", title: "Biology for Engineers", credits: 1, type: "Theory" },
-            { code: "22UMBA401", title: "Mathematics", credits: "Audit", type: "Audit" },
-            { code: "22UNSK408", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit" }
-          ]
-        }
-      ]
-    },
-    {
-      year: "III Year (Sem 5 & 6)",
-      pdfLink: "/syllabus/III_Year_Syllabus_2026-27.pdf",
-      semesters: [
-        {
-          sem: "Semester 5 (Current)",
-          courses: [
-            { code: "22UISC500", title: "Project Management and Economics (PME)", credits: 3, type: "Humanities & Mgmt", faculty: "Dr. S R Biradar" },
-            { code: "22UISC501", title: "Programming with Java", credits: 4, type: "Core", faculty: "Prof. Pratibha A Nadiger" },
-            { code: "22UISC502", title: "Database Management System (DBMS)", credits: 4, type: "Core", faculty: "Dr Anita Dixit" },
-            { code: "22UISE521 / 22UISE522", title: "Advanced Data Structures (ADS) / Human Computer Interface (HCI)", credits: 4, type: "Program Elective I", faculty: "Prof. Arati S Nayak / Dr. Varsha S Jadhav" },
-            { code: "22UISL503", title: "Database Management System Laboratory", credits: 1, type: "Lab", faculty: "Dr Anita Dixit (I/C), Dr. Pushpalatha S Nikkam" },
-            { code: "22UISL504", title: "Java Laboratory", credits: 1, type: "Lab", faculty: "Prof. Pratibha Nadiger (I/C), Dr. S R Biradar" },
-            { code: "22UISL505", title: "Minor Project-I", credits: 2, type: "Project", faculty: "Dr. Varsha S Jadhav" },
-            { code: "22URMK506", title: "Research Methodology and IPR (RM and IPR)", credits: 2, type: "Core", faculty: "Dr Sachidanand S Joshi" },
-            { code: "22UESK507", title: "Environmental studies (ES)", credits: 1, type: "Mandatory", faculty: "Prof. Tanweer Ahmed" },
-            { code: "22USSK508", title: "Soft Skills-I", credits: "Audit", type: "Audit", faculty: "CIII" },
-            { code: "22UPYK509", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
-          ]
-        },
-        {
-          sem: "Semester 6",
-          courses: [
-            { code: "22UISC600", title: "Machine Learning", credits: 4, type: "Core" },
-            { code: "22UISC601", title: "Computer Networks", credits: 4, type: "Core" },
-            { code: "22UISC602", title: "Big Data Analytics", credits: 3, type: "Core" },
-            { code: "22UISE621 / 22UISE622", title: "Object Oriented Modeling & Design Patterns / Advanced DBMS", credits: 3, type: "Program Elective II" },
-            { code: "22UISE631 / 22UISE632", title: "Storage Management / DevOps", credits: 3, type: "Program Elective III" },
-            { code: "22UISO641 / 22UISO642", title: "Agile Methodologies / Fintech", credits: 3, type: "Open Elective I" },
-            { code: "22UISL603", title: "Web Technology Laboratory", credits: 1, type: "Lab" },
-            { code: "22UISL604", title: "Computer Networks Laboratory", credits: 1, type: "Lab" },
-            { code: "22UISL605", title: "Minor Project-II", credits: 2, type: "Project" },
-            { code: "22USSK606", title: "Soft Skills-II", credits: "Audit", type: "Audit" },
-            { code: "22UPYK607", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit" }
-          ]
-        }
-      ]
-    },
-    {
-      year: "IV Year (Sem 7 & 8)",
-      pdfLink: "/syllabus/IV_Year_Syllabus_2026-27.pdf",
-      semesters: [
-        {
-          sem: "Semester 7",
-          courses: [
-            { code: "22UISC700", title: "Cyber Security & Cryptography (CSC)", credits: 4, type: "Core", faculty: "Dr. Deepa M Kalasad" },
-            { code: "22UISE722", title: "Edge Computing (EC)", credits: 3, type: "Program Elective IV", faculty: "Dr Sachidanand S Joshi" },
-            { code: "22UISE732", title: "Cloud Computing (CC)", credits: 3, type: "Program Elective V", faculty: "Dr. Rajashekarappa" },
-            { code: "22UISO742", title: "Supply Chain Management (SCM)", credits: 3, type: "Open Elective II", faculty: "Prof. Tanweer Ahmed" },
-            { code: "22UISL701", title: "Machine Learning Laboratory", credits: 1, type: "Lab", faculty: "Dr Sachidanand S Joshi (I/C), Prof. Arati S Nayak, Dr. Rajashekarappa" },
-            { code: "22UISL702", title: "Major Project-I", credits: 6, type: "Project", faculty: "Dr. Varsha S Jadhav" }
-          ]
-        },
-        {
-          sem: "Semester 8",
-          courses: [
-            { code: "22UISL800", title: "Technical Seminar / Independent Study", credits: 1, type: "Seminar" },
-            { code: "22UISL801", title: "Major Project-II / Internship", credits: 10, type: "Project / Internship" },
-            { code: "22UISL802", title: "Summer Internship", credits: 3, type: "Internship" }
-          ]
-        }
-      ]
-    }
+const SEM_2_22SCHEME = {
+  sem: "Semester 2",
+  totalCredits: 20,
+  courses: [
+    { code: "22MATS21", title: "Mathematics-II for CSE Stream", credits: 4, type: "ASC(IC)" },
+    { code: "22PHYS22", title: "Physics for CSE Stream", credits: 4, type: "ASC(IC)" },
+    { code: "22CED23", title: "Computer Aided Engineering Drawing", credits: 3, type: "ESC" },
+    { code: "22ESC243", title: "Introduction to Electronics Engineering", credits: 3, type: "ESC-II" },
+    { code: "22ETC25E", title: "Advanced C Programming", credits: 3, type: "PLC-II" },
+    { code: "22ENG26", title: "Communicative English", credits: 1, type: "AEC" },
+    { code: "22KSK27 / 22KBK27", title: "Samskrutika Kannada / Balake Kannada", credits: 1, type: "HSMC" },
+    { code: "22IDT28", title: "Innovation and Design Thinking", credits: 1, type: "SDC" }
   ]
 };
+
+const SEM_1_22SCHEME_BASE = [
+  { code: "22MATS11", title: "Mathematics-I for CSE Stream", credits: 4, type: "ASC(IC)" },
+  { code: "22CHES12", title: "Chemistry for CSE Stream", credits: 4, type: "ASC(IC)" },
+  { code: "22POP13", title: "Principles of Programming Using C", credits: 3, type: "ESC" },
+  { code: "22ESC142", title: "Introduction to Electrical Engineering", credits: 3, type: "ESC-I" }
+];
+
+const SEM_1_22SCHEME_TAIL = [
+  { code: "22PWS16", title: "Professional Writing Skills in English", credits: 1, type: "AEC" },
+  { code: "22IC017", title: "Indian Constitution", credits: 1, type: "HSMC" },
+  { code: "22SFH18", title: "Scientific Foundations of Health", credits: 1, type: "AEC" }
+];
+
+const SEM_3_22SCHEME = {
+  sem: "Semester 3",
+  totalCredits: 20,
+  courses: [
+    { code: "22UMAC300", title: "Engineering Mathematics-III", credits: 3, type: "Theory", faculty: "Dr. Basavaraj S Hoogar" },
+    { code: "22UISC300", title: "Logic Design and Computer Organization (LDCO)", credits: 4, type: "Core", faculty: "Dr Deepa M Kalasad" },
+    { code: "22UISC301", title: "Finite Automata and Formal Languages (FAFL)", credits: 3, type: "Core", faculty: "Dr Pushpalatha S Nikkam" },
+    { code: "22UISC302", title: "Software Engineering (SE)", credits: 3, type: "Core", faculty: "Dr. Varsha S Jadhav" },
+    { code: "22UISL303", title: "Digital Circuits Laboratory", credits: 1, type: "Lab", faculty: "Dr Deepa M Kalasad (I/C), Dr. Sachidanand S Joshi" },
+    { code: "22UISL304", title: "Data Structures Laboratory", credits: 1, type: "Lab", faculty: "Dr Pushpalatha S Nikkam, Dr. J D Pujari (I/C)" },
+    { code: "22UPISC305", title: "Data Structures (DS)", credits: 3, type: "Core", faculty: "Dr. Jagadeesh D. Pujari" },
+    { code: "22UHVK306", title: "Universal Human Values-I", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" },
+    { code: "22UISE321", title: "Introduction to Web Programming (IWP)", credits: 1, type: "Skill Lab", faculty: "Prof. Arati S Nayak (I/C), Dr. Varsha S Jadhav" },
+    { code: "22UMBA301", title: "Mathematics (DIP)", credits: "Audit", type: "Audit", faculty: "Maths Dept" },
+    { code: "22UNSK307", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
+  ]
+};
+
+const SEM_4_22SCHEME = {
+  sem: "Semester 4",
+  totalCredits: 20,
+  courses: [
+    { code: "22UMAC400", title: "Engineering Mathematics-IV", credits: 3, type: "Theory" },
+    { code: "22UISC400", title: "Microcontroller", credits: 3, type: "Core" },
+    { code: "22UISC401", title: "Design and Analysis of Algorithms", credits: 3, type: "Core" },
+    { code: "22UISC402", title: "Operating System", credits: 3, type: "Core" },
+    { code: "22UPISC405", title: "Object Oriented Programming System with C++", credits: 3, type: "Core" },
+    { code: "22UISL403", title: "Object Oriented Programming System Laboratory", credits: 1, type: "Lab" },
+    { code: "22UISL404", title: "Microcontroller Laboratory", credits: 1, type: "Lab" },
+    { code: "22UHVK406", title: "Universal Human Values-II", credits: 1, type: "Theory" },
+    { code: "22UISE421", title: "Introduction to Web Content Management System Tools", credits: 1, type: "Skill Lab" },
+    { code: "22UBEK407", title: "Biology for Engineers", credits: 1, type: "Theory" },
+    { code: "22UMBA401", title: "Mathematics", credits: "Audit", type: "Audit" },
+    { code: "22UNSK408", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit" }
+  ]
+};
+
+const SEM_5_CORE_COURSES = [
+  { code: "22UISC500", title: "Project Management and Economics (PME)", credits: 3, type: "Humanities & Mgmt", faculty: "Dr. S R Biradar" },
+  { code: "22UISC501", title: "Programming with Java", credits: 4, type: "Core", faculty: "Prof. Pratibha A Nadiger" },
+  { code: "22UISC502", title: "Database Management System (DBMS)", credits: 4, type: "Core", faculty: "Dr Anita Dixit" },
+  { code: "22UISE521 / 22UISE522", title: "Advanced Data Structures (ADS) / Human Computer Interface (HCI)", credits: 4, type: "Program Elective I", faculty: "Prof. Arati S Nayak / Dr. Varsha S Jadhav" },
+  { code: "22UISL503", title: "Database Management System Laboratory", credits: 1, type: "Lab", faculty: "Dr Anita Dixit (I/C), Dr. Pushpalatha S Nikkam" },
+  { code: "22UISL504", title: "Java Laboratory", credits: 1, type: "Lab", faculty: "Prof. Pratibha Nadiger (I/C), Dr. S R Biradar" },
+  { code: "22UISL505", title: "Minor Project-I", credits: 2, type: "Project", faculty: "Dr. Varsha S Jadhav" },
+  { code: "22URMK506", title: "Research Methodology and IPR (RM and IPR)", credits: 2, type: "Core", faculty: "Dr Sachidanand S Joshi" },
+  { code: "22UESK507", title: "Environmental studies (ES)", credits: 1, type: "Mandatory", faculty: "Prof. Tanweer Ahmed" },
+  { code: "22USSK508", title: "Soft Skills-I", credits: "Audit", type: "Audit", faculty: "CIII" }
+];
+
+const SEM_6_CORE_COURSES = [
+  { code: "22UISC600", title: "Machine Learning", credits: 4, type: "Core" },
+  { code: "22UISC601", title: "Computer Networks", credits: 4, type: "Core" },
+  { code: "22UISC602", title: "Big Data Analytics", credits: 3, type: "Core" },
+  { code: "22UISE621 / 22UISE622", title: "Object Oriented Modeling & Design Patterns / Advanced DBMS", credits: 3, type: "Program Elective II" },
+  { code: "22UISE631 / 22UISE632", title: "Storage Management / DevOps", credits: 3, type: "Program Elective III" },
+  { code: "22UISO641 / 22UISO642", title: "Agile Methodologies / Fintech", credits: 3, type: "Open Elective I" },
+  { code: "22UISL603", title: "Web Technology Laboratory", credits: 1, type: "Lab" },
+  { code: "22UISL604", title: "Computer Networks Laboratory", credits: 1, type: "Lab" },
+  { code: "22UISL605", title: "Minor Project-II", credits: 2, type: "Project" },
+  { code: "22USSK606", title: "Soft Skills-II", credits: "Audit", type: "Audit" }
+];
+
+const YEAR_4_SEMESTERS_22SCHEME = [
+  {
+    sem: "Semester 7",
+    totalCredits: 20,
+    courses: [
+      { code: "22UISC700", title: "Cyber Security & Cryptography (CSC)", credits: 4, type: "Core", faculty: "Dr. Deepa M Kalasad" },
+      { code: "22UISE721 / 22UISE722", title: "Blockchain Technology / Edge Computing", credits: 3, type: "Program Elective IV", faculty: "Dr Sachidanand S Joshi" },
+      { code: "22UISE731 / 22UISE732", title: "Deep Learning / Cloud Computing", credits: 3, type: "Program Elective V", faculty: "Dr. Rajashekarappa" },
+      { code: "22UISO741 / 22UISO742", title: "Data Science / Supply Chain Management", credits: 3, type: "Open Elective II", faculty: "Prof. Tanweer Ahmed" },
+      { code: "22UISL701", title: "Machine Learning Laboratory", credits: 1, type: "Lab", faculty: "Dr Sachidanand S Joshi (I/C), Prof. Arati S Nayak, Dr. Rajashekarappa" },
+      { code: "22UISL702", title: "Major Project-I", credits: 6, type: "Project", faculty: "Dr. Varsha S Jadhav" }
+    ]
+  },
+  {
+    sem: "Semester 8",
+    totalCredits: 14,
+    courses: [
+      { code: "22UISL800", title: "Technical Seminar / Independent Study", credits: 1, type: "Seminar" },
+      { code: "22UISL801", title: "Major Project-II / Internship", credits: 10, type: "Project / Internship" },
+      { code: "22UISL802", title: "Summer Internship", credits: 3, type: "Internship" }
+    ]
+  }
+];
+
+export const SYLLABUS_DATA_BY_YEAR = {
+  "2024-25": {
+    academicYear: "2024-25",
+    years: [
+      {
+        year: "I Year (Sem 1 & 2)",
+        pdfLink: "/syllabus/I_Year_Syllabus_2024-25.pdf",
+        fileName: "I_Year_Syllabus_2024-25.pdf",
+        semesters: [
+          {
+            sem: "Semester 1",
+            totalCredits: 20,
+            courses: [
+              ...SEM_1_22SCHEME_BASE,
+              { code: "22ETC15H", title: "Introduction to Internet of Things (IoT)", credits: 3, type: "ETC-I" },
+              ...SEM_1_22SCHEME_TAIL
+            ]
+          },
+          SEM_2_22SCHEME
+        ]
+      },
+      {
+        year: "II Year (Sem 3 & 4)",
+        pdfLink: "/syllabus/II_Year_Syllabus_2024-25.pdf",
+        fileName: "II_Year_Syllabus_2024-25.pdf",
+        semesters: [SEM_3_22SCHEME, SEM_4_22SCHEME]
+      },
+      {
+        year: "III Year (Sem 5 & 6)",
+        pdfLink: "/syllabus/III_Year_Syllabus_2024-25.pdf",
+        fileName: "III_Year_Syllabus_2024-25.pdf",
+        semesters: [
+          {
+            sem: "Semester 5",
+            totalCredits: 22,
+            courses: [
+              ...SEM_5_CORE_COURSES,
+              { code: "22UNSK509", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit" }
+            ]
+          },
+          {
+            sem: "Semester 6",
+            totalCredits: 24,
+            courses: [
+              ...SEM_6_CORE_COURSES,
+              { code: "22UNSK607", title: "National Service Scheme (NSS)", credits: "Audit", type: "Audit" }
+            ]
+          }
+        ]
+      },
+      {
+        year: "IV Year (Sem 7 & 8)",
+        pdfLink: "/syllabus/IV_Year_Syllabus_2024-25.pdf",
+        fileName: "IV_Year_Syllabus_2024-25.pdf",
+        semesters: [
+          {
+            sem: "Semester 7 (21-Scheme)",
+            totalCredits: 20,
+            courses: [
+              { code: "21UISC700", title: "Big Data Analytics", credits: 3, type: "Core" },
+              { code: "21UISE710 / 711 / 712", title: "Cloud Computing / NLP / Data Compression", credits: 3, type: "Program Elective 4" },
+              { code: "21UISE720 / 721 / 722", title: "Mobile Computing & 5G / Info Storage Mgmt / VR & AR", credits: 3, type: "Program Elective 5" },
+              { code: "21UISE730 / 731 / 732", title: "Deep Learning / Blockchain Mgmt / Network Security & Cryptography", credits: 3, type: "Program Elective 6" },
+              { code: "21UISO740 / 741 / 742", title: "Data Science / Generative AI & LLMs / Agile Methodologies", credits: 3, type: "Open Elective 2" },
+              { code: "21UHUC700", title: "Research Methodology", credits: 2, type: "Humanities" },
+              { code: "21UISL701", title: "Machine Learning and Big Data Analytics Laboratory", credits: 1, type: "Lab" },
+              { code: "21UISL702", title: "Major Project Phase-1", credits: 2, type: "Project" }
+            ]
+          },
+          {
+            sem: "Semester 8 (21-Scheme)",
+            totalCredits: 13,
+            courses: [
+              { code: "21UISL800", title: "Technical Seminar / Independent Study", credits: 1, type: "Seminar" },
+              { code: "21UISL801", title: "Major Project Phase-2 (Industry / College)", credits: 9, type: "Project" },
+              { code: "21UISL802", title: "Internship – 2", credits: 3, type: "Internship" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2025-26": {
+    academicYear: "2025-26",
+    years: [
+      {
+        year: "I Year (Sem 1 & 2)",
+        pdfLink: "/syllabus/I_Year_Syllabus_2025-26.pdf",
+        fileName: "I_Year_Syllabus_2025-26.pdf",
+        semesters: [
+          {
+            sem: "Semester 1",
+            totalCredits: 20,
+            courses: [
+              ...SEM_1_22SCHEME_BASE,
+              { code: "22ETC100", title: "Introduction to AI & its Applications", credits: 3, type: "ETC-I" },
+              ...SEM_1_22SCHEME_TAIL
+            ]
+          },
+          SEM_2_22SCHEME
+        ]
+      },
+      {
+        year: "II Year (Sem 3 & 4)",
+        pdfLink: "/syllabus/II_Year_Syllabus_2025-26.pdf",
+        fileName: "II_Year_Syllabus_2025-26.pdf",
+        semesters: [SEM_3_22SCHEME, SEM_4_22SCHEME]
+      },
+      {
+        year: "III Year (Sem 5 & 6)",
+        pdfLink: "/syllabus/III_Year_Syllabus_2025-26.pdf",
+        fileName: "III_Year_Syllabus_2025-26.pdf",
+        semesters: [
+          {
+            sem: "Semester 5",
+            totalCredits: 22,
+            courses: [
+              ...SEM_5_CORE_COURSES,
+              { code: "22UPYK509", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
+            ]
+          },
+          {
+            sem: "Semester 6",
+            totalCredits: 24,
+            courses: [
+              ...SEM_6_CORE_COURSES,
+              { code: "22UPYK607", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit" }
+            ]
+          }
+        ]
+      },
+      {
+        year: "IV Year (Sem 7 & 8)",
+        pdfLink: "/syllabus/IV_Year_Syllabus_2025-26.pdf",
+        fileName: "IV_Year_Syllabus_2025-26.pdf",
+        semesters: YEAR_4_SEMESTERS_22SCHEME
+      }
+    ]
+  },
+  "2026-27": {
+    academicYear: "2026-27",
+    years: [
+      {
+        year: "I Year (Sem 1 & 2)",
+        pdfLink: "/syllabus/I_Year_Syllabus_2026-27.pdf",
+        fileName: "I_Year_Syllabus_2026-27.pdf",
+        semesters: [
+          {
+            sem: "Semester 1",
+            totalCredits: 20,
+            courses: [
+              { code: "26UMATCS11", title: "Mathematics-I for CS Stream", credits: 4, type: "Theory + Lab", faculty: "Dr. Varsha Joshi" },
+              { code: "26UCHECS12", title: "Chemistry for CS Stream", credits: 4, type: "Integrated", faculty: "Dr. Asma Tatagar" },
+              { code: "26UPCP13", title: "Principles of C Programming", credits: 3, type: "Integrated", faculty: "Dr. Jagadeesh D Pujari" },
+              { code: "26UESC141", title: "Introduction to Electrical Engineering", credits: 3, type: "Theory", faculty: "Prof. V R Sheelavant" },
+              { code: "26UETC151", title: "Introduction to AI and its application", credits: 3, type: "Theory", faculty: "Dr. Rajashekarappa" },
+              { code: "26UPWS16", title: "Professional Writing Skills in English", credits: 1, type: "Theory", faculty: "Dr. Shashikant S Kurodi" },
+              { code: "26UICO17", title: "Indian Constitution", credits: 1, type: "Theory", faculty: "Mr. M P Vastrad" },
+              { code: "26UBEC18", title: "Biology for Engineers", credits: 1, type: "Theory", faculty: "Prof. Tanweer Ahmed" }
+            ]
+          },
+          {
+            sem: "Semester 2",
+            totalCredits: 20,
+            courses: [
+              { code: "26UMATCS21", title: "Mathematics-II for CS Stream", credits: 4, type: "Integrated" },
+              { code: "26UPHYCS22", title: "Physics for CS Stream", credits: 4, type: "Integrated" },
+              { code: "26UCED23", title: "Computer-Aided Engineering Drawing", credits: 3, type: "Integrated" },
+              { code: "26UESC243", title: "Introduction to Electronics & Communication Engineering", credits: 3, type: "Theory" },
+              { code: "26UPLC254", title: "Advanced C Programming", credits: 3, type: "Integrated" },
+              { code: "26UENG26", title: "Communicative English", credits: 1, type: "Theory" },
+              { code: "26UKSK27 / 26UKBK27", title: "Samskrutika Kannada / Balake Kannada", credits: 1, type: "Theory" },
+              { code: "26UIDT28", title: "Innovation and Design Thinking", credits: 1, type: "Theory" }
+            ]
+          }
+        ]
+      },
+      {
+        year: "II Year (Sem 3 & 4)",
+        pdfLink: "/syllabus/II_Year_Syllabus_2026-27.pdf",
+        fileName: "II_Year_Syllabus_2026-27.pdf",
+        semesters: [SEM_3_22SCHEME, SEM_4_22SCHEME]
+      },
+      {
+        year: "III Year (Sem 5 & 6)",
+        pdfLink: "/syllabus/III_Year_Syllabus_2026-27.pdf",
+        fileName: "III_Year_Syllabus_2026-27.pdf",
+        semesters: [
+          {
+            sem: "Semester 5 (Current)",
+            totalCredits: 22,
+            courses: [
+              ...SEM_5_CORE_COURSES,
+              { code: "22UPYK509", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit", faculty: "Prof. Tanweer Ahmed" }
+            ]
+          },
+          {
+            sem: "Semester 6",
+            totalCredits: 24,
+            courses: [
+              ...SEM_6_CORE_COURSES,
+              { code: "22UPYK607", title: "Physical Education and Yoga (PE & Y)", credits: "Audit", type: "Audit" }
+            ]
+          }
+        ]
+      },
+      {
+        year: "IV Year (Sem 7 & 8)",
+        pdfLink: "/syllabus/IV_Year_Syllabus_2026-27.pdf",
+        fileName: "IV_Year_Syllabus_2026-27.pdf",
+        semesters: YEAR_4_SEMESTERS_22SCHEME
+      }
+    ]
+  }
+};
+
+export const SYLLABUS_DATA = SYLLABUS_DATA_BY_YEAR["2026-27"];
 
 export const SYLLABUS_PDF_ARCHIVE = [
   {
