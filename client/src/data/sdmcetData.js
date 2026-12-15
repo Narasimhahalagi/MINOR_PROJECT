@@ -1203,6 +1203,46 @@ export const DEPARTMENT_COMMUNITIES = [
   }
 ];
 
+// Department Activities & Gallery (photos staged in client/public/gallery/)
+export const DEPARTMENT_ACTIVITIES_GALLERY = [
+  {
+    id: "banner-drop",
+    title: "ISE Branch Banner Drop — \"ISE FAUJ Family\"",
+    category: "Department Event",
+    date: "Department Cultural Celebration",
+    location: "ISE Academic Block, SDMCET Campus",
+    imageUrl: "/gallery/dept-banner-drop.jpg",
+    note: "Students and members of the Department of Information Science & Engineering gathered outside the ISE academic block for the ceremonial unfurling of the \"ISE FAUJ Family\" banner, celebrating branch unity and campus festivity."
+  },
+  {
+    id: "dept-cricket",
+    title: "ISE Department Cricket Tournament",
+    category: "Sports & Athletics",
+    date: "Department Sports Meet",
+    location: "SDMCET Sports Ground, Dharwad",
+    imageUrl: "/gallery/dept-cricket.jpg",
+    note: "ISE cricket teams and student players came together on the college ground alongside championship trophies following spirited department matches celebrating teamwork and sportsmanship."
+  },
+  {
+    id: "nss-activity",
+    title: "NSS Village Outreach & Civic Activity — Harobelavadi",
+    category: "NSS & Social Outreach",
+    date: "18 May 2026",
+    location: "Harobelavadi Grama Panchayat, Dharwad",
+    imageUrl: "/gallery/dept-nss-activity.jpg",
+    note: "Students and faculty visited the Harobelavadi Grama Panchayat Office in Dharwad district under the NSS outreach initiative, engaging with local leaders and residents on community service and social awareness."
+  },
+  {
+    id: "parents-meet",
+    title: "Parent–Teacher Meeting (PTM — Even Sem 2024–25)",
+    category: "Academic Engagement",
+    date: "10 May 2025",
+    location: "ISE Classroom, SDMCET Dharwad",
+    imageUrl: "/gallery/parents-meet.jpg",
+    note: "HoD, faculty mentors, and parents convened in the ISE classroom to review student attendance, CIE internal assessment marks, academic progress, and mentoring feedback for the Even Semester 2024–25."
+  }
+];
+
 /** Identify whether an uploaded resource is a lab manual rather than lecture notes. */
 export function isLabMaterial(resource) {
   if (!resource) return false;

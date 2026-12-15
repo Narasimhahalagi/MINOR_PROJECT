@@ -13,7 +13,8 @@ import {
   ChevronDown,
   Calendar,
   Check,
-  ShieldCheck
+  ShieldCheck,
+  Camera
 } from 'lucide-react';
 import { DEPARTMENT_INFO, SYLLABUS_PDF_ARCHIVE } from '../data/sdmcetData';
 
@@ -36,7 +37,8 @@ export default function Navbar({
     { id: 'faculty', label: 'Faculty Directory', icon: Users },
     { id: 'syllabus', label: 'Syllabus & Timetable', icon: BookOpen },
     { id: 'placements', label: 'Placements', icon: Briefcase },
-    { id: 'communities', label: 'Communities', icon: ShieldCheck }
+    { id: 'communities', label: 'Communities', icon: ShieldCheck },
+    { id: 'gallery', label: 'Activities & Gallery', icon: Camera }
   ];
 
   const handleSelect = (id) => {
@@ -143,7 +145,7 @@ export default function Navbar({
                 setHoveredTab(null);
                 setSyllabusMenuOpen(false);
               }}
-              className="flex flex-wrap lg:flex-nowrap gap-1.5 sm:gap-2 overflow-visible py-2.5 items-center"
+              className="flex flex-wrap xl:flex-nowrap gap-1 overflow-visible py-2.5 items-center"
             >
               {navItems.map((item) => {
                 const Icon = item.icon;
@@ -178,7 +180,7 @@ export default function Navbar({
                       aria-current={isActive ? 'page' : undefined}
                       aria-haspopup={isSyllabus ? 'menu' : undefined}
                       aria-expanded={isSyllabus ? syllabusMenuOpen : undefined}
-                      className={`group relative cursor-pointer px-4 sm:px-4.5 py-2.5 rounded-xl text-sm sm:text-[15px] font-semibold whitespace-nowrap transition-colors flex items-center space-x-2 z-10 ${
+                      className={`group relative cursor-pointer px-2.5 xl:px-3 py-2 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors flex items-center space-x-1.5 z-10 ${
                         isActive
                           ? 'text-white'
                           : 'text-[#374151] hover:text-[#111827]'

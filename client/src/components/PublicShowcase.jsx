@@ -45,7 +45,8 @@ import {
   ISE_PLACED_STUDENTS,
   ISE_STUDENT_PLACEMENTS,
   PROMINENT_RECRUITERS,
-  DEPARTMENT_COMMUNITIES
+  DEPARTMENT_COMMUNITIES,
+  DEPARTMENT_ACTIVITIES_GALLERY
 } from '../data/sdmcetData';
 
 export default function PublicShowcase({
@@ -71,6 +72,8 @@ export default function PublicShowcase({
   const [selectedCompanyFilter, setSelectedCompanyFilter] = useState('all');
   const [communityFilter, setCommunityFilter] = useState('all');
   const [communitySearch, setCommunitySearch] = useState('');
+  const [galleryCategory, setGalleryCategory] = useState('All');
+  const [lightboxItem, setLightboxItem] = useState(null);
 
   const activeAcademicYear = syllabusAcademicYear || localAcademicYear;
   const changeAcademicYear = (yr) => {
@@ -1867,6 +1870,169 @@ export default function PublicShowcase({
                 <p className="text-xs text-[#4B5563]">Try clearing the search query or selecting &quot;All&quot; communities above.</p>
               </div>
             )}
+          </motion.div>
+        );
+      })()}
+
+      {/* ============================================================ */}
+      {/* 8. DEPARTMENT ACTIVITIES & GALLERY SECTION                   */}
+      {/* ============================================================ */}
+      {activeTab === 'gallery' && (() => {
+        const categories = ['All', ...Array.from(new Set(DEPARTMENT_ACTIVITIES_GALLERY.map((item) => item.category)))];
+        const visibleGallery = DEPARTMENT_ACTIVITIES_GALLERY.filter(
+          (item) => galleryCategory === 'All' || item.category === galleryCategory
+        );
+
+        return (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="space-y-8"
+          >
+            {/* Header */}
+            <div className="border-b border-stone-200 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-[10px] font-bold tracking-widest text-[#C84B28] uppercase bg-[#F4EFEA] px-2.5 py-0.5 rounded-full border border-[#EADBCE]">
+                    Campus Life &amp; Outreach
+                  </span>
+                  <span className="text-[10px] font-semibold text-[#4B5563] bg-white border border-stone-200 px-2 py-0.5 rounded-full">
+                    SDMCET ISE Moments
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mt-1.5 font-['Plus_Jakarta_Sans']">
+                  Department Activities &amp; Photo Gallery
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4B5563] mt-1 max-w-2xl">
+                  Highlights from cultural celebrations, departmental cricket sports, NSS rural community outreach, and parent–teacher academic interactions.
+                </p>
+              </div>
+
+              <span className="px-3.5 py-1.5 rounded-xl bg-[#F4EFEA] border border-[#EADBCE] text-[#C84B28] text-xs font-bold font-mono self-start md:self-auto">
+                {DEPARTMENT_ACTIVITIES_GALLERY.length} Featured Activities
+              </span>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {categories.map((cat) => {
+                const count =
+                  cat === 'All'
+                    ? DEPARTMENT_ACTIVITIES_GALLERY.length
+                    : DEPARTMENT_ACTIVITIES_GALLERY.filter((i) => i.category === cat).length;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setGalleryCategory(cat)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                      galleryCategory === cat
+                        ? 'bg-[#D95D39] text-white shadow-2xs'
+                        : 'bg-white text-[#4B5563] hover:text-[#111827] border border-stone-200'
+                    }`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Photo Gallery Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {visibleGallery.map((item) => (
+                <article
+                  key={item.id}
+                  className="bg-white rounded-3xl border border-stone-200 card-elevation overflow-hidden flex flex-col group"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setLightboxItem(item)}
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100 cursor-pointer text-left"
+                  >
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80" />
+                    <span className="absolute top-3.5 left-3.5 text-[11px] font-bold px-3 py-1 rounded-full bg-white/95 text-[#111827] border border-stone-200 shadow-xs">
+                      {item.category}
+                    </span>
+                    <span className="absolute bottom-3.5 right-3.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#111827]/85 text-white flex items-center space-x-1">
+                      <Calendar className="w-3 h-3 text-[#D95D39]" />
+                      <span>{item.date}</span>
+                    </span>
+                  </button>
+
+                  <div className="p-6 space-y-2.5 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-1.5 text-[11px] font-semibold text-[#C84B28]">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        <span>{item.location}</span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#4B5563] leading-relaxed">
+                        {item.note}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Lightbox Preview Modal */}
+            <AnimatePresence>
+              {lightboxItem && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setLightboxItem(null)}
+                  className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+                >
+                  <motion.div
+                    initial={{ scale: 0.96, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.96, opacity: 0 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-stone-200"
+                  >
+                    <div className="relative bg-stone-950 max-h-[70vh] flex items-center justify-center">
+                      <img
+                        src={lightboxItem.imageUrl}
+                        alt={lightboxItem.title}
+                        className="max-h-[70vh] w-auto object-contain"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setLightboxItem(null)}
+                        aria-label="Close photo preview"
+                        className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-[#D95D39] text-[#111827] hover:text-white flex items-center justify-center shadow-md cursor-pointer transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <div className="p-6 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F4EFEA] text-[#C84B28] border border-[#EADBCE]">
+                          {lightboxItem.category}
+                        </span>
+                        <span className="text-xs font-semibold text-[#4B5563] flex items-center space-x-1">
+                          <Calendar className="w-3.5 h-3.5 text-[#D95D39]" />
+                          <span>{lightboxItem.date} • {lightboxItem.location}</span>
+                        </span>
+                      </div>
+                      <h4 className="text-lg font-bold text-[#111827]">{lightboxItem.title}</h4>
+                      <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">{lightboxItem.note}</p>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
         );
       })()}
