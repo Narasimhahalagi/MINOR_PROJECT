@@ -271,7 +271,7 @@ export const SYLLABUS_DATA = {
   years: [
     {
       year: "I Year (Sem 1 & 2)",
-      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20I%20Year%20Syllabus%202026-27.pdf",
+      pdfLink: "/syllabus/I_Year_Syllabus_2026-27.pdf",
       semesters: [
         {
           sem: "Semester 1",
@@ -303,7 +303,7 @@ export const SYLLABUS_DATA = {
     },
     {
       year: "II Year (Sem 3 & 4)",
-      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20II%20Year%20Syllabus%202026-27.pdf",
+      pdfLink: "/syllabus/II_Year_Syllabus_2026-27.pdf",
       semesters: [
         {
           sem: "Semester 3",
@@ -342,7 +342,7 @@ export const SYLLABUS_DATA = {
     },
     {
       year: "III Year (Sem 5 & 6)",
-      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20III%20Year%20Syllabus%202026-27.pdf",
+      pdfLink: "/syllabus/III_Year_Syllabus_2026-27.pdf",
       semesters: [
         {
           sem: "Semester 5 (Current)",
@@ -380,7 +380,7 @@ export const SYLLABUS_DATA = {
     },
     {
       year: "IV Year (Sem 7 & 8)",
-      pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/ISE%20IV%20Year%20Syllabus%202026-27.pdf",
+      pdfLink: "/syllabus/IV_Year_Syllabus_2026-27.pdf",
       semesters: [
         {
           sem: "Semester 7",
@@ -405,6 +405,42 @@ export const SYLLABUS_DATA = {
     }
   ]
 };
+
+export const SYLLABUS_PDF_ARCHIVE = [
+  {
+    academicYear: "2024-25",
+    label: "2024–25 Syllabus",
+    tag: "Academic Year 2024-25",
+    years: [
+      { year: "I Year (Sem 1 & 2)", shortYear: "1st Year (Sem 1 & 2)", title: "ISE I Year Syllabus (2024–25)", pdfUrl: "/syllabus/I_Year_Syllabus_2024-25.pdf", fileName: "I_Year_Syllabus_2024-25.pdf" },
+      { year: "II Year (Sem 3 & 4)", shortYear: "2nd Year (Sem 3 & 4)", title: "ISE II Year Syllabus (2024–25)", pdfUrl: "/syllabus/II_Year_Syllabus_2024-25.pdf", fileName: "II_Year_Syllabus_2024-25.pdf" },
+      { year: "III Year (Sem 5 & 6)", shortYear: "3rd Year (Sem 5 & 6)", title: "ISE III Year Syllabus (2024–25)", pdfUrl: "/syllabus/III_Year_Syllabus_2024-25.pdf", fileName: "III_Year_Syllabus_2024-25.pdf" },
+      { year: "IV Year (Sem 7 & 8)", shortYear: "4th Year (Sem 7 & 8)", title: "ISE IV Year Syllabus (2024–25)", pdfUrl: "/syllabus/IV_Year_Syllabus_2024-25.pdf", fileName: "IV_Year_Syllabus_2024-25.pdf" }
+    ]
+  },
+  {
+    academicYear: "2025-26",
+    label: "2025–26 Syllabus",
+    tag: "Academic Year 2025-26",
+    years: [
+      { year: "I Year (Sem 1 & 2)", shortYear: "1st Year (Sem 1 & 2)", title: "ISE I Year AI Syllabus (2025–26)", pdfUrl: "/syllabus/I_Year_Syllabus_2025-26.pdf", fileName: "I_Year_Syllabus_2025-26.pdf" },
+      { year: "II Year (Sem 3 & 4)", shortYear: "2nd Year (Sem 3 & 4)", title: "ISE II Year Syllabus (2025–26)", pdfUrl: "/syllabus/II_Year_Syllabus_2025-26.pdf", fileName: "II_Year_Syllabus_2025-26.pdf" },
+      { year: "III Year (Sem 5 & 6)", shortYear: "3rd Year (Sem 5 & 6)", title: "ISE III Year Syllabus (2025–26)", pdfUrl: "/syllabus/III_Year_Syllabus_2025-26.pdf", fileName: "III_Year_Syllabus_2025-26.pdf" },
+      { year: "IV Year (Sem 7 & 8)", shortYear: "4th Year (Sem 7 & 8)", title: "ISE IV Year Syllabus (2025–26)", pdfUrl: "/syllabus/IV_Year_Syllabus_2025-26.pdf", fileName: "IV_Year_Syllabus_2025-26.pdf" }
+    ]
+  },
+  {
+    academicYear: "2026-27",
+    label: "2026–27 Syllabus",
+    tag: "Academic Year 2026-27",
+    years: [
+      { year: "I Year (Sem 1 & 2)", shortYear: "1st Year (Sem 1 & 2)", title: "ISE I Year Syllabus (2026–27)", pdfUrl: "/syllabus/I_Year_Syllabus_2026-27.pdf", fileName: "I_Year_Syllabus_2026-27.pdf" },
+      { year: "II Year (Sem 3 & 4)", shortYear: "2nd Year (Sem 3 & 4)", title: "ISE II Year Syllabus (2026–27)", pdfUrl: "/syllabus/II_Year_Syllabus_2026-27.pdf", fileName: "II_Year_Syllabus_2026-27.pdf" },
+      { year: "III Year (Sem 5 & 6)", shortYear: "3rd Year (Sem 5 & 6)", title: "ISE III Year Syllabus (2026–27)", pdfUrl: "/syllabus/III_Year_Syllabus_2026-27.pdf", fileName: "III_Year_Syllabus_2026-27.pdf" },
+      { year: "IV Year (Sem 7 & 8)", shortYear: "4th Year (Sem 7 & 8)", title: "ISE IV Year Syllabus (2026–27)", pdfUrl: "/syllabus/IV_Year_Syllabus_2026-27.pdf", fileName: "IV_Year_Syllabus_2026-27.pdf" }
+    ]
+  }
+];
 
 export const TIMETABLES = [
   { sem: "Semester 1", pdfLink: "https://sdmcet.ac.in/downloads/2026/ise/I%20SEM.pdf", updated: "Academic Year 2026-27" },
