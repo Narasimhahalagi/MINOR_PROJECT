@@ -33,7 +33,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import api, { resolveBackendUrl } from '../services/api';
-import { SAMPLE_STUDENTS, getCourseCredits, getTotalClassesForCourse } from '../data/sdmcetData';
+import { SAMPLE_STUDENTS, getCourseCredits, getTotalClassesForCourse, isLabMaterial, filterStudyResources } from '../data/sdmcetData';
 
 export default function FacultyDashboard({ currentUser, onAnnouncementsChange }) {
   const [activeSection, setActiveSection] = useState('attendance');
@@ -171,6 +171,7 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
   const uploadInputRef = useRef(null);
   const [facultyMaterials, setFacultyMaterials] = useState([]);
   const [materialCategory, setMaterialCategory] = useState('all'); // 'all' | 'lecture' | 'lab'
+  const [materialSearch, setMaterialSearch] = useState('');
 
   // 5. Post Announcement State
   const [noticeTitle, setNoticeTitle] = useState('');
@@ -1896,15 +1897,8 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
 
               {/* Sub-Category Filter */}
               {(() => {
-                const isLabItem = (m) => {
-                  const mod = (m.moduleNumber || '').toLowerCase();
-                  const ttl = (m.title || '').toLowerCase();
-                  const cod = (m.courseCode || '').toUpperCase();
-                  const cname = (m.courseName || '').toLowerCase();
-                  return mod.includes('lab') || mod.includes('manual') || ttl.includes('lab') || ttl.includes('manual') || cname.includes('lab') || cod.includes('503') || cod.includes('504') || cod.includes('UISL');
-                };
-                const lecCount = facultyMaterials.filter(m => !isLabItem(m)).length;
-                const labCount = facultyMaterials.filter(m => isLabItem(m)).length;
+                const lecCount = facultyMaterials.filter(m => !isLabMaterial(m)).length;
+                const labCount = facultyMaterials.filter(m => isLabMaterial(m)).length;
                 return (
                   <div className="flex items-center space-x-1.5 bg-[#F8F9FA] p-1.5 rounded-xl border border-stone-200 self-start sm:self-auto">
                     {[
@@ -1935,20 +1929,33 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
               })()}
             </div>
 
+            {/* Search Uploaded Materials */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={materialSearch}
+                onChange={(e) => setMaterialSearch(e.target.value)}
+                placeholder="Search uploaded notes by title, subject code, module, or file name..."
+                aria-label="Search uploaded course materials"
+                className="w-full pl-10 pr-9 py-2 rounded-xl bg-[#F8F9FA] border border-stone-200 text-xs text-[#111827] placeholder:text-stone-400 focus:outline-none focus:border-[#D95D39] focus:bg-white transition-all"
+              />
+              {materialSearch && (
+                <button
+                  type="button"
+                  onClick={() => setMaterialSearch('')}
+                  aria-label="Clear material search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-[#111827] hover:bg-stone-200/70 transition-colors"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
             {/* List or Empty State */}
             {(() => {
-              const isLab = (m) => {
-                const mod = (m.moduleNumber || '').toLowerCase();
-                const ttl = (m.title || '').toLowerCase();
-                const cod = (m.courseCode || '').toUpperCase();
-                const cname = (m.courseName || '').toLowerCase();
-                return mod.includes('lab') || mod.includes('manual') || ttl.includes('lab') || ttl.includes('manual') || cname.includes('lab') || cod.includes('503') || cod.includes('504') || cod.includes('UISL');
-              };
-              const filtered = facultyMaterials.filter(m => {
-                if (materialCategory === 'lab') return isLab(m);
-                if (materialCategory === 'lecture') return !isLab(m);
-                return true;
-              });
+              const filtered = filterStudyResources(facultyMaterials, materialCategory, materialSearch);
+              const hasSearch = Boolean(materialSearch.trim());
 
               if (filtered.length === 0) {
                 return (
@@ -1958,15 +1965,30 @@ export default function FacultyDashboard({ currentUser, onAnnouncementsChange })
                     </div>
                     <div className="space-y-1">
                       <h5 className="text-xs font-bold text-[#111827]">
-                        {materialCategory === 'lecture'
+                        {hasSearch
+                          ? `No uploaded materials matching "${materialSearch.trim()}"`
+                          : materialCategory === 'lecture'
                           ? 'No lecture notes uploaded yet'
                           : materialCategory === 'lab'
                           ? 'No lab manuals uploaded yet'
                           : 'No study materials or lab manuals uploaded yet'}
                       </h5>
                       <p className="text-[11px] text-[#4B5563] max-w-sm mx-auto">
-                        Use the upload form above to attach PDF, PPTX, or DOCX lecture notes or lab manuals for your students.
+                        {hasSearch
+                          ? 'Try a different keyword or clear the search box to see all uploaded materials.'
+                          : 'Use the upload form above to attach PDF, PPTX, or DOCX lecture notes or lab manuals for your students.'}
                       </p>
+                      {hasSearch && (
+                        <div className="pt-1.5">
+                          <button
+                            type="button"
+                            onClick={() => { setMaterialSearch(''); setMaterialCategory('all'); }}
+                            className="text-xs font-semibold px-3 py-1 rounded-lg bg-[#D95D39] text-white hover:bg-[#C84B28] transition-colors cursor-pointer"
+                          >
+                            Clear Search
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 );

@@ -703,4 +703,49 @@ export const PROMINENT_RECRUITERS = [
   { name: "Wipro Technologies", tier: "IT Services", domain: "Cloud & Cyber Solutions" }
 ];
 
+/** Identify whether an uploaded resource is a lab manual rather than lecture notes. */
+export function isLabMaterial(resource) {
+  if (!resource) return false;
+  const mod = (resource.moduleNumber || '').toLowerCase();
+  const title = (resource.title || '').toLowerCase();
+  const code = (resource.courseCode || resource.subjectCode || '').toUpperCase();
+  const courseName = (resource.courseName || '').toLowerCase();
+  return (
+    mod.includes('lab') ||
+    mod.includes('manual') ||
+    title.includes('lab') ||
+    title.includes('manual') ||
+    courseName.includes('lab') ||
+    code.includes('503') ||
+    code.includes('504') ||
+    code.includes('UISL')
+  );
+}
+
+/** Filter study resources by category ('all' | 'lecture' | 'lab') and free-text query. */
+export function filterStudyResources(resources, category = 'all', searchQuery = '') {
+  const list = Array.isArray(resources) ? resources : [];
+  const q = (searchQuery || '').toLowerCase().trim();
+  return list.filter((item) => {
+    const isLab = isLabMaterial(item);
+    if (category === 'lab' && !isLab) return false;
+    if (category === 'lecture' && isLab) return false;
+    if (!q) return true;
+    const searchable = [
+      item.title,
+      item.courseCode,
+      item.subjectCode,
+      item.courseName,
+      item.moduleNumber,
+      item.authorName,
+      item.fileName,
+      item.fileType
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return searchable.includes(q);
+  });
+}
+
 

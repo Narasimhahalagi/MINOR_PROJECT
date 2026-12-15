@@ -13,10 +13,12 @@ import {
   GraduationCap,
   FileText,
   RefreshCw,
-  AlertCircle
+  AlertCircle,
+  Search,
+  X
 } from 'lucide-react';
 import api, { resolveBackendUrl } from '../services/api';
-import { SAMPLE_STUDENTS, getCourseCredits } from '../data/sdmcetData';
+import { SAMPLE_STUDENTS, getCourseCredits, isLabMaterial, filterStudyResources } from '../data/sdmcetData';
 
 export default function StudentDashboard({ currentUser }) {
   const [activeTab, setActiveTab] = useState('attendance');
@@ -24,6 +26,7 @@ export default function StudentDashboard({ currentUser }) {
   const [marks, setMarks] = useState([]);
   const [resources, setResources] = useState([]);
   const [notesCategory, setNotesCategory] = useState('all'); // 'all' | 'lecture' | 'lab'
+  const [notesSearch, setNotesSearch] = useState('');
   const [announcements, setAnnouncements] = useState([]);
   
   // Find student in verified student list for mentor info
@@ -458,21 +461,10 @@ export default function StudentDashboard({ currentUser }) {
       {/* 3. LECTURE NOTES & STUDY MATERIALS */}
       {/* ============================================================ */}
       {activeTab === 'notes' && (() => {
-        const isLabManual = (r) => {
-          const m = (r.moduleNumber || '').toLowerCase();
-          const t = (r.title || '').toLowerCase();
-          const c = (r.courseCode || '').toUpperCase();
-          const n = (r.courseName || '').toLowerCase();
-          return m.includes('lab') || m.includes('manual') || t.includes('lab') || t.includes('manual') || n.includes('lab') || c.includes('503') || c.includes('504') || c.includes('UISL');
-        };
-
-        const lectureNotes = (resources || []).filter(r => !isLabManual(r));
-        const labManuals = (resources || []).filter(r => isLabManual(r));
-        const filteredResources = notesCategory === 'lab'
-          ? labManuals
-          : notesCategory === 'lecture'
-            ? lectureNotes
-            : (resources || []);
+        const lectureNotes = (resources || []).filter(r => !isLabMaterial(r));
+        const labManuals = (resources || []).filter(r => isLabMaterial(r));
+        const filteredResources = filterStudyResources(resources, notesCategory, notesSearch);
+        const hasSearch = Boolean(notesSearch.trim());
 
         return (
           <motion.div 
@@ -556,11 +548,41 @@ export default function StudentDashboard({ currentUser }) {
               </div>
             </div>
 
+            {/* Search Bar */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={notesSearch}
+                  onChange={(e) => setNotesSearch(e.target.value)}
+                  placeholder="Search notes by title, subject code (e.g. 22UISC502), module, or faculty..."
+                  aria-label="Search study materials and notes"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F8F9FA] border border-stone-200 text-xs sm:text-sm text-[#111827] placeholder:text-stone-400 focus:outline-none focus:border-[#D95D39] focus:bg-white transition-all"
+                />
+                {notesSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setNotesSearch('')}
+                    aria-label="Clear notes search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-[#111827] hover:bg-stone-200/70 transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              {hasSearch && (
+                <span className="text-xs font-medium text-[#4B5563] whitespace-nowrap">
+                  Showing <strong className="text-[#111827]">{filteredResources.length}</strong> of {resources.length} files
+                </span>
+              )}
+            </div>
+
             {/* List or Clean Empty State */}
             {filteredResources.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredResources.map((r) => {
-                  const isLab = isLabManual(r);
+                  const isLab = isLabMaterial(r);
                   return (
                     <motion.div 
                       key={r.id}
@@ -614,23 +636,37 @@ export default function StudentDashboard({ currentUser }) {
                 </div>
                 <div className="space-y-1.5">
                   <h4 className="text-sm font-bold text-[#111827]">
-                    {notesCategory === 'lecture'
+                    {hasSearch
+                      ? `No study materials matching "${notesSearch.trim()}"`
+                      : notesCategory === 'lecture'
                       ? 'No lecture notes uploaded yet'
                       : notesCategory === 'lab'
                       ? 'No lab manuals uploaded yet'
                       : 'No study materials uploaded yet'}
                   </h4>
                   <p className="text-xs text-[#4B5563] max-w-md mx-auto leading-relaxed">
-                    {notesCategory === 'lecture'
+                    {hasSearch
+                      ? 'Try searching by another keyword, subject code (like 22UISC502), module number, or clear your search filter.'
+                      : notesCategory === 'lecture'
                       ? 'Course instructors have not uploaded lecture notes or module study materials yet. When faculty members upload lecture notes, they will appear here.'
                       : notesCategory === 'lab'
                       ? 'Lab instructors have not uploaded experimental manuals or lab guides yet. When lab faculty upload manuals, they will appear here.'
                       : 'Study materials, lecture slides, and lab manuals will appear here immediately once uploaded by your course faculty.'}
                   </p>
-                  <div className="pt-2">
-                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-500">
-                      Live Repository • 0 Files Registered
-                    </span>
+                  <div className="pt-2 flex items-center justify-center gap-2">
+                    {hasSearch ? (
+                      <button
+                        type="button"
+                        onClick={() => { setNotesSearch(''); setNotesCategory('all'); }}
+                        className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#D95D39] text-white hover:bg-[#C84B28] transition-colors cursor-pointer"
+                      >
+                        Clear Search
+                      </button>
+                    ) : (
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-stone-200 text-stone-500">
+                        Live Repository • 0 Files Registered
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
